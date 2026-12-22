@@ -13840,14 +13840,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 12,
-    "partial": 3,
+    "working": 23,
+    "partial": 7,
     "broken": 0,
-    "untested": 51,
+    "untested": 36,
     "na": 0,
     "applicable": 66,
     "working_on_pin": 0,
-    "stale_working": 12
+    "stale_working": 23
    },
    "features": {
     "boot": {
@@ -13894,6 +13894,17 @@
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute 8.1 s and GLES 3.2 heavy shader 5 s, results verified, no faults. GPU clock and desktop GL not shown.",
      "matches_pin": false
     },
+    "speakers": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#speakers",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. Owner heard built-in playback with Bluetooth and external audio excluded. SpeakerGuard v2 running, six TAS2764 bound, protected 48 kHz sink.",
+     "matches_pin": false
+    },
     "headphones": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#headphones",
@@ -13917,15 +13928,14 @@
      "matches_pin": false
     },
     "camera": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#camera",
-     "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-camera.md",
-     "issue": "https://github.com/omacom/omarchy-mac-installer/issues/321",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-camera.md",
-     "kernel": "18caeca80831",
-     "aura": "1.0.0b21-69-g8785b07e",
-     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Image in Google Meet and direct ffmpeg V4L2 capture work (the earlier V4L2 timeout did not recur). Default install lacks the IMX958 setfile isp_2224_01XX.dat, so it streams without sensor tuning (installer gap).",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. Owner confirmed camera use. Fedora has the IMX958 setfile. Tuning and Center Stage untested. The prior Omarchy installer gap is separate.",
      "matches_pin": false
     },
     "wifi": {
@@ -13961,6 +13971,28 @@
      "note": "Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered; used for the LUKS passphrase and the whole session.",
      "matches_pin": false
     },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#secure-boot",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. Owner keys. All five measurements verified, UEFI enforcing, lockdown and strict SEP unlock passed. Physical tamper refusal untested.",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#device-security",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. 19 fwupd attributes returned, 14 passed. No aggregate ARM64 grade. GNOME panel untested.",
+     "matches_pin": false
+    },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#battery",
@@ -13994,6 +14026,17 @@
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu; 2 WFI states per CPU, counters advance; cpu0 state1 in use.",
      "matches_pin": false
     },
+    "perf-pmu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#perf-pmu",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. perf stat counted user cycles and instructions on each of the ten CPUs individually.",
+     "matches_pin": false
+    },
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#s2idle",
@@ -14005,6 +14048,83 @@
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. One rtcwake freeze cycle (31 s, RTC wake); Wi-Fi, BT, display and MTP input back.",
      "matches_pin": false
     },
+    "nvme": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#nvme",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. Live internal NVMe and normal encrypted root I/O through reboot. TRIM, throughput and flush across sleep untested.",
+     "matches_pin": false
+    },
+    "video": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#video",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. 12 distinct V4L2 decoded frames each for H.264, HEVC and VP9 at 640x480.",
+     "matches_pin": false
+    },
+    "av1": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#av1",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. v4l2slav1dec returned 12 distinct 640x480 NV12 frames from a generated AV1 stream.",
+     "matches_pin": false
+    },
+    "video-enc": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#video-enc",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. V4L2 H.264 and HEVC encode and decode passed at 640x480. MCTF untested.",
+     "matches_pin": false
+    },
+    "jpeg": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#jpeg",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. V4L2 JPEG encode and decode returned 12 distinct frames at 640x480.",
+     "matches_pin": false
+    },
+    "prores": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#prores",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. V4L2 ProRes encode and decode passed at 1080p. GStreamer encoder pool activation failed at 640x480 where FFmpeg encoded successfully.",
+     "matches_pin": false
+    },
+    "scaler": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#scaler",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. v4l2convert returned 12 distinct 320x240 BGRA frames from 640x480 NV12.",
+     "matches_pin": false
+    },
     "usb": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#usb",
@@ -14014,6 +14134,50 @@
      "kernel": "18caeca80831",
      "aura": "1.0.0b21-69-g8785b07e",
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB 3 NVMe enclosure at 5000 Mbit/s on both ports (Thunderbolt cable). 10 Gbit/s, USB4/TB not tested.",
+     "matches_pin": false
+    },
+    "sensors-aop": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#sensors-aop",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. Two passes read all 11 numeric IIO attributes across six devices, including light, lid angle, rotation, accelerometer and gyro.",
+     "matches_pin": false
+    },
+    "kbd-backlight": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#kbd-backlight",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. Owner confirmed working keyboard illumination. Backlight service present, PWM interface maximum 255.",
+     "matches_pin": false
+    },
+    "crypto-aes": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#crypto-aes",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. All three Apple SIO AES drivers (CTR, CBC, ECB) passed their kernel self-tests.",
+     "matches_pin": false
+    },
+    "cpu-info": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#cpu-info",
+     "date": "2026-12-22",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-fedora45-86.md",
+     "kernel": "461837dc6091",
+     "aura": "1.0.0b23.1-2-gb7dfa1bc",
+     "note": "Fedora 45 -86, stub 27.2, owner boot. All ten CPUs online. One worker pinned to each CPU in turn reached the policy maximum of 4464 MHz on four P cores and 2892 MHz on six E cores.",
      "matches_pin": false
     }
    }
