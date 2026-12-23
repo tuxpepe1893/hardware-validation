@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aurora-silicon/mesa
-          ref: main
+          ref: aurora-wip
           path: mesa
           persist-credentials: false
           sparse-checkout: src

@@ -1,0 +1,622 @@
+# Every part known by name, and whether the Aurora kernel has a driver that knows it.
+# A driver that knows a part is no proof that the feature works on a given Mac: that is what ../status/ is for.
+# Who has which part: parts-seen.yml (read on a Mac, or a teardown) and parts-firmware.yml (named by Apple's firmware).
+read: 2026-12-23
+parts:
+  nor-ef6515:
+    kind: nvram_flash
+    maker: Winbond
+    name: W25Q16 family
+    jedec_id: ef6515
+    size_bytes: 2097152
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/spi/spi-apple-qspi-policy.h
+  nor-c88315:
+    kind: nvram_flash
+    maker: GigaDevice
+    name: GD25UF16E
+    jedec_id: c88315
+    size_bytes: 2097152
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/spi/spi-apple-qspi-policy.h
+    note: 'added by linux#862'
+  nor-ef6517:
+    kind: nvram_flash
+    maker: Winbond
+    name: W25Q64 family
+    jedec_id: ef6517
+    size_bytes: 8388608
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/spi/spi-apple-qspi-policy.h
+  nor-c88317:
+    kind: nvram_flash
+    maker: GigaDevice
+    name: GD25UF64E
+    jedec_id: c88317
+    size_bytes: 8388608
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/spi/spi-apple-qspi-policy.h
+    note: 'added by linux#3099'
+  nor-c22b27:
+    kind: nvram_flash
+    maker: Macronix
+    name: '8 MB flash, type name not known'
+    jedec_id: c22b27
+    size_bytes: 8388608
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: 'drivers/spi/spi-apple-qspi-policy.h; drivers/mtd/spi-nor (Macs with spi-apple)'
+  nor-ef6514:
+    kind: nvram_flash
+    maker: Winbond
+    name: W25Q80 family
+    jedec_id: ef6514
+    size_bytes: 1048576
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/spi/spi-apple-qspi-policy.h
+    note: 'added by linux#3441'
+  nor-ef6017:
+    kind: nvram_flash
+    maker: Winbond
+    name: W25Q64DW
+    jedec_id: ef6017
+    size_bytes: 8388608
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/mtd/spi-nor/winbond.c
+    note: 'not in the list of the M3 to M6 driver (spi-apple-qspi); only seen on an M1 Pro, which uses spi-apple'
+  sn012776:
+    kind: speaker_amplifier
+    maker: Texas Instruments
+    name: SN012776
+    driver: 'yes'
+    driver_where: sound/soc/codecs/tas2764.c
+  tas5770:
+    kind: speaker_amplifier
+    maker: Texas Instruments
+    name: TAS5770L
+    driver: 'yes'
+    driver_where: sound/soc/codecs/tas2770.c
+  ssm3515:
+    kind: speaker_amplifier
+    maker: Analog Devices
+    name: SSM3515
+    driver: 'yes'
+    driver_where: sound/soc/codecs/ssm3515.c
+  max98360:
+    kind: speaker_amplifier
+    maker: 'Analog Devices (Maxim)'
+    name: MAX98360
+    driver: 'yes'
+    driver_where: sound/soc/codecs/max98357a.c
+  cs42l83:
+    kind: audio_codec
+    maker: Cirrus Logic
+    name: CS42L83
+    driver: 'yes'
+    driver_where: sound/soc/codecs/cs42l83-i2c.c
+  cs42l84:
+    kind: audio_codec
+    maker: Cirrus Logic
+    name: CS42L84
+    driver: 'yes'
+    driver_where: sound/soc/codecs/cs42l84.c
+  cd3217:
+    kind: usb_c_controller
+    maker: Texas Instruments
+    name: CD3217
+    driver: 'yes'
+    driver_where: 'drivers/usb/typec/tipd (apple,cd321x)'
+  sn201202x:
+    kind: usb_c_controller
+    maker: Texas Instruments
+    name: SN201202x
+    driver: 'yes'
+    driver_where: 'drivers/usb/typec/tipd (apple,sn201202x)'
+  atcrt:
+    kind: usb_c_retimer
+    maker: null
+    name: 'Apple Type-C retimer (atcrt)'
+    driver: no driver
+    note: 'the firmware sets it up; described in the kernel''s device trees only'
+  ticd2e22:
+    kind: usb_c_retimer
+    maker: Texas Instruments
+    name: CD2E22 USB repeater
+    driver: no driver
+    note: the firmware sets it up
+  touch-id-13138:
+    kind: touch_id_sensor
+    maker: Apple
+    name: sensor id 13138
+    driver: 'yes'
+    driver_where: 'drivers/spi/spi-apple.c, drivers/soc/apple (apple,mesa-fingerprint)'
+  touch-id-13142:
+    kind: touch_id_sensor
+    maker: Apple
+    name: sensor id 13142
+    driver: 'yes'
+    driver_where: 'drivers/spi/spi-apple.c, drivers/soc/apple (apple,mesa-fingerprint)'
+  dp855:
+    kind: panel_controller
+    maker: Parade
+    name: DP855
+    driver: 'yes'
+    driver_where: drivers/i2c/busses/i2c-dp855.c
+  ixora:
+    kind: panel_controller
+    maker: Samsung
+    name: IXORA
+    driver: no driver
+    note: 'in the four PROLED models; the display processor drives the panel'
+  bcm4378:
+    kind: wifi_bluetooth
+    maker: Broadcom
+    name: BCM4378
+    driver: 'yes'
+    driver_where: 'brcmfmac, hci_bcm4377'
+  bcm4387:
+    kind: wifi_bluetooth
+    maker: Broadcom
+    name: BCM4387
+    driver: 'yes'
+    driver_where: 'brcmfmac, hci_bcm4377'
+  bcm4388:
+    kind: wifi_bluetooth
+    maker: Broadcom
+    name: BCM4388
+    driver: 'yes'
+    driver_where: 'brcmfmac, hci_bcm4377'
+  mt7932:
+    kind: wifi_bluetooth
+    maker: MediaTek
+    name: MT7932
+    driver: 'yes'
+    driver_where: 'drivers/net/wireless/mediatek/mt7932, drivers/bluetooth/mt7932_bt_pcie.c'
+  n1:
+    kind: wifi_bluetooth
+    maker: Apple
+    name: N1
+    driver: 'yes'
+    driver_where: 'drivers/net/wireless/apple/centauri, drivers/bluetooth/btcentauri.c'
+  asm3142:
+    kind: usb_a_controller
+    maker: ASMedia
+    name: ASM3142
+    driver: 'yes'
+    driver_where: xhci-pci
+  fl1100:
+    kind: usb_a_controller
+    maker: Fresco Logic
+    name: FL1100
+    driver: 'yes'
+    driver_where: xhci-pci
+  gl3590:
+    kind: usb_hub
+    maker: Genesys Logic
+    name: GL3590
+    driver: 'yes'
+    driver_where: standard USB hub
+  vl822:
+    kind: usb_hub
+    maker: VIA Labs
+    name: VL822
+    driver: 'yes'
+    driver_where: standard USB hub
+  aqc-family:
+    kind: ethernet
+    maker: null
+    name: 'Apple''s tree says aqc107, which isn''t always the real chip'
+    driver: 'yes'
+    driver_where: drivers/net/ethernet/aquantia/atlantic
+    note: 'the name in the tree isn''t reliable: teardowns found Realtek chips in the M6 mini and the M5 Max Mac Studio, and Broadcom in the 1 Gb M4 mini. The kernel has a driver for each of them'
+  aqc113:
+    kind: ethernet
+    maker: 'Marvell (Aquantia)'
+    name: AQC113 family
+    driver: 'yes'
+    driver_where: drivers/net/ethernet/aquantia/atlantic
+  bcm57xx:
+    kind: ethernet
+    maker: Broadcom
+    name: 'NetXtreme, exact chip not known'
+    driver: not checked
+    driver_where: drivers/net/ethernet/broadcom/tg3.c
+  bcm57762:
+    kind: ethernet
+    maker: Broadcom
+    name: BCM57762
+    driver: 'yes'
+    driver_where: drivers/net/ethernet/broadcom/tg3.c
+  gl9755:
+    kind: sd_card_reader
+    maker: Genesys Logic
+    name: GL9755
+    driver: 'yes'
+    driver_where: 'drivers/mmc/host (sdhci-pci)'
+  stockholm:
+    kind: nfc
+    maker: null
+    name: Stockholm NFC and secure element
+    driver: 'yes'
+    driver_where: drivers/nfc/apple-stockholm.c
+  vd6286:
+    kind: ambient_light_sensor
+    maker: STMicroelectronics
+    name: VD6286
+    driver: 'yes'
+    driver_where: drivers/iio/common/aop_sensors/aop_als.rs
+  imx248-1820_01:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX248, module 1820_01'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  imx558-1921_01:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX558, module 1921_01'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  imx558-1922_02:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX558, module 1922_02'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  imx558-1925_03:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX558, module 1925_03'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  imx958-2224_01:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX958, module 2224_01'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  imx958-2226_01:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX958, module 2226_01'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  imx958-2226_02:
+    kind: camera_sensor
+    maker: Sony
+    name: 'IMX958, module 2226_02'
+    driver: 'yes'
+    driver_where: drivers/media/platform/apple/isp/isp-cam.c
+  bq40z651:
+    kind: battery_gauge
+    maker: Texas Instruments
+    name: BQ40Z651
+    driver: 'yes'
+    driver_where: 'read through Apple''s SMC (macsmc-battery)'
+  memory-hynix:
+    kind: memory_maker
+    maker: SK Hynix
+    name: LPDDR
+    driver: no driver needed
+    note: Aura passes the maker number to the kernel for the power controller
+  memory-samsung:
+    kind: memory_maker
+    maker: Samsung
+    name: LPDDR
+    driver: no driver needed
+    note: Aura passes the maker number to the kernel for the power controller
+  memory-micron:
+    kind: memory_maker
+    maker: Micron
+    name: LPDDR
+    driver: no driver needed
+    note: Aura passes the maker number to the kernel for the power controller
+  ssd-ap0256q:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP0256Q
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap0512q:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP0512Q
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap1024r:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP1024R
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap0256z:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP0256Z
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap0512z:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP0512Z
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap1024z:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP1024Z
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap2048z:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP2048Z
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  ssd-ap8192z:
+    kind: internal_storage
+    maker: Apple
+    name: SSD AP8192Z
+    driver: 'yes'
+    driver_where: drivers/nvme/host/apple.c
+  nand-sandisk-512:
+    kind: nand_flash
+    maker: SanDisk
+    name: 'SDMVGKLK8-512G, 512 GB'
+    driver: no driver needed
+  nand-hynix-256:
+    kind: nand_flash
+    maker: SK hynix
+    name: 'HN3T1BA4GAX170, 256 GB'
+    driver: no driver needed
+  bcm5976:
+    kind: touchpad_controller
+    maker: Broadcom
+    name: BCM5976
+    driver: 'yes'
+    driver_where: 'read through the input processor (dockchannel-hid, magicmouse)'
+  charger-338s01330:
+    kind: charger
+    maker: 'Apple (likely)'
+    name: '338S01330-B0'
+    driver: 'yes'
+    driver_where: 'run by Apple''s SMC'
+  charger-raa489900:
+    kind: charger
+    maker: Renesas
+    name: RAA489900A6
+    driver: 'yes'
+    driver_where: 'run by Apple''s SMC'
+  vl122:
+    kind: usb_hub
+    maker: VIA Labs
+    name: 'VL122-Q2, USB 2.0'
+    driver: 'yes'
+    driver_where: standard USB hub
+  nor-mx25s6473f:
+    kind: nvram_flash
+    maker: Macronix
+    name: MX25S6473F
+    size_bytes: 8388608
+    driver: not checked
+    note: 'probably the c22b27 chip: same maker and size; the page gives no id'
+  nor-gigadevice-unread:
+    kind: nvram_flash
+    maker: 'GigaDevice (likely)'
+    name: type not readable
+    driver: not checked
+    note: probably the c88315 chip
+  w25q80dv:
+    kind: other_flash
+    maker: Winbond
+    name: 'W25Q80DV, 1 MB'
+    driver: not used
+    note: 'a second small flash, not the NVRAM one: too small for this board''s NVRAM layout'
+  gd25q80e:
+    kind: other_flash
+    maker: GigaDevice
+    name: 'GD25Q80E, 1 MB'
+    driver: not used
+    note: 'a second small flash, not the NVRAM one: too small for this board''s NVRAM layout'
+  nor-mx25u6472f:
+    kind: nvram_flash
+    maker: Macronix
+    name: 'MX25U6472F, 8 MB'
+    size_bytes: 8388608
+    driver: not checked
+    driver_where: drivers/mtd/spi-nor
+    note: 'probably the NVRAM chip; the pages give no id, and the kernel''s list has the similar MX25U6435F (c22537)'
+  nor-w25q64jw:
+    kind: nvram_flash
+    maker: Winbond
+    name: 'W25Q64JW, 8 MB'
+    size_bytes: 8388608
+    driver: 'yes'
+    driver_where: 'drivers/mtd/spi-nor/winbond.c (ef6017 and ef8017)'
+    note: 'probably the NVRAM chip; the page gives no id'
+  w25q64ne:
+    kind: other_flash
+    maker: Winbond
+    name: 'W25Q64NE, 8 MB'
+    driver: not used
+    note: 'role not certain: the NVRAM chip on the M3 Pro (the only 8 MB one listed), next to the Thunderbolt controllers on the M4 mini. Same family as ef6517'
+  gd25uf64e-tb:
+    kind: other_flash
+    maker: GigaDevice
+    name: 'GD25UF64E, 8 MB, for a Thunderbolt or USB-C controller'
+    driver: not used
+    note: 'one per port controller, not the NVRAM chip'
+  gd25uf64e-main:
+    kind: other_flash
+    maker: GigaDevice
+    name: 'GD25UF64E, 8 MB, next to the main chip'
+    driver: not used
+    note: 'probably the NVRAM chip; same type as c88317, which the driver writes. The page gives no id or role'
+  gd-j2ee:
+    kind: other_flash
+    maker: GigaDevice
+    name: 'marked J2EE, type not known'
+    driver: not used
+    note: listed next to the USB hub
+  gd-q4ee:
+    kind: other_flash
+    maker: GigaDevice
+    name: 'marked Q4EE, type not known'
+    driver: not used
+    note: listed next to the USB-C controller
+  w25q40ew:
+    kind: other_flash
+    maker: Winbond
+    name: 'W25Q40EW, 512 KB'
+    driver: not used
+    note: a small extra flash
+  w25q80ew:
+    kind: other_flash
+    maker: Winbond
+    name: 'W25Q80EW, 1 MB'
+    driver: not used
+    note: a small extra flash
+  w25x40cl:
+    kind: other_flash
+    maker: Winbond
+    name: 'W25X40CL, 512 KB'
+    driver: not used
+    note: a small extra flash
+  mx25v2035f:
+    kind: other_flash
+    maker: Macronix
+    name: 'MX25V2035F, 256 KB'
+    driver: not used
+    note: a small extra flash
+  mx25l2006e:
+    kind: other_flash
+    maker: Macronix
+    name: 'MX25L2006E, 256 KB'
+    driver: not used
+    note: on the touchpad board
+  nand-kioxia-128:
+    kind: nand_flash
+    maker: Kioxia
+    name: 'KICM225, 128 GB'
+    driver: no driver needed
+  nand-kioxia-kicm232:
+    kind: nand_flash
+    maker: Kioxia
+    name: 'KICM232, size not given'
+    driver: no driver needed
+  nand-kioxia-k5a3-128:
+    kind: nand_flash
+    maker: Kioxia
+    name: 'K5A3U, 128 GB'
+    driver: no driver needed
+  nand-kioxia-256:
+    kind: nand_flash
+    maker: Kioxia
+    name: '256 GB, type not given'
+    driver: no driver needed
+  nand-sandisk-sdrgjhi4:
+    kind: nand_flash
+    maker: 'SanDisk (likely)'
+    name: 'SDRGJHI4, 128 GB'
+    driver: no driver needed
+  nand-sandisk-128:
+    kind: nand_flash
+    maker: SanDisk
+    name: 'SDMVGKLK2-128G, 128 GB'
+    driver: no driver needed
+  nand-sandisk-256:
+    kind: nand_flash
+    maker: 'SanDisk (likely, by its marking)'
+    name: 'SDSMIKIO2-256G, 256 GB'
+    driver: no driver needed
+  nand-k5a4-256:
+    kind: nand_flash
+    maker: null
+    name: 'K5A4RE96, 256 GB, maker not named'
+    driver: no driver needed
+  nand-hynix-hn3t1ht:
+    kind: nand_flash
+    maker: SK hynix
+    name: 'HN3T1HT2DAX435, size not given'
+    driver: no driver needed
+  nand-256-unnamed:
+    kind: nand_flash
+    maker: null
+    name: '256 GB, maker not named'
+    driver: no driver needed
+  charger-isl9240:
+    kind: charger
+    maker: Renesas
+    name: ISL9240
+    driver: 'yes'
+    driver_where: 'run by Apple''s SMC'
+  charger-raa489901:
+    kind: charger
+    maker: Renesas
+    name: RAA489901A5
+    driver: 'yes'
+    driver_where: 'run by Apple''s SMC'
+  cd3218:
+    kind: usb_c_controller
+    maker: Texas Instruments
+    name: CD3218B12
+    driver: 'yes'
+    driver_where: drivers/usb/typec/tipd
+    note: 'the kernel''s tree describes it as the CD321x family'
+  sn25a12:
+    kind: usb_c_controller
+    maker: Texas Instruments
+    name: SN25A12
+    driver: 'yes'
+    driver_where: drivers/usb/typec/tipd
+    note: 'the kernel''s tree describes it as sn201202x'
+  sn26a23:
+    kind: usb_c_controller
+    maker: Texas Instruments
+    name: SN26A23
+    driver: 'yes'
+    driver_where: drivers/usb/typec/tipd
+    note: 'the kernel''s tree describes it as sn201202x'
+  sn26a43:
+    kind: usb_c_controller
+    maker: Texas Instruments
+    name: SN26A43
+    driver: 'yes'
+    driver_where: drivers/usb/typec/tipd
+    note: 'the kernel''s tree describes it as sn201202x'
+  rtl8125cp:
+    kind: ethernet
+    maker: Realtek
+    name: 'RTL8125CPA, 2.5 Gb'
+    driver: 'yes'
+    driver_where: drivers/net/ethernet/realtek/r8169_main.c
+    note: only seen in a teardown so far
+  rtl8127a:
+    kind: ethernet
+    maker: Realtek
+    name: 'RTL8127A, 10 Gb'
+    driver: 'yes'
+    driver_where: drivers/net/ethernet/realtek/r8169_main.c
+  ps190:
+    kind: display_or_board_helper
+    maker: Parade
+    name: 'PS190, DisplayPort to HDMI'
+    driver: 'yes'
+    driver_where: 'drivers/gpu/drm/apple (through the display processor)'
+  panel-lg:
+    kind: panel_maker
+    maker: LG
+    name: 'display, type not given'
+    driver: no driver needed
+  battery-desay:
+    kind: battery_maker
+    maker: Desay
+    name: 'battery pack (the page says ''Huzhou Desay Battery Co.'')'
+    driver: 'yes'
+    driver_where: 'run by Apple''s SMC'

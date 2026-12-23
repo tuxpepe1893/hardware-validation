@@ -15,7 +15,8 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. macsmc-battery Full 100% (96.7% of design, 32 cycles), charge limit 100 (read only), macsmc-ac online.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. macsmc-battery Full
+      100% (96.7% of design, 32 cycles), charge limit 100 (read only), macsmc-ac online.
     state: working
   bluetooth:
     aura: 1.0.0b21-69-g8785b07e
@@ -23,7 +24,8 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Earbuds connected as bluez_output; test tone heard; 32 devices in a 10 s scan.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Earbuds connected
+      as bluez_output; test tone heard; 32 devices in a 10 s scan.
     state: working
   boot:
     aura: 1.0.0b21-69-g8785b07e
@@ -33,8 +35,8 @@ features:
     kernel: 18caeca80831
     note: 'Stub 26.6.2. Omarchy edge, linux-aurora 7.3.0.aurora18-2 (omacom/linux-aurora
       18caeca80831 = main 1ade2939537b + carries), default cmdline, own DTB: Hyprland
-      desktop; LUKS passphrase on the built-in keyboard; systemctl --failed empty (system
-      and user).'
+      desktop; LUKS passphrase on the built-in keyboard; systemctl --failed empty
+      (system and user).'
     state: working
   camera:
     aura: 1.0.0b23.1-2-gb7dfa1bc
@@ -62,7 +64,9 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2, balanced/schedutil. One busy thread: P 4464, E 2892 MHz (max); unloaded P back to 912 MHz. All 10 busy: P 3468-3984, E 2172-2892. Requested freq only.'
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2, balanced/schedutil.
+      One busy thread: P 4464, E 2892 MHz (max); unloaded P back to 912 MHz. All 10
+      busy: P 3468-3984, E 2172-2892. Requested freq only.'
     state: working
   cpuidle:
     aura: 1.0.0b21-69-g8785b07e
@@ -70,7 +74,8 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu; 2 WFI states per CPU, counters advance; cpu0 state1 in use.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu;
+      2 WFI states per CPU, counters advance; cpu0 state1 in use.
     state: working
   crypto-aes:
     aura: 1.0.0b23.1-2-gb7dfa1bc
@@ -96,7 +101,9 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60; brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed; idle blank and wake OK.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60;
+      brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed;
+      idle blank and wake OK.
     state: working
   ext-display:
     aura: 1.0.0b21-69-g8785b07e
@@ -104,7 +111,8 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB-C DP monitor as DP-1 2560x1600@59 beside eDP-1, desktop shown; unplug back to eDP-1.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB-C DP monitor as
+      DP-1 2560x1600@59 beside eDP-1, desktop shown; unplug back to eDP-1.
     state: working
   gpu:
     aura: 1.0.0b21-69-g8785b07e
@@ -112,15 +120,28 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute 8.1 s and GLES 3.2 heavy shader 5 s, results verified, no faults. GPU clock and desktop GL not shown.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute 8.1
+      s and GLES 3.2 heavy shader 5 s, results verified, no faults. GPU clock and
+      desktop GL not shown.
     state: partial
+  gpu-rt-mesh:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1, mesa-aurora
+      27.0.0-devel 20261220. Apple M4 (G16G B0) Vulkan 1.4.370 exposes VK_EXT_mesh_shader,
+      VK_KHR_acceleration_structure, VK_KHR_ray_query, and VK_KHR_ray_tracing_pipeline.
+    state: working
   headphones:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Jack Headphones/Headset nodes on plug; owner heard music; headset mic -27 dBFS speech.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Jack Headphones/Headset
+      nodes on plug; owner heard music; headset mic -27 dBFS speech.
     state: working
   input:
     aura: 1.0.0b21-69-g8785b07e
@@ -128,8 +149,8 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered; used
-      for the LUKS passphrase and the whole session.'
+    note: Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered;
+      used for the LUKS passphrase and the whole session.
     state: working
   jpeg:
     aura: 1.0.0b23.1-2-gb7dfa1bc
@@ -155,8 +176,19 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Built-in capture: quiet -66 dBFS, speech -32 dBFS RMS. HQ default / LP hidden not checked.'
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Built-in capture:
+      quiet -66 dBFS, speech -32 dBFS RMS. HQ default / LP hidden not checked.'
     state: partial
+  notch:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. apple-dcp
+      reports Detected display with notch of 64 pixel (shown); eDP-1 2880x1864@60
+      scale 2 reserves top 28 logical px under Hyprland.
+    state: working
   nvme:
     aura: 1.0.0b23.1-2-gb7dfa1bc
     by: tuxpepe1893
@@ -175,6 +207,16 @@ features:
     note: Fedora 45 -86, stub 27.2, owner boot. perf stat counted user cycles and
       instructions on each of the ten CPUs individually.
     state: working
+  power-profiles:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. powerprofilesctl
+      switches power-saver (schedutil, 4104 MHz P max), balanced (schedutil, 4464
+      MHz), and performance (performance, 4464 MHz) cleanly.
+    state: working
   prores:
     aura: 1.0.0b23.1-2-gb7dfa1bc
     by: tuxpepe1893
@@ -191,7 +233,8 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. One rtcwake freeze cycle (31 s, RTC wake); Wi-Fi, BT, display and MTP input back.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. One rtcwake freeze
+      cycle (31 s, RTC wake); Wi-Fi, BT, display and MTP input back.
     state: working
   scaler:
     aura: 1.0.0b23.1-2-gb7dfa1bc
@@ -222,6 +265,26 @@ features:
       attributes across six devices, including light, lid angle, rotation, accelerometer
       and gyro.
     state: working
+  sep:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. apple_sep
+      T8132/J713/J715 ready (12 endpoints, key store open), xART APFS-resolved writes
+      ENABLED, trusted-keys registered, hw_random active on apple-sep.
+    state: working
+  smc:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. macsmc_hwmon/macsmc_soc_die/apple_pmp
+      live (25+ thermal/voltage/power sensors), fanless Air, real lid open/close via
+      Apple SMC power/lid events, rtc0+rtc1 valid (wakealarm not exercised).
+    state: working
   speakers:
     aura: 1.0.0b23.1-2-gb7dfa1bc
     by: tuxpepe1893
@@ -232,13 +295,34 @@ features:
       Bluetooth and external audio excluded. SpeakerGuard v2 running, six TAS2764
       bound, protected 48 kHz sink.
     state: working
+  touchid-internal:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. fprintd
+      Device/0 online with enrolled finger surviving reboot; apple_sep unlock preflight
+      gate passed and live enclave match verified.
+    state: working
   usb:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB 3 NVMe enclosure at 5000 Mbit/s on both ports (Thunderbolt cable). 10 Gbit/s, USB4/TB not tested.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB 3 NVMe enclosure
+      at 5000 Mbit/s on both ports (Thunderbolt cable). 10 Gbit/s, USB4/TB not tested.
+    state: working
+  usb-pd:
+    aura: 1.0.0b21-gb31fa7f6
+    by: raanruuster
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261222-omarchy-edge-aurora21.md
+    kernel: d3727d6d65b1
+    note: 'Stub 26.6.2 (sysfw 27.2), Omarchy edge linux-aurora 7.3.0.aurora21-1. 3
+      Type-C ports live under /sys/class/typec: port1 PD source (5.0V/250mA), port2
+      PD sink charging (20.0V/1.75A via tps6598x, macsmc-ac online=1).'
     state: working
   video:
     aura: 1.0.0b23.1-2-gb7dfa1bc
@@ -264,5 +348,7 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. brcmfmac on 5 GHz ch44 80 MHz, VHT-MCS 9 NSS 2 (866 Mbit/s), gateway ping 10/10, 10.8 MB download; 6 GHz not tested.'
+    note: Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. brcmfmac on 5 GHz
+      ch44 80 MHz, VHT-MCS 9 NSS 2 (866 Mbit/s), gateway ping 10/10, 10.8 MB download;
+      6 GHz not tested.
     state: working

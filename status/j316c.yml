@@ -87,14 +87,16 @@ features:
       path still to be measured'
     state: working
   cpu-info:
-    aura: 1.0.0b19
+    aura: 1.0.0b23-1-gb63959a9
     by: JoeKL
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261205-cpu-info.log
-    kernel: 43600d85
-    note: 'lscpu + cpufreq policies (cpu-x not installed on this system): 2 E cores
-      (policy0, max 2064 MHz) + 8 P cores (policy2/6, max 3228 MHz, 3036 non-turbo);
-      all 10 online, P cores reach 3228 in balanced (see cpufreq row)'
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261222-cpu-x.log
+    kernel: 14684aee7579
+    note: 'CPU-X 5.4.1 dump plus lscpu and cpufreq: 2 E cores (policy0, max 2064 MHz)
+      + 8 P cores (policy2/6, max 3228 MHz, 3036 non-turbo), all 10 online; with one
+      core loaded at a time cpufreq sets each to its max step (2064 / 3228 MHz) in
+      balanced. CPU-X itself shows cpu0 only. Stub 13.5, 7.3.0-80, aurora.compute_preempt=1
+      set by the tester'
     state: working
   cpufreq:
     aura: 1.0.0b19

@@ -1,0 +1,214 @@
+# Parts read on a real Mac, or listed in a published teardown: one line per Mac and part. New sightings go here.
+# who: ours, team, outside tester, or teardown. 'read' = we read it on a Mac in that month; 'src' = a public page that shows it.
+# version: only when it is known which version of the model that Mac is. Never anything that points to one Mac or its owner.
+seen:
+  - {board: j700, part: nor-ef6515, version: 'a18-pro-6c5g:reader', who: ours, read: November 2026, src: 'https://github.com/aurora-silicon/linux/pull/862'}
+  - {board: j700, part: ssd-ap0512z, version: 'a18-pro-6c5g:reader', who: ours, read: December 2026}
+  - {board: j700, part: cs42l83, version: 'a18-pro-6c5g:reader', who: ours, read: December 2026}
+  - {board: j700, part: imx558-1925_03, version: 'a18-pro-6c5g:reader', who: ours, read: December 2026}
+  - {board: j700, part: mt7932, version: 'a18-pro-6c5g:reader', who: ours, read: December 2026}
+  - {board: j700, part: memory-hynix, version: 'a18-pro-6c5g:reader', who: ours, read: November 2026}
+  - {board: j700, part: touch-id-13142, version: 'a18-pro-6c5g:reader', who: ours, read: November 2026}
+  - {board: j700, part: nor-c88315, version: 'a18-pro-6c5g:no-reader', who: team, src: 'https://github.com/aurora-silicon/linux/pull/862'}
+  - {board: j700, part: ssd-ap0256z, version: 'a18-pro-6c5g:no-reader', who: team, read: November 2026}
+  - {board: j700, part: memory-hynix, version: 'a18-pro-6c5g:no-reader', who: team, read: November 2026}
+  - {board: j700, part: mt7932, version: 'a18-pro-6c5g:no-reader', who: team, read: November 2026}
+  - {board: j700, part: nor-ef6515, who: outside tester, note: 'a second Neo, reader not recorded', src: 'https://github.com/aurora-silicon/linux/pull/2817'}
+  - {board: j700, part: memory-hynix, version: 'a18-pro-6c5g:no-reader', who: outside tester, src: 'https://github.com/GravityLinux/adt-collection/blob/master/26.6.2/t8140-j700.txt'}
+  - {board: j316s, part: nor-ef6017, who: ours, read: November 2026}
+  - {board: j316s, part: bcm4387, who: ours, read: December 2026}
+  - {board: j316s, part: cs42l84, who: ours, read: December 2026}
+  - {board: j316s, part: imx558-1921_01, who: ours, read: December 2026}
+  - {board: j316s, part: vd6286, who: ours, read: December 2026}
+  - {board: j316s, part: ssd-ap1024r, who: ours, read: December 2026}
+  - {board: j316s, part: gl9755, who: ours, read: December 2026}
+  - {board: j316s, part: memory-samsung, who: ours, read: November 2026}
+  - {board: j413, part: bcm4387, who: ours, read: December 2026}
+  - {board: j413, part: cs42l84, who: ours, read: December 2026}
+  - {board: j413, part: imx558-1922_02, who: ours, read: December 2026}
+  - {board: j413, part: vd6286, who: ours, read: December 2026}
+  - {board: j413, part: ssd-ap0256z, who: ours, read: December 2026}
+  - {board: j413, part: memory-hynix, who: ours, read: November 2026}
+  - {board: j413, part: imx558-1922_02, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/6700'}
+  - {board: j473, part: nor-c22b27, who: ours, read: December 2026}
+  - {board: j473, part: bcm4388, who: ours, read: December 2026}
+  - {board: j473, part: bcm57762, who: ours, read: December 2026}
+  - {board: j473, part: asm3142, who: ours, read: December 2026}
+  - {board: j473, part: cs42l84, who: ours, read: December 2026}
+  - {board: j473, part: ssd-ap0256z, who: ours, read: December 2026}
+  - {board: j473, part: memory-hynix, who: ours, read: November 2026}
+  - {board: j615, part: nor-ef6517, who: ours, read: December 2026}
+  - {board: j615, part: bcm4388, who: ours, read: December 2026}
+  - {board: j615, part: cs42l84, who: ours, read: December 2026}
+  - {board: j615, part: imx558-1921_01, who: ours, read: December 2026}
+  - {board: j615, part: vd6286, who: ours, read: December 2026}
+  - {board: j615, part: ssd-ap0256z, who: ours, read: December 2026}
+  - {board: j615, part: memory-hynix, who: ours, read: November 2026}
+  - {board: j615, part: touch-id-13138, who: ours, read: November 2026}
+  - {board: j713, part: nor-c88317, version: m4-10c8g, who: ours, read: November 2026}
+  - {board: j713, part: imx958-2224_01, version: m4-10c8g, who: ours, read: November 2026}
+  - {board: j713, part: bcm4388, version: m4-10c8g, who: ours, read: December 2026}
+  - {board: j713, part: cs42l84, version: m4-10c8g, who: ours, read: December 2026}
+  - {board: j713, part: ssd-ap0256z, version: m4-10c8g, who: ours, read: November 2026}
+  - {board: j713, part: memory-hynix, version: m4-10c8g, who: ours, read: November 2026}
+  - {board: j713, part: touch-id-13142, version: m4-10c8g, who: ours, read: November 2026}
+  - {board: j713, part: memory-hynix, who: outside tester, src: 'https://github.com/GravityLinux/adt-collection/blob/master/26.5.1/t8132-j713.txt'}
+  - {board: j616s, part: nor-c22b27, who: ours, read: December 2026}
+  - {board: j616s, part: bcm4388, who: ours, read: December 2026}
+  - {board: j616s, part: cs42l84, who: ours, read: December 2026}
+  - {board: j616s, part: imx958-2224_01, who: ours, read: December 2026}
+  - {board: j616s, part: vd6286, who: ours, read: December 2026}
+  - {board: j616s, part: gl9755, who: ours, read: December 2026}
+  - {board: j616s, part: ssd-ap0512z, who: ours, read: December 2026}
+  - {board: j616s, part: bq40z651, who: ours, read: December 2026}
+  - {board: j616s, part: memory-micron, who: ours, read: November 2026}
+  - {board: j616s, part: touch-id-13142, who: ours, read: November 2026}
+  - {board: k114s, part: nor-c88317, version: m5-pro-18c20g, who: ours, read: December 2026}
+  - {board: k114s, part: n1, version: m5-pro-18c20g, who: ours, read: December 2026}
+  - {board: k114s, part: cs42l84, version: m5-pro-18c20g, who: ours, read: December 2026}
+  - {board: k114s, part: gl9755, version: m5-pro-18c20g, who: ours, read: December 2026}
+  - {board: k114s, part: ssd-ap1024z, version: m5-pro-18c20g, who: ours, read: December 2026}
+  - {board: k114s, part: imx958-2226_01, version: m5-pro-18c20g, who: ours, read: December 2026}
+  - {board: k114s, part: memory-samsung, version: m5-pro-18c20g, who: ours, read: November 2026}
+  - {board: k114s, part: touch-id-13142, version: m5-pro-18c20g, who: ours, read: November 2026}
+  - {board: k116s, part: memory-samsung, who: outside tester, src: 'https://github.com/aurora-silicon/adt-collection/blob/main/live/27.2/t6050-k116s.txt'}
+  - {board: j714s, part: nor-ef6517, version: m5-pro-18c20g, who: team, src: 'https://github.com/aurora-silicon/linux/pull/5349'}
+  - {board: j714s, part: memory-micron, version: m5-pro-18c20g, who: team, read: November 2026}
+  - {board: j714s, part: touch-id-13142, version: m5-pro-18c20g, who: team, read: November 2026}
+  - {board: j716c, part: memory-micron, who: outside tester, src: 'https://github.com/aurora-silicon/adt-collection/blob/main/live/27.2/t6050-j716c.txt'}
+  - {board: j773g, part: nor-c88317, who: team, src: 'https://github.com/aurora-silicon/linux/pull/2625'}
+  - {board: j773g, part: ssd-ap0512z, who: team, src: 'https://github.com/aurora-silicon/linux/pull/7190'}
+  - {board: j773g, part: memory-hynix, who: outside tester, src: 'https://github.com/GravityLinux/adt-collection/blob/master/26.6.2/t8132-j773.txt'}
+  - {board: j773s, part: memory-hynix, who: outside tester, src: 'https://github.com/GravityLinux/adt-collection/blob/master/26.6.2/t6040-j773s.txt'}
+  - {board: j616c, part: memory-hynix, who: outside tester, src: 'https://github.com/GravityLinux/adt-collection/blob/master/26.6.2/t6041-j616c.txt'}
+  - {board: j616c, part: ssd-ap1024z, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5628'}
+  - {board: j616c, part: imx958-2224_01, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/5687'}
+  - {board: j614s, part: nor-c88317, who: outside tester, note: first J614s, src: 'https://github.com/aurora-silicon/linux/issues/3315'}
+  - {board: j614s, part: nor-ef6517, who: outside tester, note: second and third J614s, src: 'https://github.com/aurora-silicon/linux/issues/3315'}
+  - {board: j614s, part: bcm4388, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/795'}
+  - {board: j614c, part: ssd-ap8192z, who: outside tester, src: 'https://github.com/aurora-silicon/aura/pull/267'}
+  - {board: j575c, part: ssd-ap1024z, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/1498'}
+  - {board: j775d, part: nor-c88317, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/3099'}
+  - {board: j813, part: nor-ef6517, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/2817'}
+  - {board: j813, part: ssd-ap0512z, who: outside tester, src: 'https://github.com/aurora-silicon/Glass/pull/12'}
+  - {board: j813, part: imx958-2224_01, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/7159'}
+  - {board: j815, part: imx958-2226_02, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/2194'}
+  - {board: j873g, part: nor-ef6514, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/3441'}
+  - {board: j873g, part: ssd-ap0256z, who: outside tester, src: 'https://github.com/aurora-silicon/aurora-silicon.github.io/pull/62'}
+  - {board: j873g, part: memory-hynix, who: outside tester, src: 'https://github.com/GravityLinux/adt-collection/blob/master/27.0/t8152-j873.txt'}
+  - {board: j804, part: memory-hynix, who: outside tester, src: 'https://github.com/aurora-silicon/adt-collection/blob/main/live/27.2/t8152-j804.txt'}
+  - {board: j704, part: ssd-ap1024z, who: outside tester, src: 'https://github.com/aurora-silicon/hardware-validation/pull/91'}
+  - {board: j704, part: imx958-2224_01, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/3931'}
+  - {board: j516s, part: ssd-ap0512z, who: team, src: 'https://github.com/aurora-silicon/linux/pull/3438'}
+  - {board: j516s, part: imx558-1921_01, who: team, src: 'https://github.com/aurora-silicon/linux/pull/3953'}
+  - {board: j516c, part: ssd-ap2048z, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/4021'}
+  - {board: j613, part: ssd-ap0512z, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/4021'}
+  - {board: j613, part: imx558-1921_01, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/4021'}
+  - {board: j613, part: cs42l84, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/4021'}
+  - {board: j313, part: ssd-ap0512q, who: outside tester, note: first J313, src: 'https://github.com/aurora-silicon/hardware-validation/issues/21'}
+  - {board: j313, part: ssd-ap0256q, who: outside tester, note: second J313, src: 'https://github.com/aurora-silicon/linux/pull/4212'}
+  - {board: j313, part: imx248-1820_01, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/6932'}
+  - {board: j316c, part: imx558-1921_01, who: outside tester, src: 'https://github.com/aurora-silicon/aura/pull/433'}
+  - {board: j700, part: nor-gigadevice-unread, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: nand-sandisk-512, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: memory-hynix, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: bcm5976, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: charger-338s01330, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: vl122, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: cs42l83, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: max98360, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: sn201202x, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: mt7932, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j700, part: w25q80dv, who: teardown, note: 'iFixit, board with a 512 GB storage chip', src: 'https://www.ifixit.com/Teardown/MacBook+Neo+Chip+ID/213457'}
+  - {board: j413, part: nor-mx25s6473f, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: nand-hynix-256, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: memory-hynix, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: charger-raa489900, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: sn012776, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: cd3217, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: gd25q80e, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j413, part: w25q80dv, who: teardown, note: 'iFixit, one 256 GB storage chip', src: 'https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816'}
+  - {board: j456, part: nor-mx25u6472f, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: w25q80dv, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: w25q40ew, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: nand-kioxia-128, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: memory-hynix, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: cd3218, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: bcm57762, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: asm3142, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: cs42l83, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j456, part: ssm3515, who: teardown, note: 'iFixit; four-port model, by its ASM3142 USB controller', src: 'https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Full+Chip+ID/142907'}
+  - {board: j314s, part: nor-mx25u6472f, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: w25q80dv, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: w25q80ew, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: nand-kioxia-128, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: memory-samsung, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: cd3217, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: charger-isl9240, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: bcm5976, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: cs42l84, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j314s, part: sn012776, who: teardown, note: 'iFixit, 16 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718'}
+  - {board: j514s, part: w25q64ne, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: gd25q80e, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: w25q80dv, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: w25x40cl, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: nand-kioxia-k5a3-128, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: sn25a12, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: charger-raa489901, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: cs42l84, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j514s, part: sn012776, who: teardown, note: 'iFixit, 18 GB', src: 'https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049'}
+  - {board: j313, part: bcm5976, who: teardown, note: 'iFixit, touchpad board', src: 'https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Late+2020+Trackpad+Chip+ID/181177'}
+  - {board: j313, part: mx25l2006e, who: teardown, note: 'iFixit, touchpad board', src: 'https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Late+2020+Trackpad+Chip+ID/181177'}
+  - {board: j313, part: nor-w25q64jw, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j313, part: nand-sandisk-sdrgjhi4, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j313, part: memory-hynix, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j313, part: cd3217, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j293, part: nor-w25q64jw, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j293, part: nand-kioxia-kicm232, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j293, part: memory-hynix, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j293, part: cd3217, who: teardown, note: 'iFixit, 8 GB; one chip list for the Air and the Pro', src: 'https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new'}
+  - {board: j773g, part: w25q64ne, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: w25x40cl, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: mx25v2035f, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: gd25q80e, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: nand-sandisk-128, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: memory-micron, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: sn26a23, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: bcm57762, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: gl3590, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: cs42l84, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: sn012776, who: teardown, note: 'iFixit, 1 Gb Ethernet, two 128 GB chips', src: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+  - {board: j773g, part: nor-mx25s6473f, who: teardown, note: 'ChargerLAB, 1 Gb Ethernet, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+  - {board: j773g, part: w25q64ne, who: teardown, note: 'ChargerLAB, 1 Gb Ethernet, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+  - {board: j773g, part: nand-k5a4-256, who: teardown, note: 'ChargerLAB, 1 Gb Ethernet, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+  - {board: j773g, part: sn26a43, who: teardown, note: 'ChargerLAB, 1 Gb Ethernet, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+  - {board: j773g, part: bcm57762, who: teardown, note: 'ChargerLAB, 1 Gb Ethernet, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+  - {board: j773g, part: ps190, who: teardown, note: 'ChargerLAB, 1 Gb Ethernet, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+  - {board: j414s, part: nand-256-unnamed, who: teardown, note: 'iFixit, two 256 GB chips', src: 'https://www.ifixit.com/News/71442/tearing-down-the-14-macbook-pro-with-apples-help'}
+  - {board: j414s, part: memory-hynix, who: teardown, note: 'iFixit, two 256 GB chips', src: 'https://www.ifixit.com/News/71442/tearing-down-the-14-macbook-pro-with-apples-help'}
+  - {board: j873g, part: gd25uf64e-tb, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: gd-j2ee, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: gd-q4ee, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: nand-hynix-hn3t1ht, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: memory-micron, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: sn26a43, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: vl822, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: rtl8125cp, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j873g, part: ps190, who: teardown, note: ChargerLAB, src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+  - {board: j775c, part: gd25uf64e-main, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: gd25uf64e-tb, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: gd-j2ee, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: w25x40cl, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: nand-sandisk-256, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: sn26a43, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: vl822, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: asm3142, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: rtl8127a, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j775c, part: ps190, who: teardown, note: 'ChargerLAB, two 256 GB chips', src: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+  - {board: j316s, part: nand-kioxia-256, who: teardown, note: 'TechInsights, 16 GB, four 256 GB chips', src: 'https://www.techinsights.com/blog/teardown-apple-macbook-pro-16'}
+  - {board: j316s, part: memory-samsung, who: teardown, note: 'TechInsights, 16 GB, four 256 GB chips', src: 'https://www.techinsights.com/blog/teardown-apple-macbook-pro-16'}
+  - {board: j316s, part: panel-lg, who: teardown, note: 'TechInsights, 16 GB, four 256 GB chips', src: 'https://www.techinsights.com/blog/teardown-apple-macbook-pro-16'}
+  - {board: j316s, part: battery-desay, who: teardown, note: 'TechInsights, 16 GB, four 256 GB chips', src: 'https://www.techinsights.com/blog/teardown-apple-macbook-pro-16'}
+  - {board: j316s, part: bcm5976, who: teardown, note: 'TechInsights, 16 GB, four 256 GB chips', src: 'https://www.techinsights.com/blog/teardown-apple-macbook-pro-16'}
+  - {board: j873g, part: rtl8127a, who: outside tester, src: evidence/j873g/20261209-board-rows.log}
+  - {board: j775d, part: rtl8127a, who: outside tester, src: evidence/j775d/20261207-wol.log}

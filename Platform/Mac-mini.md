@@ -93,3 +93,22 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 - ❌ **j873g** Thread radio (802.15.4) on Apple N1: FW 27.2; no 802.15.4/wpan interface exposed on Apple N1; tracked in linux#2390. (https://github.com/aurora-silicon/linux/issues/2390)
 - ⚠️ **j873g** HDMI-CEC (/dev/cec0): T8152 iBoot dcpav-cec-interface-ep registers /dev/cec0 on 32ae00000.display and reads phys_addr 1.0.0.0 via GetEdidAttrs; LA polling fails (tx_status=0x00a0) on attached desktop monitor without a live CEC responder, so live bus TX/RX still needs a CEC-capable TV/AVR sink. (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md)
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [Mac mini (M1, 2020)](../Boards/j274.md#versions-of-this-mac) `j274` | 8 CPU / 8 GPU cores | ✅ [started (kernel `9017509234a5`)](../Boards/j274.md#validation) |
+| [Mac mini (M2, 2023)](../Boards/j473.md#versions-of-this-mac) `j473` | 8 CPU / 10 GPU cores | ✅ [started (kernel `b06c27f1b913`)](../Boards/j473.md#validation) |
+| [Mac mini (M2 Pro, 2023)](../Boards/j474s.md#versions-of-this-mac) `j474s` | 10 CPU / 16 GPU cores | ⬜ no start recorded |
+| [Mac mini (M2 Pro, 2023)](../Boards/j474s.md#versions-of-this-mac) `j474s` | 12 CPU / 19 GPU cores | ⬜ no start recorded |
+| [Mac mini (M4, 2024)](../Boards/j773g.md#versions-of-this-mac) `j773g` | 10 CPU / 10 GPU cores | ✅ [started (kernel `e5ad5200035c`)](../Boards/j773g.md#validation) |
+| [Mac mini (M4 Pro, 2024)](../Boards/j773s.md#versions-of-this-mac) `j773s` | 12 CPU / 16 GPU cores | ✅ [started (outside tester, kernel `940c982ce629`)](https://github.com/aurora-silicon/linux/issues/1479) |
+| [Mac mini (M4 Pro, 2024)](../Boards/j773s.md#versions-of-this-mac) `j773s` | 14 CPU / 20 GPU cores | ✅ [started (outside tester)](https://github.com/aurora-silicon/aura/pull/795) |
+| [Mac mini (M5 Pro, 2026)](../Boards/j873s.md#versions-of-this-mac) `j873s` | 15 CPU / 16 GPU cores | ⬜ no start recorded |
+| [Mac mini (M5 Pro, 2026)](../Boards/j873s.md#versions-of-this-mac) `j873s` | 18 CPU / 20 GPU cores | ⚠️ [ran, start only partly shown (outside tester)](https://github.com/aurora-silicon/linux/pull/5733) |
+| [Mac mini (M6)](../Boards/j873g.md#versions-of-this-mac) `j873g` | 12 CPU / 12 GPU cores | ✅ [started (kernel `63108936100b`)](../Boards/j873g.md#validation) |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""ledger: look up any Mac, chip version, number or part.
+
+  ledger find J714s | Mac17,9 | A3426 | T6050 | MGDN4 | "M5 Pro 16" | c88315
+  ledger variants j700
+  ledger filter --soc T6050 --gpu-cores 16 --never-run
+
+Add --json for scripts. The data: ledger/, boards.yml, chips.yml and status/ (see CONTRIBUTING.md).
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import infobase  # noqa: E402
+import ledger_data as L  # noqa: E402
+
+INSTALLER = "https://raw.githubusercontent.com/aurora-silicon/aurora-installer/main/macOS/scripts/supported-models.json"
+
+
+def read_status(board):
+    p = os.path.join(infobase.ROOT, "status", f"{board}.yml")
+    if not os.path.exists(p):
+        return {}
+    with open(p) as f:
+        return (L.read_yaml(f) or {}).get("features") or {}
+
+
+def plain(s):
+    """Markdown to terminal text."""
+    return re.sub(r"\[([^\]]*)\]\(([^)]*(?:\([^)]*\)[^)]*)*)\)", r"\1", s).replace("`", "")
+
+
+def dump(x):
+    print(json.dumps(x, indent=1, ensure_ascii=False, default=str))
+
+
+def words(s):
+    """Words of a name. 'M5 Pro' is one word, so that it doesn't match the MacBook Pro with an M5 Max."""
+    return set(re.findall(r"\w+", re.sub(r"\b(m\d|a18) (pro|max|ultra)\b", r"\1\2", s.lower())))
+
+
+class Ledger:
+    def __init__(self):
+        self.d = L.load(infobase.ROOT)
+        self.models = L.models(infobase.ROOT, infobase.boards(), read_status)
+        self.chips = {c["id"]: c["name"].split(" (")[0] for c in infobase.chips()}
+
+    def line(self, m, v):
+        return f"{self.chips[m['chip']]}, {L.differs_words(m, v)}"
+
+    def find_parts(self, q):
+        hits = []
+        for i, p in self.d["parts"]["parts"].items():
+            names = re.findall(r"[\w-]+", p["name"].lower())
+            if q in (i, p.get("jedec_id"), p["name"].lower()) or (len(q) >= 5 and any(c.isdigit() for c in q) and any(w.startswith(q) for w in names)):
+                where = {m["board"]: ps[i].get("seen", []) for m in self.models for ps in m["parts"].values() if i in ps}
+                hits.append({"part": i, **p, "boards": where})
+        return hits
+
+    def find_macs(self, q):
+        out = []
+        stem = re.sub(r"(xx|[a-z]{2})/a$", "", q)
+        for m in self.models:
+            i = m["identifiers"]
+            exact = {str(x).lower() for x in [m["board"], m["soc"], i["model_identifier"], i["board_config"], i["board_id"], i["chip_id"], i["first_build"],
+                     *i.get("apple_pages_say", []), *i["a_numbers"], *i["fcc_ids"], *i["device_trees"], *(i["cpu_id_parts"] or []), *i.get("part_numbers", [])]}
+            text = [words(f"{m['name']} {m['board']} {self.line(m, v)}") for v in m["versions"]]
+            if q in exact or stem in exact or any(words(q) <= t for t in text):
+                out.append(m)
+        return out
+
+
+def find(a, led):
+    q = " ".join(a.what).lower()
+    hits = led.find_parts(q)
+    if hits:
+        if a.json:
+            return dump(hits)
+        for h in hits:
+            print(f"{plain(L.part_name(h))}\n  Driver: {h['driver']}" + (f" ({h['driver_where']})" if h.get("driver_where") else ""))
+            for b, seen in h["boards"].items():
+                m = next(m for m in led.models if m["board"] == b)
+                print(f"  {b}: " + plain(L._seen_words(m, seen, "")).replace("<br>", " | "))
+        return
+    ms = led.find_macs(q)
+    if a.json:
+        return dump([{**m, "skus": L.skus([m])} for m in ms])
+    if not ms:
+        sys.exit("Nothing found.")
+    for m in ms:
+        i = m["identifiers"]
+        print(f"{m['name']}  [{m['board']}]")
+        print(f"  {i['model_identifier']}" + (f" (Apple's page: {', '.join(i['apple_pages_say'])})" if i.get("apple_pages_say") else "") + f" · {', '.join(i['a_numbers'])} · FCC {', '.join(i['fcc_ids'])}")
+        print(f"  {m['soc']}, chip id {i['chip_id']}, board id {i['board_id']} ({i['board_config']}), device tree {', '.join(i['device_trees'])}")
+        print(f"  First macOS {i['first_macos']} ({i['first_build']})" + (f" · part numbers {', '.join(i['part_numbers'])}" if i.get("part_numbers") else ""))
+        for v in m["versions"]:
+            print(f"  - {led.line(m, v)}; {L.memory_words(v)}; {L.sizes(v['storage_gb'])}\n    {plain(L.start_words(v['start']))}")
+        print()
+
+
+def variants(a, led):
+    m = next((m for m in led.models if m["board"] == a.board.lower()), None)
+    if not m:
+        sys.exit(f"No board {a.board}. Try: ledger find {a.board}")
+    mk = led.d["markers"]["markers"]
+    if a.json:
+        return dump({**m, "markers": {k: mk[k] for k in m["tell_apart"]}})
+    vs, n = m["versions"], len(m["versions"])
+    print(f"{m['name']} [{m['board']}]: {n} version{'s' * (n != 1)}\n")
+    yes = {True: "yes", False: "no", None: "-"}
+    rows = {"CPU cores": [str(v["cpu_cores"]) for v in vs], "GPU cores": [str(v["gpu_cores"]) for v in vs],
+            "Touch ID reader": [yes[v["touch_id_reader"]] for v in vs], "USB-C ports": [str(v.get("usb_c_ports", "-")) for v in vs],
+            "Memory": [L.memory_words(v) for v in vs], "Storage": [L.sizes(v["storage_gb"]) for v in vs],
+            "Memory speed": [" or ".join(map(str, v["bandwidth_gbs"])) + " GB/s" for v in vs], "Options": [L.options(v) or "-" for v in vs],
+            "Start": [plain(L.start_words(v["start"])) for v in vs]}
+    for k, r in rows.items():
+        if len(set(r)) > 1 or k == "Start":
+            print(f"  {k:16} " + " | ".join(r))
+    print("\nHow software can tell:")
+    for k in m["tell_apart"]:
+        print(f"  {mk[k]['what']}: {mk[k]['seen_by']}\n    checked: {mk[k]['checked']}\n    {mk[k]['aurora']}")
+    print("\nParts:")
+    for kind, ps in m["parts"].items():
+        print(f"  {L.KINDS[kind]}" + ("" if ps else ": not read yet"))
+        for p, x in ps.items():
+            c = led.d["parts"]["parts"][p]
+            print(f"    {plain(L.part_name(c))}" + (f" x{x['count']}" if x.get("count", 1) > 1 else "") + f"; driver: {c['driver']}; "
+                  + plain(L._seen_words(m, x.get("seen"), "")).replace("<br>", " | "))
+
+
+def offered():
+    """What the installer offers right now, from its own repository: no second list here."""
+    with urllib.request.urlopen(INSTALLER, timeout=20) as r:
+        return {x.removeprefix("apple,") for x in json.load(r)["supported"]}
+
+
+def filt(a, led):
+    now = offered() if a.offered else None
+    out = []
+    for m in led.models:
+        for v in m["versions"]:
+            if all([not a.model or a.model.lower() in (m["board"], m["identifiers"]["model_identifier"].lower()),
+                    not a.soc or a.soc.lower() in (m["soc"].lower(), led.chips[m["chip"]].lower()),
+                    a.gpu_cores is None or v["gpu_cores"] == a.gpu_cores, a.cpu_cores is None or v["cpu_cores"] == a.cpu_cores,
+                    a.touchid is None or v["touch_id_reader"] == (a.touchid == "yes"), a.memory is None or a.memory in v["memory_gb"] + v.get("memory_gb_withdrawn", []),
+                    not a.never_run or v["start"]["state"] == "untested", not a.not_recorded or v["start"]["state"] == "unknown",
+                    now is None or m["board"] in now]):
+                out.append((m, v))
+    if a.json:
+        return dump([{"board": m["board"], "name": m["name"], "soc": m["soc"], **v} for m, v in out])
+    for m, v in out:
+        print(f"{L.MARK[v['start']['state']]} {m['board']:7} {m['name']}: {led.line(m, v)}")
+    print(f"{len(out)} version{'s' * (len(out) != 1)}")
+
+
+def main():
+    p = argparse.ArgumentParser(prog="ledger", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(required=True)
+    s = sub.add_parser("find", help="any name, number or part")
+    s.add_argument("what", nargs="+")
+    s.set_defaults(f=find)
+    s = sub.add_parser("variants", help="the versions of one Mac side by side, and its parts")
+    s.add_argument("board")
+    s.set_defaults(f=variants)
+    s = sub.add_parser("filter", help="versions that meet every condition")
+    s.set_defaults(f=filt)
+    s.add_argument("--model", help="board or model identifier")
+    s.add_argument("--soc", help="T6050 or 'M5 Pro'")
+    s.add_argument("--gpu-cores", type=int)
+    s.add_argument("--cpu-cores", type=int)
+    s.add_argument("--touchid", choices=["yes", "no"], help="built-in reader")
+    s.add_argument("--memory", type=int, help="GB")
+    s.add_argument("--never-run", action="store_true", help="no start recorded")
+    s.add_argument("--not-recorded", action="store_true", help="the model has started, the version wasn't recorded")
+    s.add_argument("--offered", action="store_true", help="only what the installer offers now (reads its public list)")
+    for x in sub.choices.values():
+        x.add_argument("--json", action="store_true")
+    a = p.parse_args()
+    a.f(a, Ledger())
+
+
+if __name__ == "__main__":
+    main()

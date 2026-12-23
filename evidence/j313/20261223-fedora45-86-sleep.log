@@ -1,0 +1,166 @@
+# Kernel wake records: individual deep sleeps and the overnight sleep
+=== Linux version 7.3.0-86.fc45.aurora.aarch64
+2026-12-22T17:59:48+01:00 kernel: apple-sleep 23b700000.sleep-controller: deep sleep is the default: boot object resumes 0
+2026-12-22T18:19:09+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T19:15:26+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+2026-12-22T19:15:26+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-22T19:15:26+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 00 20 00 00 00 00 00: trackpadkeyboard
+2026-12-22T19:15:26+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T19:15:26+01:00 kernel: PM: suspend exit
+=== Linux version 7.3.0-86.fc45.aurora.aarch64
+2026-12-22T19:38:25+01:00 kernel: apple-sleep 23b700000.sleep-controller: deep sleep is the default: boot object resumes 0
+2026-12-22T19:53:39+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T20:41:46+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+2026-12-22T20:41:46+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-22T20:41:46+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 00 20 00 00 00 00 00: trackpadkeyboard
+2026-12-22T20:41:46+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T20:41:46+01:00 kernel: PM: suspend exit
+=== Linux version 7.3.0-86.fc45.aurora.aarch64
+2026-12-22T21:03:08+01:00 kernel: apple-sleep 23b700000.sleep-controller: deep sleep is the default: boot object resumes 0
+2026-12-22T21:18:22+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T21:24:14+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+2026-12-22T21:24:14+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-22T21:24:14+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 00 20 00 00 00 00 00: trackpadkeyboard
+2026-12-22T21:24:14+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T21:24:14+01:00 kernel: PM: suspend exit
+2026-12-22T21:36:33+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T21:37:33+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+2026-12-22T21:37:33+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: NUB.SPMI0Sw3IRQ
+2026-12-22T21:37:33+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+2026-12-22T21:37:33+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T21:37:33+01:00 kernel: PM: suspend exit
+2026-12-22T21:37:54+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T21:38:21+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+2026-12-22T21:38:21+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-22T21:38:21+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 00 20 00 00 00 00 00: trackpadkeyboard
+2026-12-22T21:38:21+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T21:38:21+01:00 kernel: PM: suspend exit
+2026-12-22T21:38:43+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T21:39:43+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 3 -> 4
+2026-12-22T21:39:43+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: NUB.SPMI0Sw3IRQ
+2026-12-22T21:39:43+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+2026-12-22T21:39:43+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T21:39:43+01:00 kernel: PM: suspend exit
+2026-12-22T22:04:36+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T22:05:10+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 4 -> 5
+2026-12-22T22:05:10+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-22T22:05:10+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 01 00 00 00 00 00 00: lid
+2026-12-22T22:05:10+01:00 kernel: macsmc 23e400000.smc: woken for the lid, which is open
+2026-12-22T22:05:10+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T22:05:10+01:00 kernel: PM: suspend exit
+2026-12-22T22:05:55+01:00 kernel: PM: suspend entry (deep)
+2026-12-22T22:06:32+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 5 -> 6
+2026-12-22T22:06:32+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-22T22:06:32+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 01 00 00 00 00 00 00: lid
+2026-12-22T22:06:32+01:00 kernel: macsmc 23e400000.smc: woken for the lid, which is open
+2026-12-22T22:06:32+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-22T22:06:32+01:00 kernel: PM: suspend exit
+2026-12-22T23:27:46+01:00 kernel: PM: suspend entry (deep)
+2026-12-23T12:21:43+01:00 kernel: apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 56 -> 57
+2026-12-23T12:21:43+01:00 kernel: apple-sleep 23b700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-23T12:21:43+01:00 kernel: macsmc 23e400000.smc: wake record: MBSE 0x10050, MBSW 00 00 20 00 00 00 00 00: trackpadkeyboard
+2026-12-23T12:21:43+01:00 kernel: apple-sleep 23b700000.sleep-controller: PCIe quiesce: L2 reached on 1 port(s)
+2026-12-23T12:21:43+01:00 kernel: PM: suspend exit
+
+# Stress test, one line per cycle. kernel_problems: matches for warnings, oopses, refused or failed sleeps, NVMe resets (brcmfmac scan-abort errors are not counted here)
+mode,cycle,time,asleep_ms,success_delta,fail_delta,wake,wifi_s,bt,cpus,nvme_ok,failed_units,kernel_problems,charge_now
+deep,1,22:12:03,31275,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3728000
+deep,2,22:12:40,31680,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3727000
+deep,3,22:13:17,31812,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3727000
+deep,4,22:13:55,32696,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3726000
+deep,5,22:14:32,31749,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3726000
+deep,6,22:15:09,31769,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3725000
+deep,7,22:15:50,31802,1,0,NUB.SPMI0Sw3IRQ,8,yes,8,yes,1,0,3725000
+deep,8,22:16:28,32291,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3724000
+deep,9,22:17:05,31839,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3724000
+deep,10,22:17:42,31906,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3723000
+deep,11,22:18:19,31061,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3723000
+deep,12,22:18:58,31917,1,0,NUB.SPMI0Sw3IRQ,6,yes,8,yes,1,0,3722000
+deep,13,22:19:35,31806,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3722000
+deep,14,22:20:12,31865,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3721000
+deep,15,22:20:49,31709,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3721000
+deep,16,22:21:28,31896,1,0,NUB.SPMI0Sw3IRQ,6,yes,8,yes,1,0,3720000
+deep,17,22:22:07,31903,1,0,NUB.SPMI0Sw3IRQ,6,yes,8,yes,1,0,3719000
+deep,18,22:22:44,31864,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3719000
+deep,19,22:23:21,31795,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3718000
+deep,20,22:23:58,31825,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3718000
+deep,21,22:24:35,31868,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3718000
+deep,22,22:25:12,31768,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3717000
+deep,23,22:25:49,31816,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3717000
+deep,24,22:26:27,31797,1,0,NUB.SPMI0Sw3IRQ,5,yes,8,yes,1,0,3716000
+deep,25,22:27:04,31861,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3716000
+deep,26,22:27:41,31871,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3715000
+deep,27,22:28:18,31632,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3715000
+deep,28,22:28:55,31869,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3714000
+deep,29,22:29:34,31807,1,0,NUB.SPMI0Sw3IRQ,6,yes,8,yes,1,0,3714000
+deep,30,22:30:11,31836,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3713000
+deep,31,22:30:48,31877,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3713000
+deep,32,22:31:25,31848,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3712000
+deep,33,22:32:02,31798,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3712000
+deep,34,22:32:39,31752,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3711000
+deep,35,22:33:16,31835,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3711000
+deep,36,22:33:53,31835,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3711000
+deep,37,22:34:30,31880,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3710000
+deep,38,22:35:07,31857,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3710000
+deep,39,22:35:44,31815,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3709000
+deep,40,22:36:21,31842,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3709000
+deep,41,22:36:58,31708,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3708000
+deep,42,22:37:35,31762,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3708000
+deep,43,22:38:13,31780,1,0,NUB.SPMI0Sw3IRQ,5,yes,8,yes,1,0,3707000
+deep,44,22:38:50,31867,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3707000
+deep,45,22:39:27,31780,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3706000
+deep,46,22:40:04,31795,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3706000
+deep,47,22:40:41,31809,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3705000
+deep,48,22:41:20,31842,1,0,NUB.SPMI0Sw3IRQ,6,yes,8,yes,1,0,3705000
+deep,49,22:41:59,31850,1,0,NUB.SPMI0Sw3IRQ,6,yes,8,yes,1,0,3704000
+deep,50,22:42:37,32302,1,0,NUB.SPMI0Sw3IRQ,4,yes,8,yes,1,0,3704000
+s2idle,1,22:43:13,31595,1,0,,2,yes,8,yes,1,0,3703000
+s2idle,2,22:43:49,31893,1,0,,3,yes,8,yes,1,0,3702000
+s2idle,3,22:44:24,31607,1,0,,2,yes,8,yes,1,0,3701000
+s2idle,4,22:45:01,32080,1,0,,2,yes,8,yes,1,0,3701000
+s2idle,5,22:45:36,31909,1,0,,2,yes,8,yes,1,0,3700000
+s2idle,6,22:46:12,31946,1,0,,2,yes,8,yes,1,0,3699000
+s2idle,7,22:46:49,31964,1,0,,2,yes,8,yes,1,0,3698000
+s2idle,8,22:47:24,31909,1,0,,2,yes,8,yes,1,0,3698000
+s2idle,9,22:48:00,31883,1,0,,2,yes,8,yes,1,0,3697000
+s2idle,10,22:48:36,31947,1,0,,2,yes,8,yes,1,0,3696000
+s2idle,11,22:49:12,31940,1,0,,2,yes,8,yes,1,0,3695000
+s2idle,12,22:49:50,32020,1,0,,3,yes,8,yes,1,0,3695000
+s2idle,13,22:50:25,31893,1,0,,2,yes,8,yes,1,0,3694000
+s2idle,14,22:51:01,31902,1,0,,2,yes,8,yes,1,0,3693000
+s2idle,15,22:51:37,31798,1,0,,2,yes,8,yes,1,0,3692000
+s2idle,16,22:52:14,31994,1,0,,3,yes,8,yes,1,0,3692000
+s2idle,17,22:52:50,31693,1,0,,3,yes,8,yes,1,0,3691000
+s2idle,18,22:53:26,31926,1,0,,2,yes,8,yes,1,0,3690000
+s2idle,19,22:54:03,31915,1,0,,2,yes,8,yes,1,0,3689000
+s2idle,20,22:54:41,31900,1,0,,4,yes,8,yes,1,0,3688000
+s2idle,21,22:55:16,31880,1,0,,2,yes,8,yes,1,0,3688000
+s2idle,22,22:55:52,31940,1,0,,2,yes,8,yes,1,0,3687000
+s2idle,23,22:56:28,31914,1,0,,2,yes,8,yes,1,0,3686000
+s2idle,24,22:57:05,31998,1,0,,2,yes,8,yes,1,0,3685000
+s2idle,25,22:57:40,31877,1,0,,2,yes,8,yes,1,0,3685000
+s2idle,26,22:58:17,31912,1,0,,2,yes,8,yes,1,0,3684000
+s2idle,27,22:58:53,31899,1,0,,2,yes,8,yes,1,0,3683000
+s2idle,28,22:59:28,31857,1,0,,2,yes,8,yes,1,0,3682000
+s2idle,29,23:00:04,31934,1,0,,2,yes,8,yes,1,0,3682000
+s2idle,30,23:00:41,32016,1,0,,2,yes,8,yes,1,0,3681000
+s2idle,31,23:01:16,31890,1,0,,2,yes,8,yes,1,0,3680000
+s2idle,32,23:01:54,31845,1,0,,4,yes,8,yes,1,0,3679000
+s2idle,33,23:02:31,31907,1,0,,3,yes,8,yes,1,0,3678000
+s2idle,34,23:03:06,31437,1,0,,2,yes,8,yes,1,0,3678000
+s2idle,35,23:03:45,31910,1,0,,4,yes,8,yes,1,0,3677000
+s2idle,36,23:04:21,31819,1,0,,3,yes,8,yes,1,0,3676000
+s2idle,37,23:04:57,31707,1,0,,2,yes,8,yes,1,0,3675000
+s2idle,38,23:05:32,31837,1,0,,2,yes,8,yes,1,0,3674000
+s2idle,39,23:06:08,31983,1,0,,2,yes,8,yes,1,0,3674000
+s2idle,40,23:06:44,31879,1,0,,2,yes,8,yes,1,0,3673000
+s2idle,41,23:07:21,32002,1,0,,2,yes,8,yes,1,0,3672000
+s2idle,42,23:07:57,31863,1,0,,3,yes,8,yes,1,0,3671000
+s2idle,43,23:08:34,31878,1,0,,3,yes,8,yes,1,0,3671000
+s2idle,44,23:09:09,31676,1,0,,2,yes,8,yes,1,0,3670000
+s2idle,45,23:09:45,31828,1,0,,2,yes,8,yes,1,0,3669000
+s2idle,46,23:10:22,31997,1,0,,2,yes,8,yes,1,0,3668000
+s2idle,47,23:10:58,31919,1,0,,2,yes,8,yes,1,0,3668000
+s2idle,48,23:11:34,31945,1,0,,2,yes,8,yes,1,0,3667000
+s2idle,49,23:12:09,31836,1,0,,2,yes,8,yes,1,0,3666000
+s2idle,50,23:12:45,31874,1,0,,2,yes,8,yes,1,0,3665000

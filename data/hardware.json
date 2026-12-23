@@ -41,8 +41,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "16",
-   "memory_max_gb": 32,
    "adt_versions": [
     "13.5",
     "26.2",
@@ -52,6 +50,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/95",
+   "gpu_cores": "16",
+   "memory_max_gb": 32,
    "chip_name": "M1 Pro",
    "gpu_gen": "G13X",
    "validation": {
@@ -96,8 +96,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "7 or 8",
-   "memory_max_gb": 16,
    "adt_versions": [
     "11.0.1",
     "26.6.2",
@@ -105,6 +103,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/96",
+   "gpu_cores": "7 or 8",
+   "memory_max_gb": 16,
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
@@ -149,8 +149,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "8",
-   "memory_max_gb": 16,
    "adt_versions": [
     "11.0.1",
     "26.6.2",
@@ -158,6 +156,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/95",
+   "gpu_cores": "8",
+   "memory_max_gb": 16,
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
@@ -206,14 +206,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "14 or 16",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/95",
+   "gpu_cores": "14 or 16",
+   "memory_max_gb": 32,
    "chip_name": "M1 Pro",
    "gpu_gen": "G13X",
    "validation": {
@@ -262,14 +262,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "24 or 32",
-   "memory_max_gb": 64,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/95",
+   "gpu_cores": "24 or 32",
+   "memory_max_gb": 64,
    "chip_name": "M1 Max",
    "gpu_gen": "G13X",
    "validation": {
@@ -318,8 +318,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "24 or 32",
-   "memory_max_gb": 64,
    "adt_versions": [
     "13.5",
     "26.6.2",
@@ -327,6 +325,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/95",
+   "gpu_cores": "24 or 32",
+   "memory_max_gb": 64,
    "chip_name": "M1 Max",
    "gpu_gen": "G13X",
    "validation": {
@@ -361,8 +361,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "8",
-   "memory_max_gb": 16,
    "adt_versions": [
     "11.0.1",
     "13.5",
@@ -371,6 +369,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/94",
+   "gpu_cores": "8",
+   "memory_max_gb": 16,
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
@@ -406,14 +406,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "24 or 32",
-   "memory_max_gb": 64,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/103",
+   "gpu_cores": "24 or 32",
+   "memory_max_gb": 64,
    "chip_name": "M1 Max",
    "gpu_gen": "G13X",
    "validation": {
@@ -448,8 +448,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "48 or 64",
-   "memory_max_gb": 128,
    "adt_versions": [
     "13.5",
     "26.6.2",
@@ -457,6 +455,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/103",
+   "gpu_cores": "48 or 64",
+   "memory_max_gb": 128,
    "chip_name": "M1 Ultra",
    "gpu_gen": "G13X",
    "validation": {
@@ -502,14 +502,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "8",
-   "memory_max_gb": 16,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/97",
+   "gpu_cores": "8",
+   "memory_max_gb": 16,
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
@@ -554,14 +554,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "7",
-   "memory_max_gb": 16,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/97",
+   "gpu_cores": "7",
+   "memory_max_gb": 16,
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
@@ -607,8 +607,6 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "8 or 10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "13.5",
     "26.6.2",
@@ -617,6 +615,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/105",
+   "gpu_cores": "8 or 10",
+   "memory_max_gb": 24,
    "chip_name": "M2",
    "gpu_gen": "G14G",
    "validation": {
@@ -651,14 +651,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/107",
+   "gpu_cores": "10",
+   "memory_max_gb": 24,
    "chip_name": "M2",
    "gpu_gen": "G14G",
    "validation": {
@@ -704,14 +704,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/105",
+   "gpu_cores": "10",
+   "memory_max_gb": 24,
    "chip_name": "M2",
    "gpu_gen": "G14G",
    "validation": {
@@ -756,14 +756,14 @@
     "wifi": "Wi-Fi 6",
     "bluetooth": "5.0"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/106",
+   "gpu_cores": "10",
+   "memory_max_gb": 24,
    "chip_name": "M2",
    "gpu_gen": "G14G",
    "validation": {
@@ -812,8 +812,6 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "16 or 19",
-   "memory_max_gb": 32,
    "adt_versions": [
     "13.5",
     "26.6.2",
@@ -821,6 +819,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/106",
+   "gpu_cores": "16 or 19",
+   "memory_max_gb": 32,
    "chip_name": "M2 Pro",
    "gpu_gen": "G14X",
    "validation": {
@@ -869,8 +869,6 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "30 or 38",
-   "memory_max_gb": 96,
    "adt_versions": [
     "13.5",
     "26.6.2",
@@ -878,6 +876,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/106",
+   "gpu_cores": "30 or 38",
+   "memory_max_gb": 96,
    "chip_name": "M2 Max",
    "gpu_gen": "G14X",
    "validation": {
@@ -926,14 +926,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "19",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/106",
+   "gpu_cores": "19",
+   "memory_max_gb": 32,
    "chip_name": "M2 Pro",
    "gpu_gen": "G14X",
    "validation": {
@@ -982,14 +982,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "30 or 38",
-   "memory_max_gb": 96,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/106",
+   "gpu_cores": "30 or 38",
+   "memory_max_gb": 96,
    "chip_name": "M2 Max",
    "gpu_gen": "G14X",
    "validation": {
@@ -1024,14 +1024,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "16 or 19",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/107",
+   "gpu_cores": "16 or 19",
+   "memory_max_gb": 32,
    "chip_name": "M2 Pro",
    "gpu_gen": "G14X",
    "validation": {
@@ -1068,14 +1068,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "30 or 38",
-   "memory_max_gb": 96,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/114",
+   "gpu_cores": "30 or 38",
+   "memory_max_gb": 96,
    "chip_name": "M2 Max",
    "gpu_gen": "G14X",
    "validation": {
@@ -1111,14 +1111,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "60 or 76",
-   "memory_max_gb": 192,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/114",
+   "gpu_cores": "60 or 76",
+   "memory_max_gb": 192,
    "chip_name": "M2 Ultra",
    "gpu_gen": "G14X",
    "validation": {
@@ -1153,8 +1153,6 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "60 or 76",
-   "memory_max_gb": 192,
    "adt_versions": [
     "13.5",
     "26.6.2",
@@ -1162,6 +1160,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/116",
+   "gpu_cores": "60 or 76",
+   "memory_max_gb": 192,
    "chip_name": "M2 Ultra",
    "gpu_gen": "G14X",
    "validation": {
@@ -1207,14 +1207,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "8 or 10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/120",
+   "gpu_cores": "8 or 10",
+   "memory_max_gb": 24,
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
@@ -1260,14 +1260,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/120",
+   "gpu_cores": "10",
+   "memory_max_gb": 24,
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
@@ -1316,14 +1316,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "10",
+   "memory_max_gb": 24,
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
@@ -1368,14 +1368,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "8",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/117",
+   "gpu_cores": "8",
+   "memory_max_gb": 24,
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
@@ -1421,14 +1421,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/117",
+   "gpu_cores": "10",
+   "memory_max_gb": 24,
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
@@ -1477,14 +1477,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "14 or 18",
-   "memory_max_gb": 36,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "14 or 18",
+   "memory_max_gb": 36,
    "chip_name": "M3 Pro",
    "gpu_gen": "G15S",
    "validation": {
@@ -1533,14 +1533,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "18",
-   "memory_max_gb": 36,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "18",
+   "memory_max_gb": 36,
    "chip_name": "M3 Pro",
    "gpu_gen": "G15S",
    "validation": {
@@ -1589,14 +1589,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "40",
+   "memory_max_gb": 128,
    "chip_name": "M3 Max (16-core CPU)",
    "gpu_gen": "G15C",
    "validation": {
@@ -1645,14 +1645,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "40",
+   "memory_max_gb": 128,
    "chip_name": "M3 Max (16-core CPU)",
    "gpu_gen": "G15C",
    "validation": {
@@ -1701,14 +1701,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "30",
-   "memory_max_gb": 96,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "30",
+   "memory_max_gb": 96,
    "chip_name": "M3 Max (14-core CPU)",
    "gpu_gen": null,
    "validation": {
@@ -1757,14 +1757,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "30",
-   "memory_max_gb": 96,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/119",
+   "gpu_cores": "30",
+   "memory_max_gb": 96,
    "chip_name": "M3 Max (14-core CPU)",
    "gpu_gen": null,
    "validation": {
@@ -1799,14 +1799,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "60 or 80",
-   "memory_max_gb": 256,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/128",
+   "gpu_cores": "60 or 80",
+   "memory_max_gb": 512,
    "chip_name": "M3 Ultra",
    "gpu_gen": null,
    "validation": {
@@ -1855,8 +1855,6 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "20",
-   "memory_max_gb": 48,
    "adt_versions": [
     "26.6.2",
     "27.0",
@@ -1865,6 +1863,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/129",
+   "gpu_cores": "20",
+   "memory_max_gb": 48,
    "chip_name": "M4 Pro",
    "gpu_gen": "G16S",
    "validation": {
@@ -1910,14 +1910,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "8 or 10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/133",
+   "gpu_cores": "8 or 10",
+   "memory_max_gb": 32,
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
@@ -1966,14 +1966,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/129",
+   "gpu_cores": "10",
+   "memory_max_gb": 32,
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
@@ -2019,18 +2019,18 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/133",
+   "gpu_cores": "10",
+   "memory_max_gb": 32,
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
-    "working": 23,
+    "working": 30,
     "applicable": 66,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md"
    }
@@ -2061,14 +2061,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/130",
+   "gpu_cores": "10",
+   "memory_max_gb": 32,
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
@@ -2113,14 +2113,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "8",
-   "memory_max_gb": 24,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/131",
+   "gpu_cores": "8",
+   "memory_max_gb": 24,
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
@@ -2165,14 +2165,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/131",
+   "gpu_cores": "10",
+   "memory_max_gb": 32,
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
@@ -2221,14 +2221,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "16 or 20",
-   "memory_max_gb": 48,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/129",
+   "gpu_cores": "16 or 20",
+   "memory_max_gb": 48,
    "chip_name": "M4 Pro",
    "gpu_gen": "G16S",
    "validation": {
@@ -2263,14 +2263,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "16 or 20",
-   "memory_max_gb": 64,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/130",
+   "gpu_cores": "16 or 20",
+   "memory_max_gb": 64,
    "chip_name": "M4 Pro",
    "gpu_gen": "G16S",
    "validation": {
@@ -2319,14 +2319,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/129",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M4 Max",
    "gpu_gen": "G16C",
    "validation": {
@@ -2375,14 +2375,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/129",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M4 Max",
    "gpu_gen": "G16C",
    "validation": {
@@ -2418,14 +2418,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/141",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M4 Max",
    "gpu_gen": "G16C",
    "validation": {
@@ -2476,18 +2476,18 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "16 or 20",
-   "memory_max_gb": 64,
    "adt_versions": [
     "27.2",
     "27.2.1",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "16 or 20",
+   "memory_max_gb": 64,
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
-    "working": 64,
+    "working": 63,
     "applicable": 80,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md"
    }
@@ -2530,14 +2530,14 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "8 or 10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/135",
+   "gpu_cores": "8 or 10",
+   "memory_max_gb": 32,
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
@@ -2584,14 +2584,14 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/135",
+   "gpu_cores": "10",
+   "memory_max_gb": 32,
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
@@ -2640,14 +2640,14 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "5.3"
    },
-   "gpu_cores": "10",
-   "memory_max_gb": 32,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "10",
+   "memory_max_gb": 32,
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
@@ -2697,14 +2697,14 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "16 or 20",
-   "memory_max_gb": 64,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "16 or 20",
+   "memory_max_gb": 64,
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
@@ -2752,14 +2752,14 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
@@ -2809,14 +2809,14 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "20",
-   "memory_max_gb": 64,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "20",
+   "memory_max_gb": 64,
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
@@ -2864,14 +2864,14 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "26.6.2",
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
@@ -2907,13 +2907,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "16 or 20",
-   "memory_max_gb": 64,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/146",
+   "gpu_cores": "16 or 20",
+   "memory_max_gb": 64,
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
@@ -2950,13 +2950,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/92",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
@@ -2992,13 +2992,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "64 or 80",
-   "memory_max_gb": 512,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/92",
+   "gpu_cores": "64 or 80",
+   "memory_max_gb": 512,
    "chip_name": "M5 Ultra",
    "gpu_gen": "G17D",
    "validation": {
@@ -3049,13 +3049,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
@@ -3106,13 +3106,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "20",
-   "memory_max_gb": 64,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "20",
+   "memory_max_gb": 64,
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
@@ -3162,17 +3162,17 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "32 or 40",
-   "memory_max_gb": 128,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/142",
+   "gpu_cores": "32 or 40",
+   "memory_max_gb": 128,
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
-    "working": 0,
+    "working": 10,
     "applicable": 80,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k116c.md"
    }
@@ -3218,13 +3218,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "12",
-   "memory_max_gb": 32,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/1222",
+   "gpu_cores": "12",
+   "memory_max_gb": 32,
    "chip_name": "M6",
    "gpu_gen": "G18G",
    "validation": {
@@ -3260,13 +3260,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "12",
-   "memory_max_gb": 32,
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/93",
+   "gpu_cores": "12",
+   "memory_max_gb": 32,
    "chip_name": "M6",
    "gpu_gen": "G18G",
    "validation": {
@@ -3311,13 +3311,13 @@
     "bluetooth": "6.0",
     "thread": true
    },
-   "gpu_cores": "10 or 12",
-   "memory_max_gb": "Two-port 24; Four-port 32",
    "adt_versions": [
     "27.2",
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/1221",
+   "gpu_cores": "10 or 12",
+   "memory_max_gb": 32,
    "chip_name": "M6",
    "gpu_gen": "G18G",
    "validation": {
@@ -3352,7 +3352,7 @@
     "2x USB-C (USB 3 10 Gb/s + USB 2)",
     "3.5 mm headphone jack"
    ],
-   "touch_id": "built-in",
+   "touch_id": "512 GB model: built-in; 256 GB model: none",
    "touch_bar": false,
    "battery_wh": 36.5,
    "speakers": "2 speakers (stereo)",
@@ -3362,8 +3362,6 @@
     "wifi": "Wi-Fi 6E",
     "bluetooth": "6.0"
    },
-   "gpu_cores": "5",
-   "memory_max_gb": 8,
    "adt_versions": [
     "26.6.2",
     "27.2",
@@ -3371,6 +3369,8 @@
     "27.3"
    ],
    "discussion": "https://github.com/aurora-silicon/linux/discussions/72",
+   "gpu_cores": "5",
+   "memory_max_gb": 8,
    "chip_name": "A18 Pro",
    "gpu_gen": "G17P",
    "validation": {
@@ -3400,6 +3400,7 @@
    "soc": "T8103",
    "year": 2020,
    "dies": 1,
+   "process": "5 nm",
    "cpu": {
     "p_cores": 4,
     "e_cores": 4,
@@ -3409,10 +3410,6 @@
     "p_max_mhz": 3204,
     "e_max_mhz": 2064
    },
-   "configs": [
-    "8-core CPU (4P+4E), 7-core GPU",
-    "8-core CPU (4P+4E), 8-core GPU"
-   ],
    "gpu": {
     "gen": "G13G",
     "isa": "AGX2",
@@ -3442,9 +3439,6 @@
     "scaler": true,
     "note": "No ProRes block in DT or ADT. 2 JPEG blocks, 1 scaler (ADT). Apple's M1 spec pages give no media-engine detail; AV1 decode unknown."
    },
-   "memory": {
-    "max_gb": 16
-   },
    "io": {
     "usb4_ports": 2,
     "thunderbolt": "TB3",
@@ -3459,6 +3453,7 @@
    },
    "note": "ADT arm-io compatible is t8103 (same as the DT SoC id). Top P OPP in DT is a turbo-mode entry.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/",
     "dies": "dt:t8103.dtsi",
     "display.note": "apple-spec:https://support.apple.com/en-us/111894",
     "io.note": "adt:27.2/t8103-j313.txt",
@@ -3470,10 +3465,8 @@
     "cpu.p_max_mhz": "dt:t8103.dtsi",
     "cpu.e_max_mhz": "dt:t8103.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/111883",
-    "configs": "apple-spec:https://support.apple.com/en-us/111883",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111883",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111883",
     "ane.note": "adt:27.2/t8103-j313.txt",
     "isp": "adt:27.2/t8103-j274.txt",
@@ -3481,11 +3474,20 @@
     "display.dcpext": "adt:27.2/t8103-j313.txt",
     "display.max_external": "apple-spec:https://support.apple.com/en-us/111894",
     "media": "adt:27.2/t8103-j293.txt",
-    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111883",
     "io.usb4_ports": "adt:27.2/t8103-j313.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111883",
     "io.pcie": "dt:t8103.dtsi",
-    "firmware": "dt:t8103.dtsi"
+    "firmware": "dt:t8103.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111883",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111883",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111883"
+   },
+   "configs": [
+    "8-core CPU (4P+4E), 7-core GPU",
+    "8-core CPU (4P+4E), 8-core GPU"
+   ],
+   "memory": {
+    "max_gb": 16
    }
   },
   {
@@ -3496,6 +3498,7 @@
    "soc": "T6000",
    "year": 2021,
    "dies": 1,
+   "process": "5 nm",
    "cpu": {
     "p_cores": 8,
     "e_cores": 2,
@@ -3505,11 +3508,6 @@
     "p_max_mhz": 3228,
     "e_max_mhz": 2064
    },
-   "configs": [
-    "8-core CPU (6P+2E), 14-core GPU",
-    "10-core CPU (8P+2E), 14-core GPU",
-    "10-core CPU (8P+2E), 16-core GPU"
-   ],
    "gpu": {
     "gen": "G13X",
     "isa": "AGX2",
@@ -3559,6 +3557,7 @@
    },
    "note": "DT t6000.dtsi is a cut-down t6001.dtsi. ADT arm-io compatible is t6000. ADT lists the full 8P+2E; the 6P+2E config is a binned part. DT GPU compatible is apple,agx-g13x (mesa chip G13X).",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/",
     "dies": "dt:t6000.dtsi",
     "io.note": "adt:27.2/t6000-j314s.txt",
     "cpu": "adt:27.2/t6000-j314s.txt",
@@ -3568,10 +3567,8 @@
     "cpu.p_max_mhz": "dt:t600x-firestorm-opp.dtsi",
     "cpu.e_max_mhz": "dt:t600x-icestorm-opp.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/111902",
-    "configs": "apple-spec:https://support.apple.com/en-us/111902",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111902",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111902",
     "ane.note": "adt:27.2/t6000-j316s.txt",
     "isp": "adt:27.2/t6000-j316s.txt",
@@ -3584,13 +3581,20 @@
     "memory.type": "dt:t6000.dtsi",
     "memory.bus_bits": "dt:t6000.dtsi",
     "memory.bandwidth_gbs": "apple-spec:https://support.apple.com/en-us/111901",
-    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111901",
     "io.usb4_ports": "adt:27.2/t6000-j316s.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111901",
     "io.pcie": "dt:t600x-pciec.dtsi",
     "firmware": "dt:t6000.dtsi",
-    "note": "dt:t6000.dtsi"
-   }
+    "note": "dt:t6000.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111902",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111902",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111902"
+   },
+   "configs": [
+    "8-core CPU (6P+2E), 14-core GPU",
+    "10-core CPU (8P+2E), 14-core GPU",
+    "10-core CPU (8P+2E), 16-core GPU"
+   ]
   },
   {
    "id": "m1-max",
@@ -3601,6 +3605,7 @@
    "adt_arm_io": "t6000",
    "year": 2021,
    "dies": 1,
+   "process": "5 nm",
    "cpu": {
     "p_cores": 8,
     "e_cores": 2,
@@ -3610,10 +3615,6 @@
     "p_max_mhz": 3228,
     "e_max_mhz": 2064
    },
-   "configs": [
-    "10-core CPU (8P+2E), 24-core GPU",
-    "10-core CPU (8P+2E), 32-core GPU"
-   ],
    "gpu": {
     "gen": "G13X",
     "isa": "AGX2",
@@ -3664,6 +3665,7 @@
    },
    "note": "ADT arm-io compatible is t6000 (shared with M1 Pro). DT GPU compatible apple,agx-t6001 / agx-g13c / agx-g13s; mesa groups it as G13X.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/",
     "dies": "dt:t6001.dtsi",
     "display.note": "apple-spec:https://support.apple.com/en-us/111900",
     "io.note": "adt:27.2/t6001-j375c.txt",
@@ -3675,10 +3677,8 @@
     "cpu.e_max_mhz": "dt:t600x-icestorm-opp.dtsi",
     "adt_arm_io": "adt:27.2/t6001-j316c.txt",
     "year": "apple-spec:https://support.apple.com/en-us/111901",
-    "configs": "apple-spec:https://support.apple.com/en-us/111901",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111901",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111901",
     "ane.note": "adt:27.2/t6001-j316c.txt",
     "isp": "adt:27.2/t6001-j375c.txt",
@@ -3691,13 +3691,19 @@
     "memory.type": "dt:t6001.dtsi",
     "memory.bus_bits": "dt:t6001.dtsi",
     "memory.bandwidth_gbs": "apple-spec:https://support.apple.com/en-us/111901",
-    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111901",
     "io.usb4_ports": "adt:27.2/t6001-j375c.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111900",
     "io.pcie": "dt:t600x-pciec.dtsi",
     "firmware": "dt:t6001.dtsi",
-    "note": "dt:t6001.dtsi"
-   }
+    "note": "dt:t6001.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111902",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111902",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111902"
+   },
+   "configs": [
+    "10-core CPU (8P+2E), 24-core GPU",
+    "10-core CPU (8P+2E), 32-core GPU"
+   ]
   },
   {
    "id": "m1-ultra",
@@ -3708,6 +3714,7 @@
    "adt_arm_io": "t6000",
    "year": 2022,
    "dies": 2,
+   "process": "5 nm",
    "cpu": {
     "p_cores": 16,
     "e_cores": 4,
@@ -3717,10 +3724,6 @@
     "p_max_mhz": 3228,
     "e_max_mhz": 2064
    },
-   "configs": [
-    "20-core CPU (16P+4E), 48-core GPU",
-    "20-core CPU (16P+4E), 64-core GPU"
-   ],
    "gpu": {
     "gen": "G13X",
     "isa": "AGX2",
@@ -3769,6 +3772,7 @@
    },
    "note": "Two T6001-class dies. ADT arm-io compatible is t6000. DT GPU compatible apple,agx-t6002 / agx-g13d / agx-g13s; mesa groups it as G13X.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/",
     "display.note": "adt:27.2/t6002-j375d.txt",
     "io.note": "adt:27.2/t6002-j375d.txt",
     "cpu": "adt:27.2/t6002-j375d.txt",
@@ -3780,10 +3784,8 @@
     "adt_arm_io": "adt:27.2/t6002-j375d.txt",
     "dies": "dt:t6002.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/111900",
-    "configs": "apple-spec:https://support.apple.com/en-us/111900",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111900",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111900",
     "ane.note": "adt:27.2/t6002-j375d.txt",
     "isp": "adt:27.2/t6002-j375d.txt",
@@ -3798,8 +3800,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111900",
     "io.pcie": "dt:t6002.dtsi",
     "firmware": "dt:t6002.dtsi",
-    "note": "dt:t6002.dtsi"
-   }
+    "note": "dt:t6002.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111900",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111900",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111900"
+   },
+   "configs": [
+    "20-core CPU (16P+4E), 48-core GPU",
+    "20-core CPU (16P+4E), 64-core GPU"
+   ]
   },
   {
    "id": "m2",
@@ -3810,6 +3819,7 @@
    "adt_arm_io": "t8110",
    "year": 2022,
    "dies": 1,
+   "process": "5 nm, second generation",
    "cpu": {
     "p_cores": 4,
     "e_cores": 4,
@@ -3819,10 +3829,6 @@
     "p_max_mhz": 3504,
     "e_max_mhz": 2424
    },
-   "configs": [
-    "8-core CPU (4P+4E), 8-core GPU",
-    "8-core CPU (4P+4E), 10-core GPU"
-   ],
    "gpu": {
     "gen": "G14G",
     "isa": "AGX2",
@@ -3874,6 +3880,7 @@
    },
    "note": "ADT arm-io compatible is t8110, the DT SoC id is t8112. Top 3 P OPPs in DT are turbo-mode entries.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/",
     "dies": "dt:t8112.dtsi",
     "cpu": "adt:27.2/t8112-j413.txt",
     "cpu.p_core": "dt:t8112.dtsi",
@@ -3883,10 +3890,8 @@
     "cpu.e_max_mhz": "dt:t8112.dtsi",
     "adt_arm_io": "adt:27.2/t8112-j413.txt",
     "year": "apple-spec:https://support.apple.com/en-us/111867",
-    "configs": "apple-spec:https://support.apple.com/en-us/111867",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111867",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111867",
     "ane.note": "adt:27.2/t8112-j413.txt",
     "isp": "adt:27.2/t8112-j473.txt",
@@ -3900,14 +3905,20 @@
     "memory.type": "dt:t8112.dtsi",
     "memory.bus_bits": "dt:t8112.dtsi",
     "memory.bandwidth_gbs": "apple-spec:https://support.apple.com/en-us/111867",
-    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111867",
     "io.usb4_ports": "adt:27.2/t8112-j413.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111867",
     "io.note": "apple-spec:https://support.apple.com/en-us/111837",
     "io.pcie": "dt:t8112.dtsi",
     "firmware": "dt:t8112-j413-fw27.dts",
-    "note": "dt:t8112.dtsi"
-   }
+    "note": "dt:t8112.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111867",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111867",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111867"
+   },
+   "configs": [
+    "8-core CPU (4P+4E), 8-core GPU",
+    "8-core CPU (4P+4E), 10-core GPU"
+   ]
   },
   {
    "id": "m2-pro",
@@ -3917,6 +3928,7 @@
    "soc": "T6020",
    "year": 2023,
    "dies": 1,
+   "process": "5 nm, second generation",
    "cpu": {
     "p_cores": 8,
     "e_cores": 4,
@@ -3926,10 +3938,6 @@
     "p_max_mhz": 3504,
     "e_max_mhz": 2424
    },
-   "configs": [
-    "10-core CPU (6P+4E), 16-core GPU",
-    "12-core CPU (8P+4E), 19-core GPU"
-   ],
    "gpu": {
     "gen": "G14X",
     "isa": "AGX2",
@@ -3978,6 +3986,7 @@
    },
    "note": "DT t6020.dtsi is a cut-down t6021.dtsi. ADT arm-io compatible is t6020. ADT lists the full 8P+4E; the 6P+4E config is a binned part. DT GPU compatible apple,agx-t6020 / agx-g14x / agx-g14s; mesa chip G14X.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
     "dies": "dt:t6020.dtsi",
     "io.note": "adt:27.2/t6020-j474s.txt",
     "cpu": "adt:27.2/t6020-j414s.txt",
@@ -3987,10 +3996,8 @@
     "cpu.p_max_mhz": "dt:t602x-common.dtsi",
     "cpu.e_max_mhz": "dt:t602x-common.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/111340",
-    "configs": "apple-spec:https://support.apple.com/en-us/111837",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111340",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111340",
     "ane.note": "adt:27.2/t6020-j414s.txt",
     "isp": "adt:27.2/t6020-j474s.txt",
@@ -4006,8 +4013,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111340",
     "io.pcie": "dt:t602x-dieX.dtsi",
     "firmware": "dt:t602x-die0.dtsi",
-    "note": "dt:t6020.dtsi"
-   }
+    "note": "dt:t6020.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111340",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111340",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111340"
+   },
+   "configs": [
+    "10-core CPU (6P+4E), 16-core GPU",
+    "12-core CPU (8P+4E), 19-core GPU"
+   ]
   },
   {
    "id": "m2-max",
@@ -4018,6 +4032,7 @@
    "adt_arm_io": "t6020",
    "year": 2023,
    "dies": 1,
+   "process": "5 nm, second generation",
    "cpu": {
     "p_cores": 8,
     "e_cores": 4,
@@ -4027,10 +4042,6 @@
     "p_max_mhz": 3504,
     "e_max_mhz": 2424
    },
-   "configs": [
-    "12-core CPU (8P+4E), 30-core GPU",
-    "12-core CPU (8P+4E), 38-core GPU"
-   ],
    "gpu": {
     "gen": "G14X",
     "isa": "AGX2",
@@ -4063,8 +4074,8 @@
    },
    "memory": {
     "bandwidth_gbs": 400,
-    "max_gb": 96,
-    "note": "96 GB needs the 38-core GPU config (Apple)."
+    "note": "96 GB needs the 38-core GPU config (Apple).",
+    "max_gb": 96
    },
    "io": {
     "usb4_ports": 4,
@@ -4080,6 +4091,7 @@
    },
    "note": "ADT arm-io compatible is t6020 (shared with M2 Pro). DT GPU compatible apple,agx-t6021 / agx-g14x / agx-g14c / agx-g14s; mesa chip G14X.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
     "dies": "dt:t6021.dtsi",
     "io.note": "adt:27.2/t6021-j475c.txt",
     "cpu": "adt:27.2/t6021-j414c.txt",
@@ -4090,10 +4102,8 @@
     "cpu.e_max_mhz": "dt:t602x-common.dtsi",
     "adt_arm_io": "adt:27.2/t6021-j414c.txt",
     "year": "apple-spec:https://support.apple.com/en-us/111340",
-    "configs": "apple-spec:https://support.apple.com/en-us/111340",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111340",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111340",
     "ane.note": "adt:27.2/t6021-j414c.txt",
     "isp": "adt:27.2/t6021-j475c.txt",
@@ -4109,8 +4119,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/111340",
     "io.pcie": "dt:t602x-dieX.dtsi",
     "firmware": "dt:t6021.dtsi",
-    "note": "dt:t6021.dtsi"
-   }
+    "note": "dt:t6021.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111340",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111340",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111340"
+   },
+   "configs": [
+    "12-core CPU (8P+4E), 30-core GPU",
+    "12-core CPU (8P+4E), 38-core GPU"
+   ]
   },
   {
    "id": "m2-ultra",
@@ -4121,6 +4138,7 @@
    "adt_arm_io": "t6020",
    "year": 2023,
    "dies": 2,
+   "process": "5 nm, second generation",
    "cpu": {
     "p_cores": 16,
     "e_cores": 8,
@@ -4130,10 +4148,6 @@
     "p_max_mhz": 3504,
     "e_max_mhz": 2424
    },
-   "configs": [
-    "24-core CPU (16P+8E), 60-core GPU",
-    "24-core CPU (16P+8E), 76-core GPU"
-   ],
    "gpu": {
     "gen": "G14X",
     "isa": "AGX2",
@@ -4182,6 +4196,7 @@
    },
    "note": "Two T6021-class dies. ADT arm-io compatible is t6020. DT GPU compatible apple,agx-t6022 / agx-g14x / agx-g14d / agx-g14s; mesa chip G14X.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/06/apple-introduces-m2-ultra/",
     "cpu": "adt:27.2/t6022-j475d.txt",
     "cpu.p_core": "dt:t6022.dtsi",
     "cpu.e_core": "dt:t6022.dtsi",
@@ -4191,10 +4206,8 @@
     "adt_arm_io": "adt:27.2/t6022-j475d.txt",
     "dies": "dt:t6022.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/111835",
-    "configs": "apple-spec:https://support.apple.com/en-us/111835",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111835",
     "ane.cores": "apple-spec:https://support.apple.com/en-us/111835",
     "ane.note": "adt:27.2/t6022-j475d.txt",
     "isp": "adt:27.2/t6022-j180d.txt",
@@ -4211,8 +4224,15 @@
     "io.pcie": "dt:t602x-pcie-ge.dtsi",
     "io.note": "apple-spec:https://support.apple.com/en-us/111343",
     "firmware": "dt:t6022.dtsi",
-    "note": "dt:t6022.dtsi"
-   }
+    "note": "dt:t6022.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/111835",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/111835",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/111835"
+   },
+   "configs": [
+    "24-core CPU (16P+8E), 60-core GPU",
+    "24-core CPU (16P+8E), 76-core GPU"
+   ]
   },
   {
    "id": "m3",
@@ -4222,6 +4242,7 @@
    "soc": "T8122",
    "year": 2023,
    "dies": 1,
+   "process": "3 nm",
    "cpu": {
     "p_cores": 4,
     "e_cores": 4,
@@ -4232,10 +4253,6 @@
     "e_max_mhz": 2748,
     "isa": "AArch64, no SME (measured: no sme hwcap, SME probe faults)"
    },
-   "configs": [
-    "8-core CPU (4P+4E), 8-core GPU",
-    "8-core CPU (4P+4E), 10-core GPU"
-   ],
    "gpu": {
     "gen": "G15G",
     "isa": "AGX3B",
@@ -4283,6 +4300,7 @@
    },
    "note": "max_external 2 only with the built-in display off (MacBook lid closed); 1 with the lid open and on iMac (one dcpext; the internal DCP drives the second). gpu.gen G15G is named in the DT GPU comment and mesa's G15 rows.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
     "soc": "dt:t8122.dtsi",
     "dies": "dt:t8122.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/117735",
@@ -4291,10 +4309,8 @@
     "cpu.p_max_mhz": "dt:t8122.dtsi",
     "cpu.e_max_mhz": "dt:t8122.dtsi",
     "cpu.isa": "board:evidence/j615/20261205-board-sync.log",
-    "configs": "apple-spec:https://support.apple.com/en-us/118551",
     "gpu.gen": "dt:t8122-gpu.dtsi + mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/118551",
     "ane": "apple-spec:https://support.apple.com/en-us/118551",
     "isp": "adt:27.2/t8122-j613.txt",
     "display.internal_dcp": "adt:27.2/t8122-j613.txt",
@@ -4307,8 +4323,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/118551",
     "io.pcie": "adt:27.2/t8122-j613.txt",
     "firmware": "dt:t8122-j613-dcp-25g83.dtsi",
-    "boards": "site:devices.json"
-   }
+    "boards": "site:devices.json",
+    "configs": "apple-spec:https://support.apple.com/en-us/118551",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/118551",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/118551"
+   },
+   "configs": [
+    "8-core CPU (4P+4E), 8-core GPU",
+    "8-core CPU (4P+4E), 10-core GPU"
+   ]
   },
   {
    "id": "m3-pro",
@@ -4318,6 +4341,7 @@
    "soc": "T6030",
    "year": 2023,
    "dies": 1,
+   "process": "3 nm",
    "cpu": {
     "p_cores": 6,
     "e_cores": 6,
@@ -4327,10 +4351,6 @@
     "p_max_mhz": 4056,
     "e_max_mhz": 2748
    },
-   "configs": [
-    "11-core CPU (5P+6E), 14-core GPU",
-    "12-core CPU (6P+6E), 18-core GPU"
-   ],
    "gpu": {
     "gen": "G15S",
     "isa": "AGX3B",
@@ -4377,6 +4397,7 @@
    },
    "note": "DT GPU compatible lists apple,agx-g15s. The 11-core config has 5 of the 6 P cores the DT/ADT describe.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
     "soc": "dt:t6030.dtsi",
     "dies": "dt:t6030.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/117736",
@@ -4384,10 +4405,8 @@
     "cpu.clusters": "dt:t6030.dtsi",
     "cpu.p_max_mhz": "dt:t6030.dtsi",
     "cpu.e_max_mhz": "dt:t6030.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/117736",
     "gpu.gen": "dt:t6030-gpu.dtsi + mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/117736",
     "ane": "apple-spec:https://support.apple.com/en-us/117736",
     "isp": "adt:27.2/t6030-j514s.txt",
     "display.internal_dcp": "adt:27.2/t6030-j514s.txt",
@@ -4400,8 +4419,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/117736",
     "io.pcie": "adt:27.2/t6030-j514s.txt",
     "firmware": "dt:t6030-j516s.dts",
-    "boards": "site:devices.json"
-   }
+    "boards": "site:devices.json",
+    "configs": "apple-spec:https://support.apple.com/en-us/117736",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/117736",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/117736"
+   },
+   "configs": [
+    "11-core CPU (5P+6E), 14-core GPU",
+    "12-core CPU (6P+6E), 18-core GPU"
+   ]
   },
   {
    "id": "m3-max-14c",
@@ -4412,6 +4438,7 @@
    "adt_arm_io": "t6031",
    "year": 2023,
    "dies": 1,
+   "process": "3 nm",
    "cpu": {
     "p_cores": 10,
     "e_cores": 4,
@@ -4421,9 +4448,6 @@
     "p_max_mhz": 4056,
     "e_max_mhz": 2568
    },
-   "configs": [
-    "14-core CPU (10P+4E), 30-core GPU"
-   ],
    "gpu": {
     "isa": "AGX3B",
     "cores": [
@@ -4462,6 +4486,7 @@
    },
    "note": "Binned T6031 die: t6034.dtsi includes t6031.dtsi and disables two memory controllers (AMCC6/7) and their DCS states. The ADT arm-io compatible says t6031 and its cpus list 12 Everest + 4 Sawtooth (the full die); Apple sells 10P+4E. The GPU node has its own compatible apple,agx-t6034 (DT: not the T6031's 30-core GPU) and mesa names no chip for it, so gpu.gen is omitted (G15 generation; mesa: every Mac G15 part executes AGX3b). The ADT sgx compatible is gpu,t6034. No firmware version is named in its DT; ADT dumps exist for 26.6.2, 27.2 and 27.3. CPU OPPs come from the shared t6031-base.dtsi.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
     "soc": "dt:t6034.dtsi",
     "dies": "dt:t6034.dtsi",
     "adt_arm_io": "adt:27.2/t6034-j514m.txt",
@@ -4472,9 +4497,7 @@
     "cpu.clusters": "dt:t6031-base.dtsi",
     "cpu.p_max_mhz": "dt:t6031-base.dtsi",
     "cpu.e_max_mhz": "dt:t6031-base.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/117736",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/117736",
     "ane": "apple-spec:https://support.apple.com/en-us/117736",
     "isp": "adt:27.2/t6034-j514m.txt",
     "display.internal_dcp": "adt:27.2/t6034-j514m.txt",
@@ -4486,8 +4509,14 @@
     "io.usb4_ports": "adt:27.2/t6034-j514m.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/117736",
     "io.pcie": "adt:27.2/t6034-j514m.txt",
-    "boards": "site:devices.json"
-   }
+    "boards": "site:devices.json",
+    "configs": "apple-spec:https://support.apple.com/en-us/117736",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/117736",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/117736"
+   },
+   "configs": [
+    "14-core CPU (10P+4E), 30-core GPU"
+   ]
   },
   {
    "id": "m3-max-16c",
@@ -4497,6 +4526,7 @@
    "soc": "T6031",
    "year": 2023,
    "dies": 1,
+   "process": "3 nm",
    "cpu": {
     "p_cores": 12,
     "e_cores": 4,
@@ -4506,9 +4536,6 @@
     "p_max_mhz": 4056,
     "e_max_mhz": 2568
    },
-   "configs": [
-    "16-core CPU (12P+4E), 40-core GPU"
-   ],
    "gpu": {
     "gen": "G15C",
     "isa": "AGX3B",
@@ -4554,6 +4581,7 @@
    },
    "note": "E-core top OPP (2568 MHz) is lower than on M3/M3 Pro (2748 MHz).",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
     "soc": "dt:t6031.dtsi",
     "dies": "dt:t6031.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/117737",
@@ -4561,10 +4589,8 @@
     "cpu.clusters": "dt:t6031-base.dtsi",
     "cpu.p_max_mhz": "dt:t6031-base.dtsi",
     "cpu.e_max_mhz": "dt:t6031-base.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/117737",
     "gpu.gen": "dt:t6031-gpu.dtsi + mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/117737",
     "ane": "apple-spec:https://support.apple.com/en-us/117737",
     "isp": "adt:27.2/t6031-j516c.txt",
     "display.internal_dcp": "adt:27.2/t6031-j516c.txt",
@@ -4577,8 +4603,14 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/117737",
     "io.pcie": "adt:27.2/t6031-j516c.txt",
     "firmware": "dt:t6031-dcp.dtsi",
-    "boards": "site:devices.json"
-   }
+    "boards": "site:devices.json",
+    "configs": "apple-spec:https://support.apple.com/en-us/117736",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/117736",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/117736"
+   },
+   "configs": [
+    "16-core CPU (12P+4E), 40-core GPU"
+   ]
   },
   {
    "id": "m3-ultra",
@@ -4589,6 +4621,7 @@
    "adt_arm_io": "t6031",
    "year": 2025,
    "dies": 2,
+   "process": "3 nm",
    "cpu": {
     "p_cores": 24,
     "e_cores": 8,
@@ -4598,10 +4631,6 @@
     "p_max_mhz": 4056,
     "e_max_mhz": 2568
    },
-   "configs": [
-    "28-core CPU (20P+8E), 60-core GPU",
-    "32-core CPU (24P+8E), 80-core GPU"
-   ],
    "gpu": {
     "isa": "AGX3B",
     "cores": [
@@ -4628,7 +4657,7 @@
    },
    "memory": {
     "bandwidth_gbs": 819,
-    "max_gb": 256
+    "max_gb": 512
    },
    "io": {
     "usb4_ports": 6,
@@ -4637,6 +4666,7 @@
    },
    "note": "Two T6031-class dies (t6032.dtsi includes t6031-base.dtsi and adds die-1 clusters). The ADT arm-io compatible says t6031; the ADT sgx compatible is gpu,t6032. No dcp (internal display) node in the J575d ADT, no isp/camera node. The DT has no GPU node yet and mesa names no chip for T6032, so gpu.gen is omitted (mesa has a G15D row with no SoC mapping). ADT acio nodes are acio,v2 (as on the TB5 M4 Pro/Max). memory.max_gb is the current Apple page value. No firmware version is named in its DT; ADT dumps exist for 26.6.2, 27.2 and 27.3.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/",
     "soc": "dt:t6032.dtsi",
     "adt_arm_io": "adt:27.2/t6032-j575d.txt",
     "year": "apple-spec:https://support.apple.com/en-us/122211",
@@ -4645,9 +4675,7 @@
     "cpu.clusters": "dt:t6032.dtsi",
     "cpu.p_max_mhz": "dt:t6031-base.dtsi",
     "cpu.e_max_mhz": "dt:t6031-base.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/122211",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/122211",
     "ane": "apple-spec:https://support.apple.com/en-us/122211",
     "display.internal_dcp": "adt:27.2/t6032-j575d.txt",
     "display.dcpext": "adt:27.2/t6032-j575d.txt",
@@ -4658,8 +4686,15 @@
     "io.usb4_ports": "adt:27.2/t6032-j575d.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/122211",
     "io.pcie": "adt:27.2/t6032-j575d.txt",
-    "boards": "site:devices.json"
-   }
+    "boards": "site:devices.json",
+    "configs": "apple-spec:https://support.apple.com/en-us/122211",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/122211",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/122211"
+   },
+   "configs": [
+    "28-core CPU (20P+8E), 60-core GPU",
+    "32-core CPU (24P+8E), 80-core GPU"
+   ]
   },
   {
    "id": "m4",
@@ -4669,6 +4704,7 @@
    "soc": "T8132",
    "year": 2024,
    "dies": 1,
+   "process": "3 nm, second generation",
    "cpu": {
     "p_cores": 4,
     "e_cores": 6,
@@ -4679,11 +4715,6 @@
     "e_max_mhz": 2892,
     "isa": "AArch64 + SME/SME2 (measured hwcaps; streaming vector length 64 bytes)"
    },
-   "configs": [
-    "8-core CPU (4P+4E), 8-core GPU",
-    "10-core CPU (4P+6E), 8-core GPU",
-    "10-core CPU (4P+6E), 10-core GPU"
-   ],
    "gpu": {
     "gen": "G16G",
     "isa": "AGX3B",
@@ -4731,6 +4762,7 @@
    },
    "note": "CPU compatibles: DT apple,donan-p / apple,donan-e; the ADT cpu nodes say apple,everest / apple,sawtooth. usb4_ports is the per-board max (J624 iMac: 4 acio; Airs and J623: 2; J604/J773g: 3). max_external 3 is the Mac mini; MacBooks take 2. The 8-core CPU config is the two-port iMac. P-core top OPP 4464 MHz measured as cpuinfo_max on J713.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/",
     "soc": "dt:t8132.dtsi",
     "dies": "dt:t8132.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/121552",
@@ -4742,10 +4774,8 @@
     "cpu.p_max_mhz": "dt:t8132.dtsi",
     "cpu.e_max_mhz": "dt:t8132.dtsi",
     "cpu.isa": "board:evidence/j713/20261205-board-sync.log",
-    "configs": "apple-spec:https://support.apple.com/en-us/122209 + apple-spec:https://support.apple.com/en-us/121556",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h + dt:t8132-gpu.dtsi",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/122209",
     "ane": "apple-spec:https://support.apple.com/en-us/122209",
     "isp": "adt:27.2/t8132-j713.txt",
     "display.internal_dcp": "adt:27.2/t8132-j713.txt",
@@ -4758,8 +4788,16 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/121552",
     "io.pcie": "adt:27.2/t8132-j624.txt",
     "firmware": "dt:t8132-gpu.dtsi",
-    "boards": "site:devices.json"
-   }
+    "boards": "site:devices.json",
+    "configs": "apple-spec:https://support.apple.com/en-us/121556 + apple-spec:https://support.apple.com/en-us/122209 + apple-spec:https://support.apple.com/en-us/121552",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/121556 + apple-spec:https://support.apple.com/en-us/122209 + apple-spec:https://support.apple.com/en-us/121552",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/122209"
+   },
+   "configs": [
+    "8-core CPU (4P+4E), 8-core GPU",
+    "10-core CPU (4P+6E), 8-core GPU",
+    "10-core CPU (4P+6E), 10-core GPU"
+   ]
   },
   {
    "id": "m4-pro",
@@ -4770,6 +4808,7 @@
    "adt_arm_io": "t6041",
    "year": 2024,
    "dies": 1,
+   "process": "3 nm, second generation",
    "cpu": {
     "p_cores": 10,
     "e_cores": 4,
@@ -4780,19 +4819,15 @@
     "e_max_mhz": 2592,
     "isa": "AArch64 + SME/SME2 (measured hwcaps; streaming vector length 64 bytes)"
    },
-   "configs": [
-    "12-core CPU (8P+4E), 16-core GPU",
-    "14-core CPU (10P+4E), 20-core GPU"
-   ],
    "gpu": {
     "gen": "G16S",
     "isa": "AGX3B",
+    "alt_gen": [
+     "G17P"
+    ],
     "cores": [
      16,
      20
-    ],
-    "alt_gen": [
-     "G17P"
     ]
    },
    "ane": {
@@ -4833,6 +4868,7 @@
    },
    "note": "ADT quirk: the M4 Pro ADT arm-io compatible says t6041 (the M4 Max id) while the DT and the ADT sgx compatible (gpu,t6040) say t6040. The ADT cpus list 12 P + 4 E (full die); Apple sells at most 10P+4E. CPU compatibles: DT apple,brava-p / apple,brava-e; ADT apple,everest / apple,sawtooth. mesa: native identity G16S, but when the kernel runs chip 0x6040 on its G17 runtime (usc_generation AGX3, GPU HAL 200) agx_chip_from_identity() maps it to G17P (the A18 Pro contract; AGX3B + HAL200). max_external 3 is the Mac mini; MacBook Pros take 2. max_gb 64 is the Mac mini; MacBook Pros 48. P/E top OPPs 4512/2592 MHz measured as cpuinfo_max on J616s.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
     "soc": "dt:t6040.dtsi",
     "dies": "dt:t6040.dtsi",
     "adt_arm_io": "adt:27.2/t6040-j616s.txt",
@@ -4844,10 +4880,8 @@
     "cpu.p_max_mhz": "dt:t6040.dtsi",
     "cpu.e_max_mhz": "dt:t604x.dtsi",
     "cpu.isa": "board:evidence/j616s/20261205-board-sync.log",
-    "configs": "apple-spec:https://support.apple.com/en-us/121553",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/121553",
     "ane": "apple-spec:https://support.apple.com/en-us/121554",
     "isp": "adt:27.2/t6040-j616s.txt",
     "display.internal_dcp": "adt:27.2/t6040-j616s.txt",
@@ -4862,8 +4896,15 @@
     "io.pcie": "adt:27.2/t6040-j616s.txt",
     "firmware": "dt:t6040-j616s-usb3.dtsi",
     "boards": "site:devices.json",
-    "gpu.alt_gen": "mesa:src/asahi/lib/agx_chip.h"
-   }
+    "gpu.alt_gen": "mesa:src/asahi/lib/agx_chip.h",
+    "configs": "apple-spec:https://support.apple.com/en-us/121553",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/121553",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/121555"
+   },
+   "configs": [
+    "12-core CPU (8P+4E), 16-core GPU",
+    "14-core CPU (10P+4E), 20-core GPU"
+   ]
   },
   {
    "id": "m4-max",
@@ -4873,6 +4914,7 @@
    "soc": "T6041",
    "year": 2024,
    "dies": 1,
+   "process": "3 nm, second generation",
    "cpu": {
     "p_cores": 12,
     "e_cores": 4,
@@ -4882,19 +4924,15 @@
     "p_max_mhz": 4512,
     "e_max_mhz": 2592
    },
-   "configs": [
-    "14-core CPU (10P+4E), 32-core GPU",
-    "16-core CPU (12P+4E), 40-core GPU"
-   ],
    "gpu": {
     "gen": "G16C",
     "isa": "AGX3B",
+    "alt_gen": [
+     "G17P"
+    ],
     "cores": [
      32,
      40
-    ],
-    "alt_gen": [
-     "G17P"
     ]
    },
    "ane": {
@@ -4936,6 +4974,7 @@
    },
    "note": "mesa: native identity G16C, but chip 0x6041 on the kernel's G17 runtime (AGX3, HAL 200) maps to G17P (AGX3B + HAL200), as for the M4 Pro. memory.bandwidth_gbs 546 is the 16-core CPU/40-core GPU config; the 14-core/32-core config is 410 GB/s. max_external 5 is the Mac Studio (4 over Thunderbolt + 1 HDMI, which macOS drives from the internal DCP per the J575c DT); MacBook Pros take 4. The MacBook Pros have 4 atc-phy but 3 acio (the fourth ATC is the HDMI DisplayPort path). CPU compatibles: DT apple,brava-p / apple,brava-e; ADT apple,everest / apple,sawtooth.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
     "soc": "dt:t6041.dtsi",
     "dies": "dt:t6041.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/121554",
@@ -4945,10 +4984,8 @@
     "cpu.clusters": "dt:t604x.dtsi",
     "cpu.p_max_mhz": "dt:t6041.dtsi",
     "cpu.e_max_mhz": "dt:t604x.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/121554",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/121554",
     "ane": "apple-spec:https://support.apple.com/en-us/121554",
     "isp": "adt:27.2/t6041-j616c.txt",
     "display.internal_dcp": "adt:27.2/t6041-j575c.txt",
@@ -4962,8 +4999,15 @@
     "io.pcie": "adt:27.2/t6041-j575c.txt",
     "firmware": "dt:t6041-j575c.dts",
     "boards": "site:devices.json",
-    "gpu.alt_gen": "mesa:src/asahi/lib/agx_chip.h"
-   }
+    "gpu.alt_gen": "mesa:src/asahi/lib/agx_chip.h",
+    "configs": "apple-spec:https://support.apple.com/en-us/121553",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/121553",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/121553"
+   },
+   "configs": [
+    "14-core CPU (10P+4E), 32-core GPU",
+    "16-core CPU (12P+4E), 40-core GPU"
+   ]
   },
   {
    "id": "m5",
@@ -4973,6 +5017,7 @@
    "soc": "T8142",
    "year": 2025,
    "dies": 1,
+   "process": "3 nm, third generation",
    "cpu": {
     "p_cores": 4,
     "e_cores": 6,
@@ -4982,18 +5027,14 @@
     "p_max_mhz": 4608,
     "e_max_mhz": 3048
    },
-   "configs": [
-    "10-core CPU (4 super + 6 efficiency), 8-core GPU",
-    "10-core CPU (4 super + 6 efficiency), 10-core GPU"
-   ],
    "gpu": {
     "gen": "G17G",
     "isa": "AGX3C",
+    "neural_accel": true,
     "cores": [
      8,
      10
-    ],
-    "neural_accel": true
+    ]
    },
    "ane": {
     "cores": 16
@@ -5026,6 +5067,7 @@
    },
    "note": "Apple calls the P tier \"super\" cores. The ADTs name the cores apple,everest (4) and apple,sawtooth (6), the M4 names; the kernel DT uses generic apple,t8142-p / apple,t8142-e. CPU clocks are the top OPPs of the J704 DT; the MacBook Air DT (t8142-j813-j815.dtsi) caps P at 4464 MHz and E at 2964 MHz (the firmware handoff state). usb4_ports is the J704 (3); the Airs have 2. The Airs' ADTs carry the Apple N1 wireless block (centauri), the J704's a plain wlan node, matching the spec pages (Wi-Fi 7/Thread on the Airs, Wi-Fi 6E on the J704).",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
     "soc": "dt:t8142.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/125405",
     "dies": "dt:t8142.dtsi",
@@ -5033,10 +5075,8 @@
     "cpu.clusters": "dt:t8142.dtsi",
     "cpu.p_max_mhz": "dt:t8142-j704.dts",
     "cpu.e_max_mhz": "dt:t8142-j704.dts",
-    "configs": "apple-spec:https://support.apple.com/en-us/126320",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126320",
     "gpu.neural_accel": "apple-spec:https://support.apple.com/en-us/125405",
     "ane": "apple-spec:https://support.apple.com/en-us/125405",
     "isp": "dt:t8142-j813-isp.dtsi",
@@ -5050,8 +5090,15 @@
     "io.usb4_ports": "adt:27.2/t8142-j704.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/125405",
     "io.n1_wireless": "adt:27.2/t8142-j813.txt",
-    "boards": "dt:t8142-j704.dts"
-   }
+    "boards": "dt:t8142-j704.dts",
+    "configs": "apple-spec:https://support.apple.com/en-us/126320 + apple-spec:https://support.apple.com/en-us/125405",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126320 + apple-spec:https://support.apple.com/en-us/125405",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/126320"
+   },
+   "configs": [
+    "10-core CPU (4 super + 6 efficiency), 8-core GPU",
+    "10-core CPU (4 super + 6 efficiency), 10-core GPU"
+   ]
   },
   {
    "id": "m5-pro",
@@ -5061,6 +5108,7 @@
    "soc": "T6050",
    "year": 2026,
    "dies": 1,
+   "process": "3 nm, third generation",
    "cpu": {
     "p_cores": 6,
     "m_cores": 12,
@@ -5070,18 +5118,14 @@
     "p_max_mhz": 4608,
     "m_max_mhz": 4380
    },
-   "configs": [
-    "15-core CPU (5 super + 10 performance), 16-core GPU",
-    "18-core CPU (6 super + 12 performance), 20-core GPU"
-   ],
    "gpu": {
     "gen": "G17S",
     "isa": "AGX3C",
+    "neural_accel": true,
     "cores": [
      16,
      20
-    ],
-    "neural_accel": true
+    ]
    },
    "ane": {
     "cores": 16
@@ -5114,6 +5158,7 @@
    },
    "note": "No efficiency cores: Apple sells the P tier as \"super\" and the M tier (apple,sawtooth) as \"performance\" cores, hence m_cores/m_core/m_max_mhz instead of e_*. Same SoC id as the M5 Max and M5 Ultra: the live J714s, K114s and K116s ADTs give platform-name t6050 and die-count 1, every T6050 ADT has arm-io compatible t6050, and the kernel DT builds the Pro boards on the same one-die t6050-max.dtsi (the loader prunes absent cores). The Max differs by two extra SPMI/PMIC buses (t6050-soc-max.dtsi), a second encoder and ProRes engine and the GPU variant. The redacted J716s and J873s ADTs are full-template dumps (36 CPU nodes, 2 ave nodes); the live Pro ADTs show 18 CPUs and 1 ave, matching the spec. The J873s spec page says USB4 up to 40Gb/s on its TB5 ports where the MacBook Pro pages say 120Gb/s.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/",
     "soc": "dt:t6050-base.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/126318",
     "dies": "adt:27.2/t6050-j714s.txt",
@@ -5121,10 +5166,8 @@
     "cpu.clusters": "dt:t6050-max.dtsi",
     "cpu.p_max_mhz": "dt:t6050-base.dtsi",
     "cpu.m_max_mhz": "dt:t6050-base.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/126318",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126318",
     "gpu.neural_accel": "apple-spec:https://support.apple.com/en-us/126318",
     "ane": "apple-spec:https://support.apple.com/en-us/126318",
     "isp": "dt:t6050-isp.dtsi",
@@ -5141,8 +5184,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/126318",
     "io.n1_wireless": "adt:27.2/t6050-j714s.txt",
     "boards": "dt:t6050-j714s.dts",
-    "note": "dt:t6050-soc-max.dtsi"
-   }
+    "note": "dt:t6050-soc-max.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/126318",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126318",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/128108"
+   },
+   "configs": [
+    "15-core CPU (5 super + 10 performance), 16-core GPU",
+    "18-core CPU (6 super + 12 performance), 20-core GPU"
+   ]
   },
   {
    "id": "m5-max",
@@ -5155,6 +5205,7 @@
    ],
    "year": 2026,
    "dies": 1,
+   "process": "3 nm, third generation",
    "cpu": {
     "p_cores": 6,
     "m_cores": 12,
@@ -5164,18 +5215,14 @@
     "p_max_mhz": 4608,
     "m_max_mhz": 4380
    },
-   "configs": [
-    "18-core CPU (6 super + 12 performance), 32-core GPU",
-    "18-core CPU (6 super + 12 performance), 40-core GPU"
-   ],
    "gpu": {
     "gen": "G17C",
     "isa": "AGX3C",
+    "neural_accel": true,
     "cores": [
      32,
      40
-    ],
-    "neural_accel": true
+    ]
    },
    "ane": {
     "cores": 16
@@ -5208,6 +5255,7 @@
    },
    "note": "Alias t6051 is used only by aurorasilicon.org devices.json; no DT, ADT or mesa source uses it. Evidence that the M5 Max is T6050 in a one-die config, not a distinct SoC id: the live J716c ADT (27.2) gives platform-name t6050 and die-count 1; every Max ADT (J714c, J716c, K114c, K116c, J775c) has arm-io compatible t6050 and t6050 block compatibles (gpu,t6050, mcc,t6050); every Max board DT is apple,t6050 (the MacBook Pros build on t6050-max.dtsi plus t6050-soc-max.dtsi; t6050-j775c.dts is self-contained, one die, 18 CPUs); mesa admits \"M5 Max (T6050, G17C)\". The DT GPU compatible is apple,agx-g17c with apple,agx-g17s fallback; the J716c GPU DT describes four GPU clusters on one die. Bandwidth is 614 GB/s for the 40-core GPU and 460 GB/s for the 32-core GPU. max_external is 4 on the MacBook Pros; the J775c Mac Studio drives a fifth display over HDMI and has 4 TB5 ports (the laptops have 3).",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/",
     "soc": "adt:27.2/t6050-j716c.txt",
     "aliases": "site:devices.json",
     "year": "apple-spec:https://support.apple.com/en-us/126319",
@@ -5216,10 +5264,8 @@
     "cpu.clusters": "dt:t6050-max.dtsi",
     "cpu.p_max_mhz": "dt:t6050-base.dtsi",
     "cpu.m_max_mhz": "dt:t6050-base.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/126319",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126319",
     "gpu.neural_accel": "apple-spec:https://support.apple.com/en-us/126319",
     "ane": "apple-spec:https://support.apple.com/en-us/126319",
     "isp": "dt:t6050-isp.dtsi",
@@ -5236,8 +5282,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/128107",
     "io.n1_wireless": "adt:27.2/t6050-j716c.txt",
     "boards": "dt:t6050-soc-max.dtsi",
-    "note": "dt:t6050-j716c-gpu-panel.dtsi"
-   }
+    "note": "dt:t6050-j716c-gpu-panel.dtsi",
+    "configs": "apple-spec:https://support.apple.com/en-us/126318",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126318",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/126318"
+   },
+   "configs": [
+    "18-core CPU (6 super + 12 performance), 32-core GPU",
+    "18-core CPU (6 super + 12 performance), 40-core GPU"
+   ]
   },
   {
    "id": "m5-ultra",
@@ -5250,6 +5303,7 @@
    ],
    "year": 2026,
    "dies": 2,
+   "process": "3 nm, third generation",
    "cpu": {
     "p_cores": 12,
     "m_cores": 24,
@@ -5259,18 +5313,14 @@
     "p_max_mhz": 4608,
     "m_max_mhz": 4380
    },
-   "configs": [
-    "30-core CPU (10 super + 20 performance), 64-core GPU",
-    "36-core CPU (12 super + 24 performance), 80-core GPU"
-   ],
    "gpu": {
     "gen": "G17D",
     "isa": "AGX3C",
+    "neural_accel": true,
     "cores": [
      64,
      80
-    ],
-    "neural_accel": true
+    ]
    },
    "ane": {
     "cores": 32
@@ -5299,6 +5349,7 @@
    },
    "note": "Alias t6052 is used only by aurorasilicon.org devices.json; no DT, ADT or mesa source uses it. The M5 Ultra is two T6050 dies: t6050-ultra.dtsi instantiates the per-die template t6050-dieX.dtsi for die 0 and die 1 under the same apple,t6050 compatible; the J775d ADT (27.2 and 27.3) keeps arm-io compatible t6050 and doubles the per-die blocks of the one-die J775c (2 ANE, 2 AVD, 4 AVE, 4 JPEG, 4 scalers, 6 ATC PHYs and USB4 routers, 8 dcpext, no internal dcp); mesa: \"G17D is the M5 Ultra: T6050 with two dies and eight clusters\". CPU counts: the DT lists five cores per cluster (the 30-core part); the 36-core part follows from the spec and the six-core clusters of the one-die part. Apple gives bandwidth as 1.2TB/s.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
     "soc": "dt:t6050-ultra.dtsi",
     "aliases": "site:devices.json",
     "year": "apple-spec:https://support.apple.com/en-us/128107",
@@ -5309,10 +5360,8 @@
     "cpu.clusters": "adt:27.2/t6050-j775d.txt",
     "cpu.p_max_mhz": "dt:t6050-base.dtsi",
     "cpu.m_max_mhz": "dt:t6050-base.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/128107",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/128107",
     "gpu.neural_accel": "apple-spec:https://support.apple.com/en-us/128107",
     "ane": "apple-spec:https://support.apple.com/en-us/128107",
     "display.internal_dcp": "adt:27.2/t6050-j775d.txt",
@@ -5325,8 +5374,15 @@
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/128107",
     "io.n1_wireless": "adt:27.2/t6050-j775d.txt",
     "boards": "dt:t6050-j775d.dts",
-    "note": "mesa:src/asahi/lib/agx_chip.h"
-   }
+    "note": "mesa:src/asahi/lib/agx_chip.h",
+    "configs": "apple-spec:https://support.apple.com/en-us/128107",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/128107",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/128107"
+   },
+   "configs": [
+    "30-core CPU (10 super + 20 performance), 64-core GPU",
+    "36-core CPU (12 super + 24 performance), 80-core GPU"
+   ]
   },
   {
    "id": "m6",
@@ -5336,6 +5392,7 @@
    "soc": "T8152",
    "year": 2026,
    "dies": 1,
+   "process": "2 nm",
    "cpu": {
     "p_cores": 2,
     "m_cores": 4,
@@ -5347,18 +5404,14 @@
     "p_max_mhz": 4788,
     "e_max_mhz": 2940
    },
-   "configs": [
-    "10-core CPU (2 super + 3 performance + 5 efficiency), 10-core GPU",
-    "12-core CPU (2 super + 4 performance + 6 efficiency), 12-core GPU"
-   ],
    "gpu": {
     "gen": "G18G",
     "isa": "AGX3D",
+    "neural_accel": true,
     "cores": [
      10,
      12
-    ],
-    "neural_accel": true
+    ]
    },
    "ane": {
     "cores": 32,
@@ -5391,6 +5444,7 @@
    },
    "note": "Three CPU tiers. The DT names them apple,t8152-e / -p / -m; the ADTs call the two P cores apple,everest and all ten other cores apple,sawtooth, so m_core and e_core share the ADT name. p_max_mhz is the top of the shared P+M table in the J873g DT (whether the M cores reach it is not established); e_max_mhz is the E table's top. The ADTs' arm-io compatible is redacted. Bandwidth is 170 GB/s with 24/32 GB and 153 GB/s with 16 GB. max_external is the Mac mini (3, the third at up to 5K over TB or 4K over HDMI); the J804 and the four-port iMac drive 2. usb4_ports is the four-port iMac (J833ct ADT: 4 USB4 routers); J804 and J873g have 3. The iMac 10-core/10-core GPU config is the two-port model; which iMac board(s) J833ct covers is not established.",
    "src": {
+    "process": "apple-spec:https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
     "soc": "dt:t8152.dtsi",
     "year": "apple-spec:https://support.apple.com/en-us/148300",
     "dies": "dt:t8152.dtsi",
@@ -5400,10 +5454,8 @@
     "cpu.e_core": "adt:27.2/t8152-j873g.txt",
     "cpu.p_max_mhz": "dt:t8152-j873g.dts",
     "cpu.e_max_mhz": "dt:t8152-j873g.dts",
-    "configs": "apple-spec:https://support.apple.com/en-us/148299",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/148299",
     "gpu.neural_accel": "apple-spec:https://support.apple.com/en-us/148300",
     "ane": "apple-spec:https://support.apple.com/en-us/148300",
     "ane.note": "adt:27.2/t8152-j804.txt",
@@ -5418,8 +5470,15 @@
     "io.usb4_ports": "adt:27.2/t8152-j833ct.txt",
     "io.thunderbolt": "apple-spec:https://support.apple.com/en-us/148300",
     "io.n1_wireless": "adt:27.2/t8152-j804.txt",
-    "boards": "dt:t8152-j873g.dts"
-   }
+    "boards": "dt:t8152-j873g.dts",
+    "configs": "apple-spec:https://support.apple.com/en-us/148298 + apple-spec:https://support.apple.com/en-us/148300",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/148298 + apple-spec:https://support.apple.com/en-us/148300",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/148300"
+   },
+   "configs": [
+    "10-core CPU (2 super + 3 performance + 5 efficiency), 10-core GPU",
+    "12-core CPU (2 super + 4 performance + 6 efficiency), 12-core GPU"
+   ]
   },
   {
    "id": "a18-pro",
@@ -5438,9 +5497,6 @@
     "p_max_mhz": 4044,
     "e_max_mhz": 2424
    },
-   "configs": [
-    "6-core CPU (2P+4E), 5-core GPU"
-   ],
    "gpu": {
     "gen": "G17P",
     "isa": "AGX3B",
@@ -5484,10 +5540,8 @@
     "cpu.clusters": "dt:t8140.dtsi",
     "cpu.p_max_mhz": "dt:t8140.dtsi",
     "cpu.e_max_mhz": "dt:t8140.dtsi",
-    "configs": "apple-spec:https://support.apple.com/en-us/126322",
     "gpu.gen": "mesa:src/asahi/lib/agx_chip.h",
     "gpu.isa": "mesa:src/asahi/lib/agx_chip.h",
-    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126322",
     "ane": "apple-spec:https://support.apple.com/en-us/126322",
     "isp": "dt:t8140.dtsi",
     "display.internal_dcp": "adt:27.2/t8140-j700.txt",
@@ -5498,8 +5552,14 @@
     "memory": "apple-spec:https://support.apple.com/en-us/126322",
     "io": "apple-spec:https://support.apple.com/en-us/126322",
     "io.usb4_ports": "adt:27.2/t8140-j700.txt",
-    "boards": "dt:t8140-j700.dts"
-   }
+    "boards": "dt:t8140-j700.dts",
+    "configs": "apple-spec:https://support.apple.com/en-us/126322",
+    "gpu.cores": "apple-spec:https://support.apple.com/en-us/126322",
+    "memory.max_gb": "apple-spec:https://support.apple.com/en-us/126322"
+   },
+   "configs": [
+    "6-core CPU (2P+4E), 5-core GPU"
+   ]
   },
   {
    "id": "a12z",

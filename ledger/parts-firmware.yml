@@ -1,0 +1,609 @@
+# Parts that Apple's 27.2 firmware names in its device tree for each board, with their number. Not proof that every Mac has them.
+# Source: the device trees in https://github.com/aurora-silicon/adt-collection (extracted/27.2).
+# nvram_bus: the controller the NVRAM chip hangs on (spi: spi-apple, qspi: spi-apple-qspi).
+boards:
+  j180d:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 8}
+    speaker_amplifier: {sn012776: 2}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 2}
+    usb_c_retimer: {atcrt: 8}
+    usb_a_controller: {asm3142: 2}
+    wifi_bluetooth: {bcm4388: 2}
+    nfc: {stockholm: 2}
+  j274:
+    nvram_bus: spi
+    speaker_amplifier: {tas5770: 1}
+    audio_codec: {cs42l83: 1}
+    ethernet: {aqc-family: 1}
+    wifi_bluetooth: {bcm4378: 2}
+    usb_a_controller: {fl1100: 1}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+  j293:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {tas5770: 4}
+    audio_codec: {cs42l83: 1}
+    wifi_bluetooth: {bcm4378: 2}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j313:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {tas5770: 2}
+    usb_c_retimer: {atcrt: 2}
+    audio_codec: {cs42l83: 1}
+    wifi_bluetooth: {bcm4378: 2}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j314c:
+    nvram_bus: spi
+    speaker_amplifier: {sn012776: 6}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {cd3217: 4}
+    audio_codec: {cs42l84: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j314s:
+    nvram_bus: spi
+    speaker_amplifier: {sn012776: 6}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {cd3217: 4}
+    audio_codec: {cs42l84: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j316c:
+    nvram_bus: spi
+    speaker_amplifier: {sn012776: 6}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {cd3217: 4}
+    audio_codec: {cs42l84: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j316s:
+    nvram_bus: spi
+    speaker_amplifier: {sn012776: 6}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {cd3217: 4}
+    audio_codec: {cs42l84: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j375c:
+    nvram_bus: spi
+    ethernet: {aqc113: 1, aqc-family: 1}
+    usb_hub: {gl3590: 1}
+    usb_a_controller: {asm3142: 1}
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    nfc: {stockholm: 1}
+  j375d:
+    nvram_bus: spi
+    ethernet: {aqc113: 1, aqc-family: 1}
+    usb_a_controller: {asm3142: 1}
+    usb_c_controller: {cd3217: 6}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    nfc: {stockholm: 1}
+  j413:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 4}
+    audio_codec: {cs42l84: 2}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j414c:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    nfc: {stockholm: 2}
+    touch_id_sensor: {touch-id-13138: 1}
+  j414s:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    nfc: {stockholm: 2}
+    touch_id_sensor: {touch-id-13138: 1}
+  j415:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 6}
+    usb_c_retimer: {atcrt: 2}
+    audio_codec: {cs42l84: 1}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j416c:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    nfc: {stockholm: 2}
+    touch_id_sensor: {touch-id-13138: 1}
+  j416s:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    nfc: {stockholm: 2}
+    touch_id_sensor: {touch-id-13138: 1}
+  j433:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 4}
+    audio_codec: {cs42l84: 1}
+    ethernet: {bcm57xx: 1}
+    usb_c_controller: {cd3217: 2}
+    usb_c_retimer: {atcrt: 2}
+    nfc: {stockholm: 2}
+  j434:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 4}
+    audio_codec: {cs42l84: 1}
+    ethernet: {bcm57xx: 1}
+    usb_a_controller: {asm3142: 1}
+    usb_c_controller: {cd3217: 4}
+    usb_c_retimer: {atcrt: 2}
+    nfc: {stockholm: 2}
+  j456:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {ssm3515: 4}
+    audio_codec: {cs42l83: 1}
+    ethernet: {bcm57xx: 1}
+    wifi_bluetooth: {bcm4378: 2}
+    usb_a_controller: {asm3142: 1}
+    usb_c_controller: {cd3217: 4}
+    nfc: {stockholm: 1}
+  j457:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {ssm3515: 4}
+    audio_codec: {cs42l83: 1}
+    ethernet: {bcm57xx: 1}
+    wifi_bluetooth: {bcm4378: 2}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+  j473:
+    nvram_bus: spi
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 2}
+    ethernet: {aqc-family: 1}
+    usb_a_controller: {asm3142: 1}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+  j474s:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    usb_c_retimer: {atcrt: 4}
+    usb_a_controller: {asm3142: 1}
+    nfc: {stockholm: 2}
+  j475c:
+    nvram_bus: spi
+    usb_c_controller: {cd3217: 4}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    usb_c_retimer: {atcrt: 4}
+    usb_a_controller: {asm3142: 1}
+    usb_hub: {gl3590: 1}
+    nfc: {stockholm: 2}
+  j475d:
+    nvram_bus: spi
+    usb_c_retimer: {atcrt: 6}
+    usb_c_controller: {cd3217: 6}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    usb_a_controller: {asm3142: 1}
+    nfc: {stockholm: 2}
+  j493:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 4}
+    usb_c_retimer: {atcrt: 2}
+    audio_codec: {cs42l84: 1}
+    wifi_bluetooth: {bcm4378: 2}
+    usb_c_controller: {cd3217: 2}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j504:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_controller: {cd3217: 2}
+    usb_c_retimer: {atcrt: 2}
+    nfc: {stockholm: 2}
+    touch_id_sensor: {touch-id-13138: 1}
+  j514c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j514m:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j514s:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j516c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j516m:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j516s:
+    nvram_bus: spi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j575c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    usb_c_retimer: {atcrt: 4}
+    usb_a_controller: {asm3142: 1}
+    usb_hub: {gl3590: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+  j575d:
+    nvram_bus: qspi
+    usb_c_retimer: {atcrt: 6}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    usb_a_controller: {asm3142: 1}
+    usb_c_controller: {sn201202x: 6}
+    nfc: {stockholm: 1}
+  j604:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 6}
+    sd_card_reader: {gl9755: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    usb_c_retimer: {atcrt: 3}
+    touch_id_sensor: {touch-id-13138: 1}
+  j613:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 4}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 3}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j614c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j614s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j615:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 3}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13138: 1}
+  j616c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j616s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j623:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 4}
+    ethernet: {bcm57xx: 1}
+    nfc: {stockholm: 2}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 2}
+  j624:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 4}
+    ethernet: {bcm57xx: 1}
+    nfc: {stockholm: 2}
+    usb_c_retimer: {atcrt: 4}
+    usb_c_controller: {sn201202x: 4}
+  j700:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    usb_c_retimer: {ticd2e22: 1}
+    audio_codec: {cs42l83: 1}
+    nfc: {stockholm: 1}
+    usb_c_controller: {sn201202x: 2}
+    speaker_amplifier: {max98360: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j704:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 6}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    usb_c_retimer: {atcrt: 3}
+    touch_id_sensor: {touch-id-13142: 1}
+  j713:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 4}
+    nfc: {stockholm: 1}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 3}
+    touch_id_sensor: {touch-id-13142: 1}
+  j714c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j714s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j715:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 6}
+    nfc: {stockholm: 1}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 3}
+    touch_id_sensor: {touch-id-13142: 1}
+  j716c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j716s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {dp855: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  j773g:
+    nvram_bus: qspi
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    nfc: {stockholm: 1}
+    usb_hub: {gl3590: 1}
+    usb_c_retimer: {atcrt: 3}
+    usb_c_controller: {sn201202x: 3}
+  j773s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, aqc113: 1}
+    usb_c_retimer: {atcrt: 3}
+    usb_hub: {gl3590: 1}
+    usb_c_controller: {sn201202x: 3}
+    nfc: {stockholm: 1}
+  j775c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1}
+    usb_c_retimer: {atcrt: 4}
+    usb_a_controller: {asm3142: 1}
+    usb_hub: {vl822: 1}
+    wifi_bluetooth: {n1: 1}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+  j775d:
+    nvram_bus: qspi
+    usb_c_retimer: {atcrt: 6}
+    usb_c_controller: {sn201202x: 6}
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1}
+    usb_a_controller: {asm3142: 1}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+  j813:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 4}
+    nfc: {stockholm: 1}
+    wifi_bluetooth: {n1: 1}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 3}
+    touch_id_sensor: {touch-id-13142: 1}
+  j815:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 6}
+    nfc: {stockholm: 1}
+    wifi_bluetooth: {n1: 1}
+    usb_c_retimer: {atcrt: 2}
+    usb_c_controller: {sn201202x: 3}
+    touch_id_sensor: {touch-id-13142: 1}
+  j873g:
+    nvram_bus: qspi
+    ethernet: {aqc-family: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 1}
+    usb_hub: {vl822: 1}
+    usb_c_controller: {sn201202x: 3}
+    nfc: {stockholm: 1}
+    wifi_bluetooth: {n1: 1}
+    usb_c_retimer: {atcrt: 3}
+  j873s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1}
+    usb_c_retimer: {atcrt: 3}
+    wifi_bluetooth: {n1: 1}
+    usb_hub: {vl822: 1}
+    usb_c_controller: {sn201202x: 3}
+    nfc: {stockholm: 1}
+  j804:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    speaker_amplifier: {sn012776: 6}
+    usb_c_controller: {sn201202x: 4}
+    nfc: {stockholm: 1}
+    wifi_bluetooth: {n1: 1}
+    usb_c_retimer: {atcrt: 3}
+    touch_id_sensor: {touch-id-13142: 1}
+  j833ct:
+    nvram_bus: qspi
+    panel_controller: {dp855: 1}
+    audio_codec: {cs42l84: 1}
+    ethernet: {aqc-family: 1, bcm57xx: 1}
+    speaker_amplifier: {sn012776: 4}
+    nfc: {stockholm: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    usb_c_retimer: {atcrt: 4}
+  k114c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {ixora: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  k114s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {ixora: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  k116c:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {ixora: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}
+  k116s:
+    nvram_bus: qspi
+    speaker_amplifier: {sn012776: 6}
+    audio_codec: {cs42l84: 1}
+    usb_c_retimer: {atcrt: 3}
+    panel_controller: {ixora: 1}
+    usb_c_controller: {sn201202x: 4}
+    wifi_bluetooth: {n1: 1}
+    nfc: {stockholm: 1}
+    touch_id_sensor: {touch-id-13142: 1}

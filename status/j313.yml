@@ -136,14 +136,15 @@ features:
       selftest passed in /proc/crypto
     state: working
   deep-sleep:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: 3/3 physical mem deep sleeps (rtcwake -d rtc1 -m mem
-      -s 8, suspend_stats 3/0, boot object resumes 0->1->2->3, wake source NUB.SPMI0Sw3IRQ);
-      apple-dcp, pcie-apple, brcmfmac wld0, and speakerguardd-v2 all recovered cleanly.'
+    aura: 1.0.0b23.1-1-g839d6986
+    by: jfbortolotti
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261223-fedora45-86-sleep.md
+    kernel: 461837dc6091
+    note: 'Stub 27.2 (26B123), Fedora 45 7.3.0-86, default cmdline: 59/59 deep sleeps,
+      incl. 50 x 30 s on battery, 12 h 54 min overnight on battery (~0.08 %/h) and
+      2 lid close/open; Wi-Fi, BT, NVMe back. Lid-closed sleeps over 37 s not tested
+      on this kernel.'
     state: working
   device-security:
     aura: 1.0.0b21-g500e5111
@@ -305,13 +306,13 @@ features:
       clean reboot back to stock 7.3.0-10-aurora.'
     state: working
   s2idle:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: rtcwake -d /dev/rtc1 -m freeze -s 4 entered s2idle and woke cleanly; Wi-Fi/SSH
-      intact and gateway ping 3/3 passed
+    aura: 1.0.0b23.1-1-g839d6986
+    by: jfbortolotti
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261223-fedora45-86-sleep.md
+    kernel: 461837dc6091
+    note: 'Stub 27.2 (26B123), Fedora 45 7.3.0-86, default cmdline: 52/52 s2idle sleeps,
+      incl. 50 x 30 s on battery; Wi-Fi, BT, NVMe back.'
     state: working
   scaler:
     aura: 1.0.0b19-gb226aae1

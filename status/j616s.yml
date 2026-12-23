@@ -172,14 +172,11 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b23.1
-    by: RyanTheTide
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261222-candidate3-sleep-restart-cursor.md
-    kernel: 601e830bc389
-    note: 'Beta 3 first-update kernel (tree 7c9812d5, merged as 461837dc), drm/aurora,
-      hub + monitor attached: 15 of 15 deep sleeps (13 plain, 1 with a busy GPU, 1
-      ended by a simulated USB-C unplug). Known: a USB disk on the monitor''s hub
-      is disconnected at each sleep, linux#7436. Lid closed not tested on this kernel.'
+    date: '2026-12-23'
+    evidence: evidence/j616s/20261223-7.4-aurora6-hands-on.md
+    kernel: ff0a9b65291b
+    note: '7.4.0-aurora6: lid, finger unlock after it, 4 of 4 timed deep sleeps. 7.3.0-86:
+      4 of 4. Hours of sleep not tested.'
     state: working
   desktop-smooth:
     aura: 1.0.0b23.1

@@ -64,3 +64,10 @@
 10. **Suspend & Deep Sleep (`s2idle`, `deep-sleep`):**
     - `MEM_SLEEP=s2idle [deep]`, `SUSPEND_BEFORE=0/0` -> `s2idle` (`1/0`) -> `deep #1` (`2/0`) -> `deep #2` (`3/0`), `DEEP_ENTRY_COUNT=2`.
     - Post-deep: `eDP-1` `connected`/`On`, `apple-panel-bl` `31/500`, camera `31104000` B, `wld0` `UP` + `ping 10.1.1.240` OK, Bluetooth `Powered: yes`, `aurora-sep` `active`, `FAILED_POST=0`, `SWEEP_DMESG_FAULTS=0`.
+
+## Benchmarks (`bench-cpu`, `bench-gpu`, 2026-12-22 22:24 AEDT)
+
+- Kernel: `7.3.0-86.fc45.aurora.aarch64` (`461837dc`), Aura `dev-8785b07e4bf4`, Mesa `27.0.0-devel git-ede6b1ff5d`, `profile=balanced`, `SELINUX=Enforcing`, `FAILED_PRE=0`, `FAILED_POST=0`, `BENCH_DMESG_FAULTS=0`.
+- Geekbench 6.7.1 CPU: https://browser.geekbench.com/v6/cpu/19626875
+- Geekbench 6.7.1 Vulkan (`Apple M3 (G15G C0)`, Borealis): https://browser.geekbench.com/v6/compute/7024109
+- Geekbench 6.7.1 OpenCL (`rusticl`, `Apple M3 (G15G C0)`): https://browser.geekbench.com/v6/compute/7024111

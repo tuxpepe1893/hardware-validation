@@ -1,0 +1,39 @@
+# What can differ between two Macs of the same board, how software can see it, and what Aurora does with it.
+# when: which versions the question matters for (a field in variants.yml that differs, or 'any').
+read: 2026-12-23
+markers:
+  cpu_cores:
+    what: CPU cores
+    seen_by: The firmware leaves switched-off cores out of the device tree of the running Mac. The tree inside Apple's restore image always lists the full chip.
+    checked: yes, on J414s (10 of 12 cores), J514s (11 of 12) and J614s (14 CPUs)
+    aurora: Aura compares the kernel's CPU list with the cores that started and removes the rest. On the M6 it starts the other cores only if all 12 are there, so a two-port M6 iMac (10 cores) may need a change; not tested on one.
+  gpu_cores:
+    what: GPU cores
+    seen_by: The GPU's own core mask registers. The device tree doesn't show it.
+    checked: yes, on J413 (8 cores), J616s and K114s (20 cores)
+    aurora: Aura and the kernel driver read the mask and count the cores.
+  touch_id_reader:
+    what: Built-in Touch ID reader
+    seen_by: The firmware leaves /arm-io/spi2 out of the running Mac's device tree when there is no reader.
+    checked: yes, on a Neo with and one without
+    aurora: Aura switches the reader's SPI controller off, and the kernel then offers no fingerprint device (linux#7074).
+  usb_c_ports:
+    what: Two or four USB-C ports (M6 iMac)
+    seen_by: Not known. Apple's tree lists four ports.
+    checked: 'no'
+    aurora: The kernel's device tree describes four ports (linux#5787). Not tested on the two-port version.
+  ethernet:
+    what: Ethernet speed
+    seen_by: The network chip's PCI id. The name in Apple's device tree isn't reliable.
+    checked: yes, on J873g (RTL8127A) and J773s with 1 Gb (BCM57762)
+    aurora: The device tree describes only the slot, and the kernel picks the driver by the PCI id.
+  nano_texture:
+    what: Nano-texture glass
+    seen_by: Not known.
+    checked: 'no'
+    aurora: Nothing needs to know it, as far as we can tell.
+  memory_gb:
+    what: Memory size
+    seen_by: /chosen dram-size in the device tree.
+    checked: yes, on every Mac we run
+    aurora: Aura passes the real memory map on.

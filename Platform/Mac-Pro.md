@@ -66,3 +66,14 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 
 0 of 55 applicable cells working on target pin (0 stale working, 0 not applicable).
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [Mac Pro (M2 Ultra, 2023)](../Boards/j180d.md#versions-of-this-mac) `j180d` | 24 CPU / 60 GPU cores | ⬜ no start recorded |
+| [Mac Pro (M2 Ultra, 2023)](../Boards/j180d.md#versions-of-this-mac) `j180d` | 24 CPU / 76 GPU cores | ⬜ no start recorded |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+

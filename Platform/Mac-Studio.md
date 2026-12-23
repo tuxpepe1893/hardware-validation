@@ -83,3 +83,28 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 - ⚠️ **j775d** JPEG encode + decode (hardware): 27.0/27.2 stub: hardware JPEG encode verified on both engines (/dev/video10, /dev/video13, HWREV 0x110010, byte-identical output matching libjpeg-turbo PSNR); hardware JPEG decode untested (https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551)
 - ⚠️ **j775d** USB-C data, USB4/Thunderbolt: 27.2 sys / 27.2 stub: USB-C xHCI controllers (usb3/usb4) active with live USB-C device enumeration; USB4/Thunderbolt peripherals untested in lab (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log)
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [Mac Studio (M1 Max, 2022)](../Boards/j375c.md#versions-of-this-mac) `j375c` | 10 CPU / 24 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M1 Max, 2022)](../Boards/j375c.md#versions-of-this-mac) `j375c` | 10 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M1 Ultra, 2022)](../Boards/j375d.md#versions-of-this-mac) `j375d` | 20 CPU / 48 GPU cores | ⬜ no start recorded |
+| [Mac Studio (M1 Ultra, 2022)](../Boards/j375d.md#versions-of-this-mac) `j375d` | 20 CPU / 64 GPU cores | ⬜ no start recorded |
+| [Mac Studio (M2 Max, 2023)](../Boards/j475c.md#versions-of-this-mac) `j475c` | 12 CPU / 30 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M2 Max, 2023)](../Boards/j475c.md#versions-of-this-mac) `j475c` | 12 CPU / 38 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M2 Ultra, 2023)](../Boards/j475d.md#versions-of-this-mac) `j475d` | 24 CPU / 60 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M2 Ultra, 2023)](../Boards/j475d.md#versions-of-this-mac) `j475d` | 24 CPU / 76 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M3 Ultra, 2025)](../Boards/j575d.md#versions-of-this-mac) `j575d` | 28 CPU / 60 GPU cores | ⬜ no start recorded |
+| [Mac Studio (M3 Ultra, 2025)](../Boards/j575d.md#versions-of-this-mac) `j575d` | 32 CPU / 80 GPU cores | ⬜ no start recorded |
+| [Mac Studio (M4 Max, 2025)](../Boards/j575c.md#versions-of-this-mac) `j575c` | 14 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M4 Max, 2025)](../Boards/j575c.md#versions-of-this-mac) `j575c` | 16 CPU / 40 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M5 Max, 2026)](../Boards/j775c.md#versions-of-this-mac) `j775c` | 18 CPU / 32 GPU cores | ❔ the model has started, this version wasn't recorded |
+| [Mac Studio (M5 Max, 2026)](../Boards/j775c.md#versions-of-this-mac) `j775c` | 18 CPU / 40 GPU cores | ✅ [started (outside tester)](https://github.com/aurora-silicon/mesa/pull/1279) |
+| [Mac Studio (M5 Ultra, 2026)](../Boards/j775d.md#versions-of-this-mac) `j775d` | 30 CPU / 64 GPU cores | ⚠️ [ran, start only partly shown (outside tester, kernel `bcbb6346cc04`)](../evidence/j775d/20261206-checks.log) |
+| [Mac Studio (M5 Ultra, 2026)](../Boards/j775d.md#versions-of-this-mac) `j775d` | 36 CPU / 80 GPU cores | ⚠️ [ran, start only partly shown (outside tester)](https://github.com/aurora-silicon/linux/pull/4952) |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+

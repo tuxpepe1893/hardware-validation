@@ -1,0 +1,142 @@
+# J316c (MacBook Pro 16-inch 2021, M1 Max, T6001): CPU identification with CPU-X, 2026-12-22
+# Aurora Fedora Remix 44 from packages, kernel 7.3.0-80.fc44.aurora (aurora-silicon/linux 14684aee7579, from the package changelog), Stage 2 1.0.0b23-1-gb63959a9,
+# OS firmware (stub) 13.5. Power profile balanced, on battery. Command line: aurora.compute_preempt=1 (a GPU option)
+# was added by the tester; user4k=on (the default anyway) and plymouth.ignore-serial-consoles (boot splash) are left over from earlier packages.
+# CPU-X 5.4.1 from Fedora (cpu-x --dump --nocolor). Its CPU page describes one core type only: it shows cpu0 (Icestorm), leaves the caches empty and does not list the
+# Firestorm cores. "Cores: 1" is its count, not the machine's. The full topology is in the lscpu part.
+# Clocks: each core in turn, 2.2 s of integer load pinned to it, on an otherwise normal desktop (load average at the end of that part). After 1 s: scaling_cur_freq, the step
+# cpufreq has set, not a measurement. Over the next 0.8 s: cycles:u / task-clock:u of the load, which leaves out the cycles spent in the kernel. It stays 2 to 6 % below
+# the set step. Why is not established; a real clock below the set step is not ruled out.
+# During a kernel build the same day scaling_max_freq read 3036 MHz on policy2 and 3228 MHz on policy6, and the P cores were set to 2904 to 3228 MHz.
+# Left out of the dump and of lscpu: the banner of CPU-X about the end of its development, the host name, the "scaling MHz" and "Vulnerability" lines of lscpu.
+
+### cpu-x --dump
+  >>>>>>>>>> CPU <<<<<<<<<<
+
+	***** Clocks *****
+      Core Speed:  600 MHz
+      Multiplier:
+       Bus Speed:
+           Usage:  26.38 %
+
+    ####### #0 general #######
+	***** Processor *****
+          Vendor: Apple
+       Code Name: Icestorm
+         Package:
+      Technology: TSMC N5
+         Voltage:
+   Specification: M1 Max
+     Implementer: 0x61
+         Variant: 0x2
+     Part Number: 0x28
+        Revision: 0
+           Temp.:
+    Instructions: SMT, FP16, Neon, PMULL, RDM, DOT, SHA(1, 3, 512)
+
+	***** Caches *****
+         L1 Data:
+        L1 Inst.:
+         Level 2:
+         Level 3:
+
+	***** Count *****
+           Cores: 1
+         Threads: 10
+
+  >>>>>>>>>> Motherboard <<<<<<<<<<
+
+	***** Motherboard *****
+    Manufacturer: Apple Inc.
+           Model: J316c
+        Revision:
+
+	***** BIOS *****
+           Brand: Aurora Silicon
+         Version: aura 1.0.0b23-1-gb63959a9 / U-Boot 2026.07-aurora-src.202612200
+            Date: 07/01/2026
+        ROM Size:
+          EFI PK:
+
+	***** Chipset *****
+          Vendor:
+           Model:
+
+  >>>>>>>>>> System <<<<<<<<<<
+
+	***** Operating System *****
+            Name: Aurora Fedora Remix 44
+          Kernel: Linux 7.3.0-80.fc44.aurora.aarch64
+        Hostname: <redacted>
+          Uptime: 0 days, 0 hours, 49 minutes, 38 seconds
+
+	***** Memory *****
+            Used:  7.52 GiB / 30.81 GiB
+         Buffers:  0.00 GiB / 30.81 GiB
+          Cached:  8.71 GiB / 30.81 GiB
+            Free: 16.30 GiB / 30.81 GiB
+            Swap: 1.21 GiB / 8.00 GiB
+
+
+### lscpu
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Vendor ID:                               Apple
+Model name:                              Icestorm-M1-Max
+Model:                                   0
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0x2
+Frequency boost:                         enabled
+CPU max MHz:                             2064.0000
+CPU min MHz:                             600.0000
+BogoMIPS:                                48.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint apple_amx apple_prsv apple_afp apple_apflg
+Model name:                              Firestorm-M1-Max
+Model:                                   0
+Thread(s) per core:                      1
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                0x2
+CPU max MHz:                             3228.0000
+CPU min MHz:                             600.0000
+BogoMIPS:                                48.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint apple_amx apple_prsv apple_afp apple_apflg
+L1d cache:                               1.1 MiB (10 instances)
+L1i cache:                               1.8 MiB (10 instances)
+L2 cache:                                28 MiB (3 instances)
+
+### cores, clusters, clocks (clocks.sh)
+online 0-9, present 0-9
+policy0: cpus 0 1, driver apple-cpufreq, governor schedutil, min 600000 max 2064000 scaling_max 2064000 kHz
+policy2: cpus 2 3 4 5, driver apple-cpufreq, governor schedutil, min 600000 max 3228000 scaling_max 3228000 kHz
+policy6: cpus 6 7 8 9, driver apple-cpufreq, governor schedutil, min 600000 max 3228000 scaling_max 3228000 kHz
+cpu0: scaling_cur_freq 2064000 kHz, cycle counter 2005 MHz
+cpu1: scaling_cur_freq 2064000 kHz, cycle counter 1981 MHz
+cpu2: scaling_cur_freq 3228000 kHz, cycle counter 3050 MHz
+cpu3: scaling_cur_freq 3228000 kHz, cycle counter 3083 MHz
+cpu4: scaling_cur_freq 3228000 kHz, cycle counter 3140 MHz
+cpu5: scaling_cur_freq 3228000 kHz, cycle counter 3132 MHz
+cpu6: scaling_cur_freq 3228000 kHz, cycle counter 3090 MHz
+cpu7: scaling_cur_freq 3228000 kHz, cycle counter 3074 MHz
+cpu8: scaling_cur_freq 3228000 kHz, cycle counter 3122 MHz
+cpu9: scaling_cur_freq 3228000 kHz, cycle counter 3167 MHz
+load average before and after: 4.08 8.95 8.83 / 4.31 8.64 8.73
+
+### clocks.sh
+#!/usr/bin/env bash
+# Every core in turn: 2.2 s of integer load pinned to it. After 1 s: scaling_cur_freq (the step cpufreq has set) and, over the next 0.8 s, the clock from the cycle counter of the core (perf). About 25 s, no root.
+L0=$(cut -d' ' -f1-3 /proc/loadavg)
+echo "online $(cat /sys/devices/system/cpu/online), present $(cat /sys/devices/system/cpu/present)"
+for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "$(basename "$p"): cpus $(cat "$p/related_cpus"), driver $(cat "$p/scaling_driver"), governor $(cat "$p/scaling_governor"), min $(cat "$p/cpuinfo_min_freq") max $(cat "$p/cpuinfo_max_freq") scaling_max $(cat "$p/scaling_max_freq") kHz"; done
+for c in $(seq 0 $(($(nproc --all) - 1))); do
+  taskset -c "$c" timeout 2.2 bash -c 'while :; do :; done' & j=$!
+  sleep 1; f=$(cat /sys/devices/system/cpu/cpu"$c"/cpufreq/scaling_cur_freq); q=$(pgrep -P "$j" | head -1)
+  m=$(perf stat -x, -e cycles:u,task-clock:u -p "${q:-$j}" -- sleep 0.8 2>&1 | awk -F, '/cycles/&&$1+0>0{c+=$1} /task-clock/{t=$1} END{if(c&&t)printf "%.0f MHz", c/t/1000; else print "n/a"}')
+  wait "$j"; echo "cpu$c: scaling_cur_freq $f kHz, cycle counter $m"
+done
+echo "load average before and after: $L0 / $(cut -d' ' -f1-3 /proc/loadavg)"

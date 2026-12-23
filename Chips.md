@@ -42,6 +42,7 @@ Macs: [MacBook Air M1](Boards/j313.md), [MacBook Pro 13" M1](Boards/j293.md), [M
 |---|---|---|
 | year | 2020 | [Apple spec](https://support.apple.com/en-us/111883) |
 | dies | 1 | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
+| process | 5 nm | [Apple spec](https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/) |
 | cpu.p cores | 4 | [ADT t8103-j313.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j313.txt) |
 | cpu.e cores | 4 | [ADT t8103-j313.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j313.txt) |
 | cpu.p core | Firestorm | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
@@ -49,7 +50,6 @@ Macs: [MacBook Air M1](Boards/j313.md), [MacBook Pro 13" M1](Boards/j293.md), [M
 | cpu.clusters | 1 P (4) + 1 E (4) | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
 | cpu.p max mhz | 3204 | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
 | cpu.e max mhz | 2064 | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
-| configs | 8-core CPU (4P+4E), 7-core GPU, 8-core CPU (4P+4E), 8-core GPU | [Apple spec](https://support.apple.com/en-us/111883) |
 | gpu.gen | G13G | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 7, 8 | [Apple spec](https://support.apple.com/en-us/111883) |
@@ -66,13 +66,14 @@ Macs: [MacBook Air M1](Boards/j313.md), [MacBook Pro 13" M1](Boards/j293.md), [M
 | media.jpeg | yes | [ADT t8103-j293.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j293.txt) |
 | media.scaler | yes | [ADT t8103-j293.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j293.txt) |
 | media.note | No ProRes block in DT or ADT. 2 JPEG blocks, 1 scaler (ADT). Apple's M1 spec pages give no media-engine detail; AV1 decode unknown. | [ADT t8103-j293.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j293.txt) |
-| memory.max gb | 16 | [Apple spec](https://support.apple.com/en-us/111883) |
 | io.usb4 ports | 2 | [ADT t8103-j313.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j313.txt) |
 | io.thunderbolt | TB3 | [Apple spec](https://support.apple.com/en-us/111883) |
 | io.pcie | 1 internal PCIe controller (apple,t8103-pcie) + 2 ATC PCIe tunnel controllers (apple,t8103-pciec) | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
 | io.note | 2 ATC PHYs (apple,t8103-atcphy) and 2 ACIO in every M1 board ADT; Apple lists the ports as Thunderbolt 3 / USB 4. | [ADT t8103-j313.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8103-j313.txt) |
 | firmware.abi | 13.5 | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
 | firmware.note | No *-fw27 DT files for T8103 on main; GPU node carries the 12.3 firmware compat. | [DT t8103.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8103.dtsi) |
+| configs | 8-core CPU (4P+4E), 7-core GPU, 8-core CPU (4P+4E), 8-core GPU | [Apple spec](https://support.apple.com/en-us/111883) |
+| memory.max gb | 16 | [Apple spec](https://support.apple.com/en-us/111883) |
 
 ## M1 Pro
 
@@ -86,6 +87,7 @@ Macs: [MacBook Pro 16" M1 Pro](Boards/j316s.md), [MacBook Pro 14" M1 Pro](Boards
 |---|---|---|
 | year | 2021 | [Apple spec](https://support.apple.com/en-us/111902) |
 | dies | 1 | [DT t6000.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6000.dtsi) |
+| process | 5 nm | [Apple spec](https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/) |
 | cpu.p cores | 8 | [ADT t6000-j314s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6000-j314s.txt) |
 | cpu.e cores | 2 | [ADT t6000-j314s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6000-j314s.txt) |
 | cpu.p core | Firestorm | [DT t600x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-common.dtsi) |
@@ -93,7 +95,6 @@ Macs: [MacBook Pro 16" M1 Pro](Boards/j316s.md), [MacBook Pro 14" M1 Pro](Boards
 | cpu.clusters | 2 P (4+4) + 1 E (2) | [DT t600x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-common.dtsi) |
 | cpu.p max mhz | 3228 | [DT t600x-firestorm-opp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-firestorm-opp.dtsi) |
 | cpu.e max mhz | 2064 | [DT t600x-icestorm-opp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-icestorm-opp.dtsi) |
-| configs | 8-core CPU (6P+2E), 14-core GPU, 10-core CPU (8P+2E), 14-core GPU, 10-core CPU (8P+2E), 16-core GPU | [Apple spec](https://support.apple.com/en-us/111902) |
 | gpu.gen | G13X | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 14, 16 | [Apple spec](https://support.apple.com/en-us/111902) |
@@ -113,13 +114,14 @@ Macs: [MacBook Pro 16" M1 Pro](Boards/j316s.md), [MacBook Pro 14" M1 Pro](Boards
 | memory.type | LPDDR5 | [DT t6000.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6000.dtsi) |
 | memory.bus bits | 256 | [DT t6000.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6000.dtsi) |
 | memory.bandwidth gbs | 200 | [Apple spec](https://support.apple.com/en-us/111901) |
-| memory.max gb | 32 | [Apple spec](https://support.apple.com/en-us/111901) |
+| memory.max gb | 32 | [Apple spec](https://support.apple.com/en-us/111902) |
 | io.usb4 ports | 3 | [ADT t6000-j316s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6000-j316s.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/111901) |
 | io.pcie | 1 internal PCIe controller (apple,t6000-pcie) + up to 4 ATC PCIe tunnel controllers (apple,t6000-pciec; 3 used on the laptops) | [DT t600x-pciec.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-pciec.dtsi) |
 | io.note | 4 ATC PHYs but 3 ACIO on both M1 Pro boards (ADT). | [ADT t6000-j314s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6000-j314s.txt) |
 | firmware.abi | 13.5 | [DT t6000.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6000.dtsi) |
 | firmware.note | No *-fw27 DT files for T6000 on main. | [DT t6000.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6000.dtsi) |
+| configs | 8-core CPU (6P+2E), 14-core GPU, 10-core CPU (8P+2E), 14-core GPU, 10-core CPU (8P+2E), 16-core GPU | [Apple spec](https://support.apple.com/en-us/111902) |
 
 ## M1 Max
 
@@ -134,6 +136,7 @@ Macs: [MacBook Pro 14" M1 Max](Boards/j314c.md), [MacBook Pro 16" M1 Max](Boards
 | adt arm io | t6000 | [ADT t6001-j316c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j316c.txt) |
 | year | 2021 | [Apple spec](https://support.apple.com/en-us/111901) |
 | dies | 1 | [DT t6001.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6001.dtsi) |
+| process | 5 nm | [Apple spec](https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/) |
 | cpu.p cores | 8 | [ADT t6001-j316c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j316c.txt) |
 | cpu.e cores | 2 | [ADT t6001-j316c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j316c.txt) |
 | cpu.p core | Firestorm | [DT t600x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-common.dtsi) |
@@ -141,10 +144,9 @@ Macs: [MacBook Pro 14" M1 Max](Boards/j314c.md), [MacBook Pro 16" M1 Max](Boards
 | cpu.clusters | 2 P (4+4) + 1 E (2) | [DT t600x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-common.dtsi) |
 | cpu.p max mhz | 3228 | [DT t600x-firestorm-opp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-firestorm-opp.dtsi) |
 | cpu.e max mhz | 2064 | [DT t600x-icestorm-opp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-icestorm-opp.dtsi) |
-| configs | 10-core CPU (8P+2E), 24-core GPU, 10-core CPU (8P+2E), 32-core GPU | [Apple spec](https://support.apple.com/en-us/111901) |
 | gpu.gen | G13X | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 24, 32 | [Apple spec](https://support.apple.com/en-us/111901) |
+| gpu.cores | 24, 32 | [Apple spec](https://support.apple.com/en-us/111902) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/111901) |
 | ane.note | ADT lists two ANE nodes (ane0, ane1; compatible ane,t8020) and DT has two (apple,t6000-ane, apple,t6001-ane); Apple's spec gives one 16-core Neural Engine. | [ADT t6001-j316c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j316c.txt) |
 | isp.note | DT apple,t6000-isp; ADT isp0 compatible isp,h13-generic. No isp node in the Mac Studio (J375c) ADT. | [ADT t6001-j375c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j375c.txt) |
@@ -162,13 +164,14 @@ Macs: [MacBook Pro 14" M1 Max](Boards/j314c.md), [MacBook Pro 16" M1 Max](Boards
 | memory.type | LPDDR5 | [DT t6001.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6001.dtsi) |
 | memory.bus bits | 512 | [DT t6001.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6001.dtsi) |
 | memory.bandwidth gbs | 400 | [Apple spec](https://support.apple.com/en-us/111901) |
-| memory.max gb | 64 | [Apple spec](https://support.apple.com/en-us/111901) |
+| memory.max gb | 64 | [Apple spec](https://support.apple.com/en-us/111902) |
 | io.usb4 ports | 4 | [ADT t6001-j375c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j375c.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/111900) |
 | io.pcie | 1 internal PCIe controller (apple,t6000-pcie) + up to 4 ATC PCIe tunnel controllers (apple,t6000-pciec; 3 used on the laptops, 4 on Mac Studio) | [DT t600x-pciec.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-pciec.dtsi) |
 | io.note | 3 ACIO on the laptops, 4 on Mac Studio J375c (ADT). | [ADT t6001-j375c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6001-j375c.txt) |
 | firmware.abi | 13.5 | [DT t6001.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6001.dtsi) |
 | firmware.note | No *-fw27 DT files for T6001 on main. | [DT t6001.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6001.dtsi) |
+| configs | 10-core CPU (8P+2E), 24-core GPU, 10-core CPU (8P+2E), 32-core GPU | [Apple spec](https://support.apple.com/en-us/111902) |
 
 ## M1 Ultra
 
@@ -183,6 +186,7 @@ Macs: [Mac Studio M1 Ultra](Boards/j375d.md)
 | adt arm io | t6000 | [ADT t6002-j375d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6002-j375d.txt) |
 | year | 2022 | [Apple spec](https://support.apple.com/en-us/111900) |
 | dies | 2 | [DT t6002.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6002.dtsi) |
+| process | 5 nm | [Apple spec](https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/) |
 | cpu.p cores | 16 | [ADT t6002-j375d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6002-j375d.txt) |
 | cpu.e cores | 4 | [ADT t6002-j375d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6002-j375d.txt) |
 | cpu.p core | Firestorm | [DT t6002.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6002.dtsi) |
@@ -190,7 +194,6 @@ Macs: [Mac Studio M1 Ultra](Boards/j375d.md)
 | cpu.clusters | 4 P (4+4+4+4) + 2 E (2+2), two dies | [DT t6002.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6002.dtsi) |
 | cpu.p max mhz | 3228 | [DT t600x-firestorm-opp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-firestorm-opp.dtsi) |
 | cpu.e max mhz | 2064 | [DT t600x-icestorm-opp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t600x-icestorm-opp.dtsi) |
-| configs | 20-core CPU (16P+4E), 48-core GPU, 20-core CPU (16P+4E), 64-core GPU | [Apple spec](https://support.apple.com/en-us/111900) |
 | gpu.gen | G13X | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 48, 64 | [Apple spec](https://support.apple.com/en-us/111900) |
@@ -216,6 +219,7 @@ Macs: [Mac Studio M1 Ultra](Boards/j375d.md)
 | io.note | 6 ATC PHYs and 6 ACIO in the J375d ADT. | [ADT t6002-j375d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6002-j375d.txt) |
 | firmware.abi | 13.5 | [DT t6002.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6002.dtsi) |
 | firmware.note | No *-fw27 DT files for T6002 on main. | [DT t6002.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6002.dtsi) |
+| configs | 20-core CPU (16P+4E), 48-core GPU, 20-core CPU (16P+4E), 64-core GPU | [Apple spec](https://support.apple.com/en-us/111900) |
 
 ## M2
 
@@ -230,6 +234,7 @@ Macs: [MacBook Air 13" M2](Boards/j413.md), [Mac mini M2](Boards/j473.md), [MacB
 | adt arm io | t8110 | [ADT t8112-j413.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8112-j413.txt) |
 | year | 2022 | [Apple spec](https://support.apple.com/en-us/111867) |
 | dies | 1 | [DT t8112.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112.dtsi) |
+| process | 5 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/) |
 | cpu.p cores | 4 | [ADT t8112-j413.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8112-j413.txt) |
 | cpu.e cores | 4 | [ADT t8112-j413.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8112-j413.txt) |
 | cpu.p core | Avalanche | [DT t8112.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112.dtsi) |
@@ -237,7 +242,6 @@ Macs: [MacBook Air 13" M2](Boards/j413.md), [Mac mini M2](Boards/j473.md), [MacB
 | cpu.clusters | 1 P (4) + 1 E (4) | [DT t8112.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112.dtsi) |
 | cpu.p max mhz | 3504 | [DT t8112.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112.dtsi) |
 | cpu.e max mhz | 2424 | [DT t8112.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112.dtsi) |
-| configs | 8-core CPU (4P+4E), 8-core GPU, 8-core CPU (4P+4E), 10-core GPU | [Apple spec](https://support.apple.com/en-us/111867) |
 | gpu.gen | G14G | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 8, 10 | [Apple spec](https://support.apple.com/en-us/111867) |
@@ -265,6 +269,7 @@ Macs: [MacBook Air 13" M2](Boards/j413.md), [Mac mini M2](Boards/j473.md), [MacB
 | io.note | 2 ATC PHYs and 2 ACIO on every M2 board (ADT). Apple's laptop pages say Thunderbolt / USB 4; the Mac mini (2023) page lists Thunderbolt 4. | [Apple spec](https://support.apple.com/en-us/111837) |
 | firmware.abi | 13.5, 27.2 | [DT t8112-j413-fw27.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112-j413-fw27.dts) |
 | firmware.note | Separate 27.2 DT files exist for all four boards: t8112-j413-fw27.dts, t8112-j415-fw27.dts, t8112-j473-fw27.dts, t8112-j493-fw27.dts. | [DT t8112-j413-fw27.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8112-j413-fw27.dts) |
+| configs | 8-core CPU (4P+4E), 8-core GPU, 8-core CPU (4P+4E), 10-core GPU | [Apple spec](https://support.apple.com/en-us/111867) |
 
 ## M2 Pro
 
@@ -278,6 +283,7 @@ Macs: [MacBook Pro 14" M2 Pro](Boards/j414s.md), [MacBook Pro 16" M2 Pro](Boards
 |---|---|---|
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/111340) |
 | dies | 1 | [DT t6020.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6020.dtsi) |
+| process | 5 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/) |
 | cpu.p cores | 8 | [ADT t6020-j414s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6020-j414s.txt) |
 | cpu.e cores | 4 | [ADT t6020-j414s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6020-j414s.txt) |
 | cpu.p core | Avalanche | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
@@ -285,7 +291,6 @@ Macs: [MacBook Pro 14" M2 Pro](Boards/j414s.md), [MacBook Pro 16" M2 Pro](Boards
 | cpu.clusters | 2 P (4+4) + 1 E (4) | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
 | cpu.p max mhz | 3504 | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
 | cpu.e max mhz | 2424 | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
-| configs | 10-core CPU (6P+4E), 16-core GPU, 12-core CPU (8P+4E), 19-core GPU | [Apple spec](https://support.apple.com/en-us/111837) |
 | gpu.gen | G14X | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 16, 19 | [Apple spec](https://support.apple.com/en-us/111340) |
@@ -311,6 +316,7 @@ Macs: [MacBook Pro 14" M2 Pro](Boards/j414s.md), [MacBook Pro 16" M2 Pro](Boards
 | io.note | 3 ACIO on the laptops, 4 on Mac mini J474s (ADT). | [ADT t6020-j474s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6020-j474s.txt) |
 | firmware.abi | 13.5 | [DT t602x-die0.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-die0.dtsi) |
 | firmware.note | No *-fw27 DT files for T6020 on main; t602x-die0.dtsi already carries some G14S 27.2 firmware handling. | [DT t602x-die0.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-die0.dtsi) |
+| configs | 10-core CPU (6P+4E), 16-core GPU, 12-core CPU (8P+4E), 19-core GPU | [Apple spec](https://support.apple.com/en-us/111340) |
 
 ## M2 Max
 
@@ -325,6 +331,7 @@ Macs: [MacBook Pro 14" M2 Max](Boards/j414c.md), [MacBook Pro 16" M2 Max](Boards
 | adt arm io | t6020 | [ADT t6021-j414c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6021-j414c.txt) |
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/111340) |
 | dies | 1 | [DT t6021.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6021.dtsi) |
+| process | 5 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/) |
 | cpu.p cores | 8 | [ADT t6021-j414c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6021-j414c.txt) |
 | cpu.e cores | 4 | [ADT t6021-j414c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6021-j414c.txt) |
 | cpu.p core | Avalanche | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
@@ -332,7 +339,6 @@ Macs: [MacBook Pro 14" M2 Max](Boards/j414c.md), [MacBook Pro 16" M2 Max](Boards
 | cpu.clusters | 2 P (4+4) + 1 E (4) | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
 | cpu.p max mhz | 3504 | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
 | cpu.e max mhz | 2424 | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
-| configs | 12-core CPU (8P+4E), 30-core GPU, 12-core CPU (8P+4E), 38-core GPU | [Apple spec](https://support.apple.com/en-us/111340) |
 | gpu.gen | G14X | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 30, 38 | [Apple spec](https://support.apple.com/en-us/111340) |
@@ -351,14 +357,15 @@ Macs: [MacBook Pro 14" M2 Max](Boards/j414c.md), [MacBook Pro 16" M2 Max](Boards
 | media.scaler | yes | [ADT t6021-j414c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6021-j414c.txt) |
 | media.note | 2 JPEG blocks, 2 scalers (ADT). Apple: 1 video decode, 2 video encode, 2 ProRes encode/decode engines. | [Apple spec](https://support.apple.com/en-us/111340) |
 | memory.bandwidth gbs | 400 | [Apple spec](https://support.apple.com/en-us/111340) |
-| memory.max gb | 96 | [Apple spec](https://support.apple.com/en-us/111340) |
 | memory.note | 96 GB needs the 38-core GPU config (Apple). | [Apple spec](https://support.apple.com/en-us/111340) |
+| memory.max gb | 96 | [Apple spec](https://support.apple.com/en-us/111340) |
 | io.usb4 ports | 4 | [ADT t6021-j475c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6021-j475c.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/111340) |
 | io.pcie | 1 internal PCIe controller (apple,t6020-pcie) + up to 4 ATC PCIe tunnel controllers (apple,t6000-pciec; 3 used on the laptops, 4 on Mac Studio) | [DT t602x-dieX.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-dieX.dtsi) |
 | io.note | 3 ACIO on the laptops, 4 on Mac Studio J475c (ADT). | [ADT t6021-j475c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6021-j475c.txt) |
 | firmware.abi | 13.5 | [DT t6021.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6021.dtsi) |
 | firmware.note | No *-fw27 DT files for T6021 on main. | [DT t6021.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6021.dtsi) |
+| configs | 12-core CPU (8P+4E), 30-core GPU, 12-core CPU (8P+4E), 38-core GPU | [Apple spec](https://support.apple.com/en-us/111340) |
 
 ## M2 Ultra
 
@@ -373,6 +380,7 @@ Macs: [Mac Studio M2 Ultra](Boards/j475d.md), [Mac Pro M2 Ultra](Boards/j180d.md
 | adt arm io | t6020 | [ADT t6022-j475d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6022-j475d.txt) |
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/111835) |
 | dies | 2 | [DT t6022.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6022.dtsi) |
+| process | 5 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2023/06/apple-introduces-m2-ultra/) |
 | cpu.p cores | 16 | [ADT t6022-j475d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6022-j475d.txt) |
 | cpu.e cores | 8 | [ADT t6022-j475d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6022-j475d.txt) |
 | cpu.p core | Avalanche | [DT t6022.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6022.dtsi) |
@@ -380,7 +388,6 @@ Macs: [Mac Studio M2 Ultra](Boards/j475d.md), [Mac Pro M2 Ultra](Boards/j180d.md
 | cpu.clusters | 4 P (4+4+4+4) + 2 E (4+4), two dies | [DT t6022.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6022.dtsi) |
 | cpu.p max mhz | 3504 | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
 | cpu.e max mhz | 2424 | [DT t602x-common.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t602x-common.dtsi) |
-| configs | 24-core CPU (16P+8E), 60-core GPU, 24-core CPU (16P+8E), 76-core GPU | [Apple spec](https://support.apple.com/en-us/111835) |
 | gpu.gen | G14X | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX2 | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 60, 76 | [Apple spec](https://support.apple.com/en-us/111835) |
@@ -406,6 +413,7 @@ Macs: [Mac Studio M2 Ultra](Boards/j475d.md), [Mac Pro M2 Ultra](Boards/j180d.md
 | io.note | 6 ACIO on Mac Studio J475d, 8 on Mac Pro J180d (ADT). Mac Pro: six PCIe Gen 4 slots + one Gen 3 slot with the Apple I/O card (Apple). | [Apple spec](https://support.apple.com/en-us/111343) |
 | firmware.abi | 13.5 | [DT t6022.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6022.dtsi) |
 | firmware.note | No *-fw27 DT files for T6022 on main. | [DT t6022.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6022.dtsi) |
+| configs | 24-core CPU (16P+8E), 60-core GPU, 24-core CPU (16P+8E), 76-core GPU | [Apple spec](https://support.apple.com/en-us/111835) |
 
 ## M3
 
@@ -419,6 +427,7 @@ Macs: [MacBook Air 13" M3](Boards/j613.md), [MacBook Air 15" M3](Boards/j615.md)
 |---|---|---|
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/117735) |
 | dies | 1 | [DT t8122.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8122.dtsi) |
+| process | 3 nm | [Apple spec](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) |
 | cpu.p cores | 4 | [ADT t8122-j613.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8122-j613.txt) |
 | cpu.e cores | 4 | [ADT t8122-j613.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8122-j613.txt) |
 | cpu.p core | Everest | [ADT t8122-j613.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8122-j613.txt) |
@@ -427,7 +436,6 @@ Macs: [MacBook Air 13" M3](Boards/j613.md), [MacBook Air 15" M3](Boards/j615.md)
 | cpu.p max mhz | 4056 | [DT t8122.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8122.dtsi) |
 | cpu.e max mhz | 2748 | [DT t8122.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8122.dtsi) |
 | cpu.isa | AArch64, no SME (measured: no sme hwcap, SME probe faults) | [board 20261205-board-sync.log](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) |
-| configs | 8-core CPU (4P+4E), 8-core GPU, 8-core CPU (4P+4E), 10-core GPU | [Apple spec](https://support.apple.com/en-us/118551) |
 | gpu.gen | G15G | [DT t8122-gpu.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8122-gpu.dtsi) + [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 8, 10 | [Apple spec](https://support.apple.com/en-us/118551) |
@@ -451,6 +459,7 @@ Macs: [MacBook Air 13" M3](Boards/j613.md), [MacBook Air 15" M3](Boards/j615.md)
 | io.pcie | 1 apcie (internal) + 2 apciec (one per USB4 port) | [ADT t8122-j613.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8122-j613.txt) |
 | firmware.abi | 26.6, 27.2 | [DT t8122-j613-dcp-25g83.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8122-j613-dcp-25g83.dtsi) |
 | firmware.note | DT default boards are wired to the 27.2 firmware; J613/J615 25G83 variants (t8122-j613-25g83.dts, t8122-j615-25g83.dts) carry the 26.6 firmware ABI. ADT dumps exist for 26.6.2, 27.2 and 27.3. | [DT t8122-j613-dcp-25g83.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8122-j613-dcp-25g83.dtsi) |
+| configs | 8-core CPU (4P+4E), 8-core GPU, 8-core CPU (4P+4E), 10-core GPU | [Apple spec](https://support.apple.com/en-us/118551) |
 
 ## M3 Pro
 
@@ -464,6 +473,7 @@ Macs: [MacBook Pro 14" M3 Pro](Boards/j514s.md), [MacBook Pro 16" M3 Pro](Boards
 |---|---|---|
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/117736) |
 | dies | 1 | [DT t6030.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030.dtsi) |
+| process | 3 nm | [Apple spec](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) |
 | cpu.p cores | 6 | [ADT t6030-j514s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6030-j514s.txt) |
 | cpu.e cores | 6 | [ADT t6030-j514s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6030-j514s.txt) |
 | cpu.p core | Everest | [ADT t6030-j514s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6030-j514s.txt) |
@@ -471,7 +481,6 @@ Macs: [MacBook Pro 14" M3 Pro](Boards/j514s.md), [MacBook Pro 16" M3 Pro](Boards
 | cpu.clusters | 1 E (6) + 1 P (6) | [DT t6030.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030.dtsi) |
 | cpu.p max mhz | 4056 | [DT t6030.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030.dtsi) |
 | cpu.e max mhz | 2748 | [DT t6030.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030.dtsi) |
-| configs | 11-core CPU (5P+6E), 14-core GPU, 12-core CPU (6P+6E), 18-core GPU | [Apple spec](https://support.apple.com/en-us/117736) |
 | gpu.gen | G15S | [DT t6030-gpu.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030-gpu.dtsi) + [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 14, 18 | [Apple spec](https://support.apple.com/en-us/117736) |
@@ -495,6 +504,7 @@ Macs: [MacBook Pro 14" M3 Pro](Boards/j514s.md), [MacBook Pro 16" M3 Pro](Boards
 | io.pcie | 1 apcie (internal) + 3 apciec (one per USB4 port) | [ADT t6030-j514s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6030-j514s.txt) |
 | firmware.abi | 27.2 | [DT t6030-j516s.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030-j516s.dts) |
 | firmware.note | DT comments name the 27.2 firmware (J516s display sleep, wake/entry sequences). ADT dumps exist for 26.6.2, 27.2 and 27.3. | [DT t6030-j516s.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6030-j516s.dts) |
+| configs | 11-core CPU (5P+6E), 14-core GPU, 12-core CPU (6P+6E), 18-core GPU | [Apple spec](https://support.apple.com/en-us/117736) |
 
 ## M3 Max (14-core CPU)
 
@@ -509,6 +519,7 @@ Macs: [MacBook Pro 14" M3 Max (14-core)](Boards/j514m.md), [MacBook Pro 16" M3 M
 | adt arm io | t6031 | [ADT t6034-j514m.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6034-j514m.txt) |
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/117736) |
 | dies | 1 | [DT t6034.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6034.dtsi) |
+| process | 3 nm | [Apple spec](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) |
 | cpu.p cores | 10 | [Apple spec](https://support.apple.com/en-us/117736) |
 | cpu.e cores | 4 | [Apple spec](https://support.apple.com/en-us/117736) |
 | cpu.p core | Everest | [ADT t6034-j514m.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6034-j514m.txt) |
@@ -516,7 +527,6 @@ Macs: [MacBook Pro 14" M3 Max (14-core)](Boards/j514m.md), [MacBook Pro 16" M3 M
 | cpu.clusters | 1 E (4) + 2 P (6+6 core slots described) | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
 | cpu.p max mhz | 4056 | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
 | cpu.e max mhz | 2568 | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
-| configs | 14-core CPU (10P+4E), 30-core GPU | [Apple spec](https://support.apple.com/en-us/117736) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 30 | [Apple spec](https://support.apple.com/en-us/117736) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/117736) |
@@ -537,6 +547,7 @@ Macs: [MacBook Pro 14" M3 Max (14-core)](Boards/j514m.md), [MacBook Pro 16" M3 M
 | io.usb4 ports | 3 | [ADT t6034-j514m.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6034-j514m.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/117736) |
 | io.pcie | 1 apcie (internal) + 3 apciec (one per USB4 port) | [ADT t6034-j514m.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6034-j514m.txt) |
+| configs | 14-core CPU (10P+4E), 30-core GPU | [Apple spec](https://support.apple.com/en-us/117736) |
 
 ## M3 Max (16-core CPU)
 
@@ -550,6 +561,7 @@ Macs: [MacBook Pro 14" M3 Max (16-core)](Boards/j514c.md), [MacBook Pro 16" M3 M
 |---|---|---|
 | year | 2023 | [Apple spec](https://support.apple.com/en-us/117737) |
 | dies | 1 | [DT t6031.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031.dtsi) |
+| process | 3 nm | [Apple spec](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) |
 | cpu.p cores | 12 | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | cpu.e cores | 4 | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | cpu.p core | Everest | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
@@ -557,10 +569,9 @@ Macs: [MacBook Pro 14" M3 Max (16-core)](Boards/j514c.md), [MacBook Pro 16" M3 M
 | cpu.clusters | 1 E (4) + 2 P (6+6) | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
 | cpu.p max mhz | 4056 | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
 | cpu.e max mhz | 2568 | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
-| configs | 16-core CPU (12P+4E), 40-core GPU | [Apple spec](https://support.apple.com/en-us/117737) |
 | gpu.gen | G15C | [DT t6031-gpu.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-gpu.dtsi) + [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 40 | [Apple spec](https://support.apple.com/en-us/117737) |
+| gpu.cores | 40 | [Apple spec](https://support.apple.com/en-us/117736) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/117737) |
 | isp.cameras | 1 front camera (ADT isp0 + camera nodes) | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | isp.note | DT compatible apple,t6031-isp | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
@@ -575,12 +586,13 @@ Macs: [MacBook Pro 14" M3 Max (16-core)](Boards/j514c.md), [MacBook Pro 16" M3 M
 | media.scaler | yes | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | media.note | ADT: 1 avd, 2 ave, 2 apr, 2 jpeg, 2 scaler | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | memory.bandwidth gbs | 400 | [Apple spec](https://support.apple.com/en-us/117737) |
-| memory.max gb | 128 | [Apple spec](https://support.apple.com/en-us/117737) |
+| memory.max gb | 128 | [Apple spec](https://support.apple.com/en-us/117736) |
 | io.usb4 ports | 3 | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/117737) |
 | io.pcie | 1 apcie (internal) + 3 apciec (one per USB4 port) | [ADT t6031-j516c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6031-j516c.txt) |
 | firmware.abi | 27.2 | [DT t6031-dcp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-dcp.dtsi) |
 | firmware.note | DT DCP comment names the 14.x/27.2 firmware. ADT dumps exist for 26.6.2, 27.2 and 27.3. | [DT t6031-dcp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-dcp.dtsi) |
+| configs | 16-core CPU (12P+4E), 40-core GPU | [Apple spec](https://support.apple.com/en-us/117736) |
 
 ## M3 Ultra
 
@@ -595,6 +607,7 @@ Macs: [Mac Studio M3 Ultra](Boards/j575d.md)
 | adt arm io | t6031 | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
 | year | 2025 | [Apple spec](https://support.apple.com/en-us/122211) |
 | dies | 2 | [DT t6032.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6032.dtsi) |
+| process | 3 nm | [Apple spec](https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/) |
 | cpu.p cores | 24 | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
 | cpu.e cores | 8 | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
 | cpu.p core | Everest | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
@@ -602,7 +615,6 @@ Macs: [Mac Studio M3 Ultra](Boards/j575d.md)
 | cpu.clusters | per die 1 E (4) + 2 P (6+6); 2 E + 4 P clusters total | [DT t6032.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6032.dtsi) |
 | cpu.p max mhz | 4056 | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
 | cpu.e max mhz | 2568 | [DT t6031-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6031-base.dtsi) |
-| configs | 28-core CPU (20P+8E), 60-core GPU, 32-core CPU (24P+8E), 80-core GPU | [Apple spec](https://support.apple.com/en-us/122211) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 60, 80 | [Apple spec](https://support.apple.com/en-us/122211) |
 | ane.cores | 32 | [Apple spec](https://support.apple.com/en-us/122211) |
@@ -617,10 +629,11 @@ Macs: [Mac Studio M3 Ultra](Boards/j575d.md)
 | media.scaler | yes | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
 | media.note | ADT: 2 avd, 4 ave, 4 apr, 4 jpeg, 4 scaler, 2 ane | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
 | memory.bandwidth gbs | 819 | [Apple spec](https://support.apple.com/en-us/122211) |
-| memory.max gb | 256 | [Apple spec](https://support.apple.com/en-us/122211) |
+| memory.max gb | 512 | [Apple spec](https://support.apple.com/en-us/122211) |
 | io.usb4 ports | 6 | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
 | io.thunderbolt | TB5 | [Apple spec](https://support.apple.com/en-us/122211) |
 | io.pcie | 2 apcie (internal) + 6 apciec (one per USB4 port) | [ADT t6032-j575d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6032-j575d.txt) |
+| configs | 28-core CPU (20P+8E), 60-core GPU, 32-core CPU (24P+8E), 80-core GPU | [Apple spec](https://support.apple.com/en-us/122211) |
 
 ## M4
 
@@ -634,6 +647,7 @@ Macs: [MacBook Air 13" M4](Boards/j713.md), [MacBook Pro 14" M4](Boards/j604.md)
 |---|---|---|
 | year | 2024 | [Apple spec](https://support.apple.com/en-us/121552) |
 | dies | 1 | [DT t8132.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132.dtsi) |
+| process | 3 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/) |
 | cpu.p cores | 4 | [ADT t8132-j713.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8132-j713.txt) |
 | cpu.e cores | 6 | [ADT t8132-j713.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8132-j713.txt) |
 | cpu.p core | Donan-P | [DT t8132.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132.dtsi) |
@@ -642,10 +656,9 @@ Macs: [MacBook Air 13" M4](Boards/j713.md), [MacBook Pro 14" M4](Boards/j604.md)
 | cpu.p max mhz | 4464 | [DT t8132.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132.dtsi) |
 | cpu.e max mhz | 2892 | [DT t8132.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132.dtsi) |
 | cpu.isa | AArch64 + SME/SME2 (measured hwcaps; streaming vector length 64 bytes) | [board 20261205-board-sync.log](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) |
-| configs | 8-core CPU (4P+4E), 8-core GPU, 10-core CPU (4P+6E), 8-core GPU, 10-core CPU (4P+6E), 10-core GPU | [Apple spec](https://support.apple.com/en-us/122209) + [Apple spec](https://support.apple.com/en-us/121556) |
 | gpu.gen | G16G | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) + [DT t8132-gpu.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132-gpu.dtsi) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 8, 10 | [Apple spec](https://support.apple.com/en-us/122209) |
+| gpu.cores | 8, 10 | [Apple spec](https://support.apple.com/en-us/121556) + [Apple spec](https://support.apple.com/en-us/122209) + [Apple spec](https://support.apple.com/en-us/121552) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/122209) |
 | isp.cameras | 1 front camera on laptops and iMacs; none on Mac mini (ADT isp0 + camera nodes) | [ADT t8132-j713.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8132-j713.txt) |
 | isp.note | DT compatible apple,t8132-isp | [ADT t8132-j713.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8132-j713.txt) |
@@ -666,6 +679,7 @@ Macs: [MacBook Air 13" M4](Boards/j713.md), [MacBook Pro 14" M4](Boards/j604.md)
 | io.pcie | 1 apcie (internal) + 1 apciec per USB4 port (2 to 4 by board) | [ADT t8132-j624.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8132-j624.txt) |
 | firmware.abi | 26.6.2, 27.2 | [DT t8132-gpu.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132-gpu.dtsi) |
 | firmware.note | DT: the T8132 GPU depends on the 26.6.2 firmware; J713 DT comments describe macOS 27.2 iBoot handoff. ADT dumps exist for 26.6.2, 27.2 and 27.3. | [DT t8132-gpu.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8132-gpu.dtsi) |
+| configs | 8-core CPU (4P+4E), 8-core GPU, 10-core CPU (4P+6E), 8-core GPU, 10-core CPU (4P+6E), 10-core GPU | [Apple spec](https://support.apple.com/en-us/121556) + [Apple spec](https://support.apple.com/en-us/122209) + [Apple spec](https://support.apple.com/en-us/121552) |
 
 ## M4 Pro
 
@@ -680,6 +694,7 @@ Macs: [MacBook Pro 16" M4 Pro](Boards/j616s.md), [MacBook Pro 14" M4 Pro](Boards
 | adt arm io | t6041 | [ADT t6040-j616s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6040-j616s.txt) |
 | year | 2024 | [Apple spec](https://support.apple.com/en-us/121554) |
 | dies | 1 | [DT t6040.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6040.dtsi) |
+| process | 3 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/) |
 | cpu.p cores | 10 | [Apple spec](https://support.apple.com/en-us/121553) |
 | cpu.e cores | 4 | [Apple spec](https://support.apple.com/en-us/121553) |
 | cpu.p core | Brava-P | [DT t604x.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t604x.dtsi) |
@@ -688,11 +703,10 @@ Macs: [MacBook Pro 16" M4 Pro](Boards/j616s.md), [MacBook Pro 14" M4 Pro](Boards
 | cpu.p max mhz | 4512 | [DT t6040.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6040.dtsi) |
 | cpu.e max mhz | 2592 | [DT t604x.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t604x.dtsi) |
 | cpu.isa | AArch64 + SME/SME2 (measured hwcaps; streaming vector length 64 bytes) | [board 20261205-board-sync.log](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log) |
-| configs | 12-core CPU (8P+4E), 16-core GPU, 14-core CPU (10P+4E), 20-core GPU | [Apple spec](https://support.apple.com/en-us/121553) |
 | gpu.gen | G16S | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 16, 20 | [Apple spec](https://support.apple.com/en-us/121553) |
 | gpu.alt gen | G17P | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
+| gpu.cores | 16, 20 | [Apple spec](https://support.apple.com/en-us/121553) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/121554) |
 | isp.cameras | 1 front camera on MacBook Pro; none on Mac mini (ADT isp0 + camera nodes) | [ADT t6040-j616s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6040-j616s.txt) |
 | isp.note | DT compatible apple,t6041-isp (shared t604x.dtsi) | [ADT t6040-j616s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6040-j616s.txt) |
@@ -713,6 +727,7 @@ Macs: [MacBook Pro 16" M4 Pro](Boards/j616s.md), [MacBook Pro 14" M4 Pro](Boards
 | io.pcie | 1 apcie (internal) + 3 apciec (one per USB4 port) | [ADT t6040-j616s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6040-j616s.txt) |
 | firmware.abi | 26.6.2 | [DT t6040-j616s-usb3.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6040-j616s-usb3.dtsi) |
 | firmware.note | DT J616s/J773s wiring comments cite the 26.6.2 ADT (J616s extdisp values from 25G83). ADT dumps exist for 26.6.2, 27.0, 27.2, 27.2.1 and 27.3. | [DT t6040-j616s-usb3.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6040-j616s-usb3.dtsi) |
+| configs | 12-core CPU (8P+4E), 16-core GPU, 14-core CPU (10P+4E), 20-core GPU | [Apple spec](https://support.apple.com/en-us/121553) |
 
 ## M4 Max
 
@@ -726,6 +741,7 @@ Macs: [MacBook Pro 14" M4 Max](Boards/j614c.md), [MacBook Pro 16" M4 Max](Boards
 |---|---|---|
 | year | 2024 | [Apple spec](https://support.apple.com/en-us/121554) |
 | dies | 1 | [DT t6041.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6041.dtsi) |
+| process | 3 nm, second generation | [Apple spec](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/) |
 | cpu.p cores | 12 | [ADT t6041-j616c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j616c.txt) |
 | cpu.e cores | 4 | [ADT t6041-j616c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j616c.txt) |
 | cpu.p core | Brava-P | [DT t604x.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t604x.dtsi) |
@@ -733,11 +749,10 @@ Macs: [MacBook Pro 14" M4 Max](Boards/j614c.md), [MacBook Pro 16" M4 Max](Boards
 | cpu.clusters | 1 E (4) + 2 P (6+6) | [DT t604x.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t604x.dtsi) |
 | cpu.p max mhz | 4512 | [DT t6041.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6041.dtsi) |
 | cpu.e max mhz | 2592 | [DT t604x.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t604x.dtsi) |
-| configs | 14-core CPU (10P+4E), 32-core GPU, 16-core CPU (12P+4E), 40-core GPU | [Apple spec](https://support.apple.com/en-us/121554) |
 | gpu.gen | G16C | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 32, 40 | [Apple spec](https://support.apple.com/en-us/121554) |
 | gpu.alt gen | G17P | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
+| gpu.cores | 32, 40 | [Apple spec](https://support.apple.com/en-us/121553) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/121554) |
 | isp.cameras | 1 front camera on MacBook Pro; none on Mac Studio (ADT isp0 + camera nodes) | [ADT t6041-j616c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j616c.txt) |
 | isp.note | DT compatible apple,t6041-isp | [ADT t6041-j616c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j616c.txt) |
@@ -752,12 +767,13 @@ Macs: [MacBook Pro 14" M4 Max](Boards/j614c.md), [MacBook Pro 16" M4 Max](Boards
 | media.scaler | yes | [ADT t6041-j616c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j616c.txt) |
 | media.note | ADT: 1 avd, 2 ave, 2 apr, 2 jpeg, 2 scaler; DT avd compatible apple,t6041-max-avd | [ADT t6041-j616c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j616c.txt) |
 | memory.bandwidth gbs | 546 | [Apple spec](https://support.apple.com/en-us/121554) |
-| memory.max gb | 128 | [Apple spec](https://support.apple.com/en-us/121554) |
+| memory.max gb | 128 | [Apple spec](https://support.apple.com/en-us/121553) |
 | io.usb4 ports | 4 | [ADT t6041-j575c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j575c.txt) |
 | io.thunderbolt | TB5 | [Apple spec](https://support.apple.com/en-us/121554) |
 | io.pcie | 1 apcie (internal) + 1 apciec per USB4 port (3 on MacBook Pro, 4 on Mac Studio) | [ADT t6041-j575c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6041-j575c.txt) |
 | firmware.abi | 26.6.2, 27.0.1 | [DT t6041-j575c.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6041-j575c.dts) |
 | firmware.note | DT comments cite the J614c/J616c 26.6.2 ADTs and the J575c 27.0.1 ADT. ADT dumps exist for 26.6.2, 27.2 and 27.3. | [DT t6041-j575c.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6041-j575c.dts) |
+| configs | 14-core CPU (10P+4E), 32-core GPU, 16-core CPU (12P+4E), 40-core GPU | [Apple spec](https://support.apple.com/en-us/121553) |
 
 ## M5
 
@@ -771,6 +787,7 @@ Macs: [MacBook Air 13" M5](Boards/j813.md), [MacBook Air 15" M5](Boards/j815.md)
 |---|---|---|
 | year | 2025 | [Apple spec](https://support.apple.com/en-us/125405) |
 | dies | 1 | [DT t8142.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142.dtsi) |
+| process | 3 nm, third generation | [Apple spec](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/) |
 | cpu.p cores | 4 | [ADT t8142-j704.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8142-j704.txt) |
 | cpu.e cores | 6 | [ADT t8142-j704.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8142-j704.txt) |
 | cpu.p core | Everest | [ADT t8142-j704.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8142-j704.txt) |
@@ -778,11 +795,10 @@ Macs: [MacBook Air 13" M5](Boards/j813.md), [MacBook Air 15" M5](Boards/j815.md)
 | cpu.clusters | 1 E (6) + 1 P (4) | [DT t8142.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142.dtsi) |
 | cpu.p max mhz | 4608 | [DT t8142-j704.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142-j704.dts) |
 | cpu.e max mhz | 3048 | [DT t8142-j704.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142-j704.dts) |
-| configs | 10-core CPU (4 super + 6 efficiency), 8-core GPU, 10-core CPU (4 super + 6 efficiency), 10-core GPU | [Apple spec](https://support.apple.com/en-us/126320) |
 | gpu.gen | G17G | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3C | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 8, 10 | [Apple spec](https://support.apple.com/en-us/126320) |
 | gpu.neural accel | yes | [Apple spec](https://support.apple.com/en-us/125405) |
+| gpu.cores | 8, 10 | [Apple spec](https://support.apple.com/en-us/126320) + [Apple spec](https://support.apple.com/en-us/125405) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/125405) |
 | isp.compatible | apple,t8142-isp | [DT t8142-j813-isp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142-j813-isp.dtsi) |
 | isp.note | isp node in the J704, J813 and J815 ADTs; DT describes it for the J813 | [DT t8142-j813-isp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142-j813-isp.dtsi) |
@@ -796,10 +812,11 @@ Macs: [MacBook Air 13" M5](Boards/j813.md), [MacBook Air 15" M5](Boards/j815.md)
 | media.jpeg | yes | [DT t8142-peripherals.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142-peripherals.dtsi) |
 | media.scaler | yes | [DT t8142-peripherals.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8142-peripherals.dtsi) |
 | memory.bandwidth gbs | 153 | [Apple spec](https://support.apple.com/en-us/125405) |
-| memory.max gb | 32 | [Apple spec](https://support.apple.com/en-us/125405) |
+| memory.max gb | 32 | [Apple spec](https://support.apple.com/en-us/126320) |
 | io.usb4 ports | 3 | [ADT t8142-j704.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8142-j704.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/125405) |
 | io.n1 wireless | J813, J815 (not J704) | [ADT t8142-j813.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8142-j813.txt) |
+| configs | 10-core CPU (4 super + 6 efficiency), 8-core GPU, 10-core CPU (4 super + 6 efficiency), 10-core GPU | [Apple spec](https://support.apple.com/en-us/126320) + [Apple spec](https://support.apple.com/en-us/125405) |
 
 ## M5 Pro
 
@@ -813,6 +830,7 @@ Macs: [MacBook Pro 14" M5 Pro (OLED)](Boards/k114s.md), [MacBook Pro 14" M5 Pro]
 |---|---|---|
 | year | 2026 | [Apple spec](https://support.apple.com/en-us/126318) |
 | dies | 1 | [ADT t6050-j714s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j714s.txt) |
+| process | 3 nm, third generation | [Apple spec](https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/) |
 | cpu.p cores | 6 | [ADT t6050-j714s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j714s.txt) |
 | cpu.m cores | 12 | [ADT t6050-j714s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j714s.txt) |
 | cpu.p core | Everest | [ADT t6050-j714s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j714s.txt) |
@@ -820,11 +838,10 @@ Macs: [MacBook Pro 14" M5 Pro (OLED)](Boards/k114s.md), [MacBook Pro 14" M5 Pro]
 | cpu.clusters | 1 P (6) + 2 M (6+6) | [DT t6050-max.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-max.dtsi) |
 | cpu.p max mhz | 4608 | [DT t6050-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-base.dtsi) |
 | cpu.m max mhz | 4380 | [DT t6050-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-base.dtsi) |
-| configs | 15-core CPU (5 super + 10 performance), 16-core GPU, 18-core CPU (6 super + 12 performance), 20-core GPU | [Apple spec](https://support.apple.com/en-us/126318) |
 | gpu.gen | G17S | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3C | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 16, 20 | [Apple spec](https://support.apple.com/en-us/126318) |
 | gpu.neural accel | yes | [Apple spec](https://support.apple.com/en-us/126318) |
+| gpu.cores | 16, 20 | [Apple spec](https://support.apple.com/en-us/126318) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/126318) |
 | isp.compatible | apple,t6050-isp | [DT t6050-isp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-isp.dtsi) |
 | isp.note | laptops only (isp0 in the MacBook Pro ADTs, none in the J873s Mac mini ADT) | [DT t6050-isp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-isp.dtsi) |
@@ -838,10 +855,11 @@ Macs: [MacBook Pro 14" M5 Pro (OLED)](Boards/k114s.md), [MacBook Pro 14" M5 Pro]
 | media.jpeg | yes | [DT t6050-media.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-media.dtsi) |
 | media.scaler | yes | [DT t6050-media.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-media.dtsi) |
 | memory.bandwidth gbs | 307 | [Apple spec](https://support.apple.com/en-us/126318) |
-| memory.max gb | 64 | [Apple spec](https://support.apple.com/en-us/126318) |
+| memory.max gb | 64 | [Apple spec](https://support.apple.com/en-us/128108) |
 | io.usb4 ports | 3 | [ADT t6050-j714s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j714s.txt) |
 | io.thunderbolt | TB5 | [Apple spec](https://support.apple.com/en-us/126318) |
 | io.n1 wireless | yes | [ADT t6050-j714s.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j714s.txt) |
+| configs | 15-core CPU (5 super + 10 performance), 16-core GPU, 18-core CPU (6 super + 12 performance), 20-core GPU | [Apple spec](https://support.apple.com/en-us/126318) |
 
 ## M5 Max
 
@@ -856,6 +874,7 @@ Macs: [MacBook Pro 14" M5 Max](Boards/j714c.md), [MacBook Pro 16" M5 Max](Boards
 | aliases | t6051 | [site](https://github.com/aurora-silicon/aurora-silicon.github.io/blob/main/src/data/devices.json) |
 | year | 2026 | [Apple spec](https://support.apple.com/en-us/126319) |
 | dies | 1 | [ADT t6050-j716c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j716c.txt) |
+| process | 3 nm, third generation | [Apple spec](https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/) |
 | cpu.p cores | 6 | [ADT t6050-j716c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j716c.txt) |
 | cpu.m cores | 12 | [ADT t6050-j716c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j716c.txt) |
 | cpu.p core | Everest | [ADT t6050-j716c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j716c.txt) |
@@ -863,11 +882,10 @@ Macs: [MacBook Pro 14" M5 Max](Boards/j714c.md), [MacBook Pro 16" M5 Max](Boards
 | cpu.clusters | 1 P (6) + 2 M (6+6) | [DT t6050-max.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-max.dtsi) |
 | cpu.p max mhz | 4608 | [DT t6050-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-base.dtsi) |
 | cpu.m max mhz | 4380 | [DT t6050-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-base.dtsi) |
-| configs | 18-core CPU (6 super + 12 performance), 32-core GPU, 18-core CPU (6 super + 12 performance), 40-core GPU | [Apple spec](https://support.apple.com/en-us/126319) |
 | gpu.gen | G17C | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3C | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 32, 40 | [Apple spec](https://support.apple.com/en-us/126319) |
 | gpu.neural accel | yes | [Apple spec](https://support.apple.com/en-us/126319) |
+| gpu.cores | 32, 40 | [Apple spec](https://support.apple.com/en-us/126318) |
 | ane.cores | 16 | [Apple spec](https://support.apple.com/en-us/126319) |
 | isp.compatible | apple,t6050-isp | [DT t6050-isp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-isp.dtsi) |
 | isp.note | laptops only (isp0 in the MacBook Pro ADTs, none in the J775c Mac Studio ADT) | [DT t6050-isp.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-isp.dtsi) |
@@ -881,10 +899,11 @@ Macs: [MacBook Pro 14" M5 Max](Boards/j714c.md), [MacBook Pro 16" M5 Max](Boards
 | media.jpeg | yes | [DT t6050-media.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-media.dtsi) |
 | media.scaler | yes | [DT t6050-media.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-media.dtsi) |
 | memory.bandwidth gbs | 614 | [Apple spec](https://support.apple.com/en-us/126319) |
-| memory.max gb | 128 | [Apple spec](https://support.apple.com/en-us/126319) |
+| memory.max gb | 128 | [Apple spec](https://support.apple.com/en-us/126318) |
 | io.usb4 ports | 4 | [ADT t6050-j775c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j775c.txt) |
 | io.thunderbolt | TB5 | [Apple spec](https://support.apple.com/en-us/128107) |
 | io.n1 wireless | yes | [ADT t6050-j716c.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j716c.txt) |
+| configs | 18-core CPU (6 super + 12 performance), 32-core GPU, 18-core CPU (6 super + 12 performance), 40-core GPU | [Apple spec](https://support.apple.com/en-us/126318) |
 
 ## M5 Ultra
 
@@ -899,6 +918,7 @@ Macs: [Mac Studio M5 Ultra](Boards/j775d.md)
 | aliases | t6052 | [site](https://github.com/aurora-silicon/aurora-silicon.github.io/blob/main/src/data/devices.json) |
 | year | 2026 | [Apple spec](https://support.apple.com/en-us/128107) |
 | dies | 2 | [DT t6050-ultra.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-ultra.dtsi) |
+| process | 3 nm, third generation | [Apple spec](https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/) |
 | cpu.p cores | 12 | [Apple spec](https://support.apple.com/en-us/128107) |
 | cpu.m cores | 24 | [Apple spec](https://support.apple.com/en-us/128107) |
 | cpu.p core | Everest | [DT t6050-ultra.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-ultra.dtsi) |
@@ -906,11 +926,10 @@ Macs: [Mac Studio M5 Ultra](Boards/j775d.md)
 | cpu.clusters | 2 dies x (1 P (6) + 2 M (6+6)) | [ADT t6050-j775d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j775d.txt) |
 | cpu.p max mhz | 4608 | [DT t6050-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-base.dtsi) |
 | cpu.m max mhz | 4380 | [DT t6050-base.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t6050-base.dtsi) |
-| configs | 30-core CPU (10 super + 20 performance), 64-core GPU, 36-core CPU (12 super + 24 performance), 80-core GPU | [Apple spec](https://support.apple.com/en-us/128107) |
 | gpu.gen | G17D | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3C | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 64, 80 | [Apple spec](https://support.apple.com/en-us/128107) |
 | gpu.neural accel | yes | [Apple spec](https://support.apple.com/en-us/128107) |
+| gpu.cores | 64, 80 | [Apple spec](https://support.apple.com/en-us/128107) |
 | ane.cores | 32 | [Apple spec](https://support.apple.com/en-us/128107) |
 | display.internal dcp | 0 | [ADT t6050-j775d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j775d.txt) |
 | display.dcpext | 8 | [ADT t6050-j775d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j775d.txt) |
@@ -926,6 +945,7 @@ Macs: [Mac Studio M5 Ultra](Boards/j775d.md)
 | io.usb4 ports | 6 | [ADT t6050-j775d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j775d.txt) |
 | io.thunderbolt | TB5 | [Apple spec](https://support.apple.com/en-us/128107) |
 | io.n1 wireless | yes | [ADT t6050-j775d.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t6050-j775d.txt) |
+| configs | 30-core CPU (10 super + 20 performance), 64-core GPU, 36-core CPU (12 super + 24 performance), 80-core GPU | [Apple spec](https://support.apple.com/en-us/128107) |
 
 ## M6
 
@@ -939,6 +959,7 @@ Macs: [MacBook Pro 14" M6](Boards/j804.md), [Mac mini M6](Boards/j873g.md), [iMa
 |---|---|---|
 | year | 2026 | [Apple spec](https://support.apple.com/en-us/148300) |
 | dies | 1 | [DT t8152.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152.dtsi) |
+| process | 2 nm | [Apple spec](https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/) |
 | cpu.p cores | 2 | [DT t8152-j873g.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152-j873g.dts) |
 | cpu.m cores | 4 | [DT t8152-j873g.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152-j873g.dts) |
 | cpu.e cores | 6 | [DT t8152-j873g.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152-j873g.dts) |
@@ -948,11 +969,10 @@ Macs: [MacBook Pro 14" M6](Boards/j804.md), [Mac mini M6](Boards/j873g.md), [iMa
 | cpu.clusters | 1 E (6) + 1 P (2) + 1 M (4); P and M share a performance domain | [DT t8152-j873g.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152-j873g.dts) |
 | cpu.p max mhz | 4788 | [DT t8152-j873g.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152-j873g.dts) |
 | cpu.e max mhz | 2940 | [DT t8152-j873g.dts](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8152-j873g.dts) |
-| configs | 10-core CPU (2 super + 3 performance + 5 efficiency), 10-core GPU, 12-core CPU (2 super + 4 performance + 6 efficiency), 12-core GPU | [Apple spec](https://support.apple.com/en-us/148299) |
 | gpu.gen | G18G | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3D | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
-| gpu.cores | 10, 12 | [Apple spec](https://support.apple.com/en-us/148299) |
 | gpu.neural accel | yes | [Apple spec](https://support.apple.com/en-us/148300) |
+| gpu.cores | 10, 12 | [Apple spec](https://support.apple.com/en-us/148298) + [Apple spec](https://support.apple.com/en-us/148300) |
 | ane.cores | 32 | [Apple spec](https://support.apple.com/en-us/148300) |
 | ane.note | Apple lists a dual 16-core Neural Engine; the ADTs have two ANE nodes (ane, ane1) | [ADT t8152-j804.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8152-j804.txt) |
 | isp.note | isp node in the J804 and J833ct ADTs, none in the J873g Mac mini ADT | [ADT t8152-j804.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8152-j804.txt) |
@@ -970,6 +990,7 @@ Macs: [MacBook Pro 14" M6](Boards/j804.md), [Mac mini M6](Boards/j873g.md), [iMa
 | io.usb4 ports | 4 | [ADT t8152-j833ct.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8152-j833ct.txt) |
 | io.thunderbolt | TB4 | [Apple spec](https://support.apple.com/en-us/148300) |
 | io.n1 wireless | yes | [ADT t8152-j804.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8152-j804.txt) |
+| configs | 10-core CPU (2 super + 3 performance + 5 efficiency), 10-core GPU, 12-core CPU (2 super + 4 performance + 6 efficiency), 12-core GPU | [Apple spec](https://support.apple.com/en-us/148298) + [Apple spec](https://support.apple.com/en-us/148300) |
 
 ## A18 Pro
 
@@ -990,7 +1011,6 @@ Macs: [MacBook Neo](Boards/j700.md)
 | cpu.clusters | 1 E (4) + 1 P (2) | [DT t8140.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8140.dtsi) |
 | cpu.p max mhz | 4044 | [DT t8140.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8140.dtsi) |
 | cpu.e max mhz | 2424 | [DT t8140.dtsi](https://github.com/aurora-silicon/linux/blob/main/arch/arm64/boot/dts/apple/t8140.dtsi) |
-| configs | 6-core CPU (2P+4E), 5-core GPU | [Apple spec](https://support.apple.com/en-us/126322) |
 | gpu.gen | G17P | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.isa | AGX3B | [Mesa agx_chip.h](https://github.com/aurora-silicon/mesa/blob/aurora-wip/src/asahi/lib/agx_chip.h) |
 | gpu.cores | 5 | [Apple spec](https://support.apple.com/en-us/126322) |
@@ -1009,6 +1029,7 @@ Macs: [MacBook Neo](Boards/j700.md)
 | io.usb4 ports | 0 | [ADT t8140-j700.txt](https://github.com/aurora-silicon/adt-collection/blob/main/27.2/t8140-j700.txt) |
 | io.thunderbolt | none | [Apple spec](https://support.apple.com/en-us/126322) |
 | io.n1 wireless | no | [Apple spec](https://support.apple.com/en-us/126322) |
+| configs | 6-core CPU (2P+4E), 5-core GPU | [Apple spec](https://support.apple.com/en-us/126322) |
 
 ## A12Z Bionic (Developer Transition Kit)
 

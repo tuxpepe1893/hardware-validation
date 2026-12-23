@@ -4,7 +4,7 @@
   hv set <board> <feature> <working|partial|broken|untested> --evidence URL [--issue URL]
          [--kernel SHA] [--aura VER] [--note TEXT] [--by NAME] [--push]
   hv show [board]
-  hv render            # rewrite README.md, Features.md, Series/, Platform/, Chips.md, GPUs.md, Boards/
+  hv render            # rewrite README.md, Features.md, Series/, Platform/, Chips.md, GPUs.md, Boards/, Variants.md
   hv check             # validate status files, chips.yml, gpus.yml, boards.yml links + sources (CI runs this)
 
 Rules: 'working' and 'partial' need --evidence (a receipt: PR comment, issue, log).
@@ -16,6 +16,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import infobase  # noqa: E402  (chips.yml, gpus.yml, board facts: tools/infobase.py)
+import ledger_data  # noqa: E402  (every version of every Mac: ledger/)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATES = {"working": "✅", "partial": "⚠️", "broken": "❌", "untested": "⬜", "na": "➖"}
@@ -23,7 +24,7 @@ STATES = {"working": "✅", "partial": "⚠️", "broken": "❌", "untested": "�
 
 def load(name):
     with open(os.path.join(ROOT, name)) as f:
-        return yaml.safe_load(f)
+        return ledger_data.read_yaml(f)
 
 
 def boards():
@@ -57,7 +58,7 @@ def read_status(board):
     if not os.path.exists(p):
         return {}
     with open(p) as f:
-        return (yaml.safe_load(f) or {}).get("features", {}) or {}
+        return (ledger_data.read_yaml(f) or {}).get("features", {}) or {}
 
 
 def write_status(board, data):
@@ -167,6 +168,13 @@ def series_counts(g, by="group"):
     return gb, st, cells, done, na
 
 
+def ledger_models(cache={}):
+    """Every version of every Mac, once per run."""
+    if ROOT not in cache:
+        cache[ROOT] = ledger_data.models(ROOT, infobase.boards(), read_status)
+    return cache[ROOT]
+
+
 def render_series(g, by="group"):
     fl = features()
     pin = infobase.target_pin()
@@ -201,6 +209,7 @@ def render_series(g, by="group"):
             note = f": {e['note']}" if e.get("note") else ""
             out.append(f"- {STATES[e['state']]} **{b['id']}** {f['name']}{note} ({e.get('issue') or e.get('evidence')})")
         out.append("")
+    out += ledger_data.series_section(ledger_models(), gb)
     return "\n".join(out)
 
 
@@ -272,7 +281,7 @@ def render():
     out += ["## Quick links", "",
            "Series: " + " · ".join(f"[{g}]({series_file(g)})" for g in sl), "",
            "Platform: " + " · ".join(f"[{p}]({platform_file(p)})" for p in platform_list()), "",
-           "Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (every Mac: chip, GPU, display, ports, "
+           "Hardware: [Chips and variants](Variants.md) (every version of every Mac) · [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (every Mac: chip, GPU, display, ports, "
            "validation)", "",
            "[All features](Features.md) · [Board standardization Wall of Shame](WALL_OF_SHAME.md) · [How to update](CONTRIBUTING.md)", "",
            "## Tested on each exact model", "",

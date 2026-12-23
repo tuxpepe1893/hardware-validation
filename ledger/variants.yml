@@ -1,0 +1,366 @@
+# Every version of every chip that Apple sells in a Mac, and the Macs it is sold in. One line under 'offers' = one hardware version of that Mac.
+# chip links ../chips.yml, board links ../boards.yml. Core counts, memory limits and the chip's list of versions on the other pages are derived from here.
+# CPU core names are Apple's (super, performance, efficiency). storage_gb and memory_gb are GB. src: Apple's specification page.
+read: 2026-12-23
+variants:
+  - id: m1-8c7g
+    chip: m1
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 7
+    bandwidth_gbs: [68.25]
+    bandwidth_src: https://en.wikipedia.org/wiki/Apple_silicon
+    offers:
+      - {board: j313, memory_gb: [8, 16], storage_gb: [128, 256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111883'}
+      - {board: j457, memory_gb: [8, 16], storage_gb: [256, 512, 1000, 2000], ethernet: ['none', '1 Gb'], src: 'https://support.apple.com/en-us/111895'}
+  - id: m1-8c8g
+    chip: m1
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 8
+    bandwidth_gbs: [68.25]
+    bandwidth_src: https://en.wikipedia.org/wiki/Apple_silicon
+    offers:
+      - {board: j313, memory_gb: [8, 16], storage_gb: [128, 256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111883'}
+      - {board: j293, memory_gb: [8, 16], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111893'}
+      - {board: j274, memory_gb: [8, 16], storage_gb: [256, 512, 1000, 2000], ethernet: ['1 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/111894'}
+      - {board: j456, memory_gb: [8, 16], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111895'}
+  - id: m1-pro-8c14g
+    chip: m1-pro
+    cpu: {performance: 6, efficiency: 2}
+    gpu_cores: 14
+    bandwidth_gbs: [200]
+    offers:
+      - {board: j314s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111902'}
+  - id: m1-pro-10c14g
+    chip: m1-pro
+    cpu: {performance: 8, efficiency: 2}
+    gpu_cores: 14
+    bandwidth_gbs: [200]
+    offers:
+      - {board: j314s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111902'}
+  - id: m1-pro-10c16g
+    chip: m1-pro
+    cpu: {performance: 8, efficiency: 2}
+    gpu_cores: 16
+    bandwidth_gbs: [200]
+    offers:
+      - {board: j314s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111902'}
+      - {board: j316s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111901'}
+  - id: m1-max-10c24g
+    chip: m1-max
+    cpu: {performance: 8, efficiency: 2}
+    gpu_cores: 24
+    bandwidth_gbs: [400]
+    offers:
+      - {board: j314c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111902'}
+      - {board: j316c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111901'}
+      - {board: j375c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111900'}
+  - id: m1-max-10c32g
+    chip: m1-max
+    cpu: {performance: 8, efficiency: 2}
+    gpu_cores: 32
+    bandwidth_gbs: [400]
+    offers:
+      - {board: j314c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111902'}
+      - {board: j316c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111901'}
+      - {board: j375c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111900'}
+  - id: m1-ultra-20c48g
+    chip: m1-ultra
+    cpu: {performance: 16, efficiency: 4}
+    gpu_cores: 48
+    bandwidth_gbs: [800]
+    offers:
+      - {board: j375d, memory_gb: [64, 128], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111900'}
+  - id: m1-ultra-20c64g
+    chip: m1-ultra
+    cpu: {performance: 16, efficiency: 4}
+    gpu_cores: 64
+    bandwidth_gbs: [800]
+    offers:
+      - {board: j375d, memory_gb: [64, 128], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111900'}
+  - id: m2-8c8g
+    chip: m2
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 8
+    bandwidth_gbs: [100]
+    offers:
+      - {board: j413, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111867'}
+  - id: m2-8c10g
+    chip: m2
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 10
+    bandwidth_gbs: [100]
+    offers:
+      - {board: j413, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111867'}
+      - {board: j415, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111346'}
+      - {board: j493, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/111869'}
+      - {board: j473, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], ethernet: ['1 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/111837'}
+  - id: m2-pro-10c16g
+    chip: m2-pro
+    cpu: {performance: 6, efficiency: 4}
+    gpu_cores: 16
+    bandwidth_gbs: [200]
+    offers:
+      - {board: j414s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111340'}
+      - {board: j474s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], ethernet: ['1 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/111837'}
+  - id: m2-pro-12c19g
+    chip: m2-pro
+    cpu: {performance: 8, efficiency: 4}
+    gpu_cores: 19
+    bandwidth_gbs: [200]
+    offers:
+      - {board: j414s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111340'}
+      - {board: j416s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111838'}
+      - {board: j474s, memory_gb: [16, 32], storage_gb: [512, 1000, 2000, 4000, 8000], ethernet: ['1 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/111837'}
+  - id: m2-max-12c30g
+    chip: m2-max
+    cpu: {performance: 8, efficiency: 4}
+    gpu_cores: 30
+    bandwidth_gbs: [400]
+    offers:
+      - {board: j414c, memory_gb: [32, 64], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111340'}
+      - {board: j416c, memory_gb: [32, 64], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111838'}
+      - {board: j475c, memory_gb: [32, 64], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111835'}
+  - id: m2-max-12c38g
+    chip: m2-max
+    cpu: {performance: 8, efficiency: 4}
+    gpu_cores: 38
+    bandwidth_gbs: [400]
+    offers:
+      - {board: j414c, memory_gb: [32, 64, 96], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111340'}
+      - {board: j416c, memory_gb: [32, 64, 96], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111838'}
+      - {board: j475c, memory_gb: [32, 64, 96], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111835'}
+  - id: m2-ultra-24c60g
+    chip: m2-ultra
+    cpu: {performance: 16, efficiency: 8}
+    gpu_cores: 60
+    bandwidth_gbs: [800]
+    offers:
+      - {board: j475d, memory_gb: [64, 128, 192], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111835'}
+      - {board: j180d, memory_gb: [64, 128, 192], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111343'}
+  - id: m2-ultra-24c76g
+    chip: m2-ultra
+    cpu: {performance: 16, efficiency: 8}
+    gpu_cores: 76
+    bandwidth_gbs: [800]
+    offers:
+      - {board: j475d, memory_gb: [64, 128, 192], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111835'}
+      - {board: j180d, memory_gb: [64, 128, 192], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/111343'}
+  - id: m3-8c8g
+    chip: m3
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 8
+    bandwidth_gbs: [100]
+    offers:
+      - {board: j613, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/118551'}
+      - {board: j433, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000], ethernet: ['none', '1 Gb'], src: 'https://support.apple.com/en-us/117733'}
+  - id: m3-8c10g
+    chip: m3
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 10
+    bandwidth_gbs: [100]
+    offers:
+      - {board: j613, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/118551'}
+      - {board: j615, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/118552'}
+      - {board: j504, memory_gb: [8, 16, 24], storage_gb: [512, 1000, 2000], src: 'https://support.apple.com/en-us/117735'}
+      - {board: j434, memory_gb: [8, 16, 24], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/117734'}
+  - id: m3-pro-11c14g
+    chip: m3-pro
+    cpu: {performance: 5, efficiency: 6}
+    gpu_cores: 14
+    bandwidth_gbs: [150]
+    offers:
+      - {board: j514s, memory_gb: [18, 36], storage_gb: [512, 1000, 2000, 4000], src: 'https://support.apple.com/en-us/117736'}
+  - id: m3-pro-12c18g
+    chip: m3-pro
+    cpu: {performance: 6, efficiency: 6}
+    gpu_cores: 18
+    bandwidth_gbs: [150]
+    offers:
+      - {board: j514s, memory_gb: [18, 36], storage_gb: [512, 1000, 2000, 4000], src: 'https://support.apple.com/en-us/117736'}
+      - {board: j516s, memory_gb: [18, 36], storage_gb: [512, 1000, 2000, 4000], src: 'https://support.apple.com/en-us/117737'}
+  - id: m3-max-14c30g
+    chip: m3-max-14c
+    cpu: {performance: 10, efficiency: 4}
+    gpu_cores: 30
+    bandwidth_gbs: [300]
+    offers:
+      - {board: j514m, memory_gb: [36, 96], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/117736'}
+      - {board: j516m, memory_gb: [36, 96], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/117737'}
+  - id: m3-max-16c40g
+    chip: m3-max-16c
+    cpu: {performance: 12, efficiency: 4}
+    gpu_cores: 40
+    bandwidth_gbs: [400]
+    offers:
+      - {board: j514c, memory_gb: [48, 64, 128], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/117736'}
+      - {board: j516c, memory_gb: [48, 64, 128], storage_gb: [1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/117737'}
+  - id: m3-ultra-28c60g
+    chip: m3-ultra
+    cpu: {performance: 20, efficiency: 8}
+    gpu_cores: 60
+    bandwidth_gbs: [819]
+    offers:
+      - {board: j575d, memory_gb: [96, 256], storage_gb: [1000, 2000, 4000, 8000, 16000], src: 'https://support.apple.com/en-us/122211'}
+  - id: m3-ultra-32c80g
+    chip: m3-ultra
+    cpu: {performance: 24, efficiency: 8}
+    gpu_cores: 80
+    bandwidth_gbs: [819]
+    offers:
+      - {board: j575d, memory_gb: [96, 256], storage_gb: [1000, 2000, 4000, 8000, 16000], memory_gb_withdrawn: [512], note: '512 GB was sold at launch (archived Apple page, 15 March 2025) and is no longer on the page.', src: 'https://support.apple.com/en-us/122211'}
+  - id: m4-8c8g
+    chip: m4
+    cpu: {performance: 4, efficiency: 4}
+    gpu_cores: 8
+    bandwidth_gbs: [120]
+    offers:
+      - {board: j623, memory_gb: [16, 24], storage_gb: [256, 512, 1000], ethernet: ['none', '1 Gb'], src: 'https://support.apple.com/en-us/121556'}
+  - id: m4-10c8g
+    chip: m4
+    cpu: {performance: 4, efficiency: 6}
+    gpu_cores: 8
+    bandwidth_gbs: [120]
+    offers:
+      - {board: j713, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/122209'}
+  - id: m4-10c10g
+    chip: m4
+    cpu: {performance: 4, efficiency: 6}
+    gpu_cores: 10
+    bandwidth_gbs: [120]
+    offers:
+      - {board: j604, memory_gb: [16, 24, 32], storage_gb: [512, 1000, 2000], nano_texture: true, src: 'https://support.apple.com/en-us/121552'}
+      - {board: j713, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/122209'}
+      - {board: j715, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], src: 'https://support.apple.com/en-us/122210'}
+      - {board: j773g, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], ethernet: ['1 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/121555'}
+      - {board: j624, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], nano_texture: true, src: 'https://support.apple.com/en-us/121557'}
+  - id: m4-pro-12c16g
+    chip: m4-pro
+    cpu: {performance: 8, efficiency: 4}
+    gpu_cores: 16
+    bandwidth_gbs: [273]
+    offers:
+      - {board: j614s, memory_gb: [24, 48], storage_gb: [512, 1000, 2000, 4000], nano_texture: true, note: 'Apple''s page says 48 GB for the M4 Pro without naming a core count.', src: 'https://support.apple.com/en-us/121553'}
+      - {board: j773s, memory_gb: [24, 48, 64], storage_gb: [512, 1000, 2000, 4000, 8000], ethernet: ['1 Gb', '10 Gb'], note: 'Apple''s page doesn''t tie the 48 and 64 GB options to a core count.', src: 'https://support.apple.com/en-us/121555'}
+  - id: m4-pro-14c20g
+    chip: m4-pro
+    cpu: {performance: 10, efficiency: 4}
+    gpu_cores: 20
+    bandwidth_gbs: [273]
+    offers:
+      - {board: j614s, memory_gb: [24, 48], storage_gb: [512, 1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/121553'}
+      - {board: j616s, memory_gb: [24, 48], storage_gb: [512, 1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/121554'}
+      - {board: j773s, memory_gb: [24, 48, 64], storage_gb: [512, 1000, 2000, 4000, 8000], ethernet: ['1 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/121555'}
+  - id: m4-max-14c32g
+    chip: m4-max
+    cpu: {performance: 10, efficiency: 4}
+    gpu_cores: 32
+    bandwidth_gbs: [410]
+    offers:
+      - {board: j614c, memory_gb: [36], storage_gb: [1000, 2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/121553'}
+      - {board: j616c, memory_gb: [36], storage_gb: [1000, 2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/121554'}
+      - {board: j575c, memory_gb: [36], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/122211'}
+  - id: m4-max-16c40g
+    chip: m4-max
+    cpu: {performance: 12, efficiency: 4}
+    gpu_cores: 40
+    bandwidth_gbs: [546]
+    offers:
+      - {board: j614c, memory_gb: [48, 64, 128], storage_gb: [1000, 2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/121553'}
+      - {board: j616c, memory_gb: [48, 64, 128], storage_gb: [1000, 2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/121554'}
+      - {board: j575c, memory_gb: [48, 64, 128], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/122211'}
+  - id: m5-10c8g
+    chip: m5
+    cpu: {super: 4, efficiency: 6}
+    gpu_cores: 8
+    bandwidth_gbs: [153]
+    offers:
+      - {board: j813, memory_gb: [16, 24, 32], storage_gb: [512, 1000, 2000, 4000], src: 'https://support.apple.com/en-us/126320'}
+  - id: m5-10c10g
+    chip: m5
+    cpu: {super: 4, efficiency: 6}
+    gpu_cores: 10
+    bandwidth_gbs: [153]
+    offers:
+      - {board: j704, memory_gb: [16, 24, 32], storage_gb: [512, 1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/125405'}
+      - {board: j813, memory_gb: [16, 24, 32], storage_gb: [512, 1000, 2000, 4000], src: 'https://support.apple.com/en-us/126320'}
+      - {board: j815, memory_gb: [16, 24, 32], storage_gb: [512, 1000, 2000, 4000], src: 'https://support.apple.com/en-us/126321'}
+  - id: m5-pro-15c16g
+    chip: m5-pro
+    cpu: {super: 5, performance: 10}
+    gpu_cores: 16
+    bandwidth_gbs: [307]
+    offers:
+      - {board: j714s, memory_gb: [24, 48], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/126318'}
+      - {board: k114s, memory_gb: [24, 48], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/148301'}
+      - {board: j873s, memory_gb: [24, 48, 64], storage_gb: [512, 1000, 2000, 4000, 8000], ethernet: ['2.5 Gb', '10 Gb'], note: 'Apple''s page doesn''t tie the 48 and 64 GB options to a core count.', src: 'https://support.apple.com/en-us/128108'}
+  - id: m5-pro-18c20g
+    chip: m5-pro
+    cpu: {super: 6, performance: 12}
+    gpu_cores: 20
+    bandwidth_gbs: [307]
+    offers:
+      - {board: j714s, memory_gb: [24, 48, 64], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/126318'}
+      - {board: j716s, memory_gb: [24, 48, 64], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/126319'}
+      - {board: k114s, memory_gb: [24, 48, 64], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/148301'}
+      - {board: k116s, memory_gb: [24, 48, 64], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/148302'}
+      - {board: j873s, memory_gb: [24, 48, 64], storage_gb: [512, 1000, 2000, 4000, 8000], ethernet: ['2.5 Gb', '10 Gb'], note: 'Apple''s page doesn''t tie the 48 and 64 GB options to a core count.', src: 'https://support.apple.com/en-us/128108'}
+  - id: m5-max-18c32g
+    chip: m5-max
+    cpu: {super: 6, performance: 12}
+    gpu_cores: 32
+    bandwidth_gbs: [460]
+    offers:
+      - {board: j714c, memory_gb: [36], storage_gb: [2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/126318'}
+      - {board: j716c, memory_gb: [36], storage_gb: [2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/126319'}
+      - {board: k114c, memory_gb: [36], storage_gb: [2000, 4000, 8000, 16000], nano_texture: true, src: 'https://support.apple.com/en-us/148301'}
+      - {board: k116c, memory_gb: [36], storage_gb: [2000, 4000, 8000, 16000], nano_texture: true, src: 'https://support.apple.com/en-us/148302'}
+      - {board: j775c, memory_gb: [36], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/128107'}
+  - id: m5-max-18c40g
+    chip: m5-max
+    cpu: {super: 6, performance: 12}
+    gpu_cores: 40
+    bandwidth_gbs: [614]
+    offers:
+      - {board: j714c, memory_gb: [48, 64, 128], storage_gb: [2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/126318'}
+      - {board: j716c, memory_gb: [48, 64, 128], storage_gb: [2000, 4000, 8000], nano_texture: true, src: 'https://support.apple.com/en-us/126319'}
+      - {board: k114c, memory_gb: [48, 64, 128], storage_gb: [2000, 4000, 8000, 16000], nano_texture: true, src: 'https://support.apple.com/en-us/148301'}
+      - {board: k116c, memory_gb: [48, 64, 128], storage_gb: [2000, 4000, 8000, 16000], nano_texture: true, src: 'https://support.apple.com/en-us/148302'}
+      - {board: j775c, memory_gb: [48, 64, 128], storage_gb: [512, 1000, 2000, 4000, 8000], src: 'https://support.apple.com/en-us/128107'}
+  - id: m5-ultra-30c64g
+    chip: m5-ultra
+    cpu: {super: 10, performance: 20}
+    gpu_cores: 64
+    bandwidth_gbs: [1200]
+    offers:
+      - {board: j775d, memory_gb: [96, 256], storage_gb: [1000, 2000, 4000, 8000, 16000], src: 'https://support.apple.com/en-us/128107'}
+  - id: m5-ultra-36c80g
+    chip: m5-ultra
+    cpu: {super: 12, performance: 24}
+    gpu_cores: 80
+    bandwidth_gbs: [1200]
+    offers:
+      - {board: j775d, memory_gb: [96, 256, 512], storage_gb: [1000, 2000, 4000, 8000, 16000], src: 'https://support.apple.com/en-us/128107'}
+  - id: m6-10c10g
+    chip: m6
+    cpu: {super: 2, performance: 3, efficiency: 5}
+    gpu_cores: 10
+    bandwidth_gbs: [153, 170]
+    offers:
+      - {board: j833ct, usb_c_ports: 2, memory_gb: [16, 24], storage_gb: [256, 512, 1000], ethernet: ['none', '2.5 Gb'], note: Two-port iMac. It has the same board name as the four-port one., src: 'https://support.apple.com/en-us/148298'}
+  - id: m6-12c12g
+    chip: m6
+    cpu: {super: 2, performance: 4, efficiency: 6}
+    gpu_cores: 12
+    bandwidth_gbs: [153, 170]
+    offers:
+      - {board: j804, memory_gb: [16, 24, 32], storage_gb: [1000, 2000, 4000], nano_texture: true, src: 'https://support.apple.com/en-us/148300'}
+      - {board: j873g, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], ethernet: ['2.5 Gb', '10 Gb'], src: 'https://support.apple.com/en-us/128108'}
+      - {board: j833ct, usb_c_ports: 4, memory_gb: [16, 24, 32], storage_gb: [256, 512, 1000, 2000], nano_texture: true, note: Four-port iMac., src: 'https://support.apple.com/en-us/148299'}
+  - id: a18-pro-6c5g
+    chip: a18-pro
+    cpu: {performance: 2, efficiency: 4}
+    gpu_cores: 5
+    bandwidth_gbs: [60]
+    offers:
+      - {board: j700, version: no-reader, touch_id_reader: false, memory_gb: [8], storage_gb: [256], src: 'https://support.apple.com/en-us/126322'}
+      - {board: j700, version: reader, touch_id_reader: true, memory_gb: [8], storage_gb: [512], src: 'https://support.apple.com/en-us/126322'}

@@ -185,15 +185,14 @@ features:
       monitor naming untested.
     state: working
   ext-display:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261222-neo-7.3.0-82.md
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261223-neo-hands-on-7.3.0-87-and-7.4.md
     issue: https://github.com/aurora-silicon/linux/issues/7093
-    kernel: 94f58732cb79
-    note: 'With kernel 7.3.0-84: mouse pointer, windows, full-screen 3D and HDR (Plasma)
-      work on a USB-C monitor, 0 refused frames, also after sleep. Some boots missed
-      the monitor (linux#7093), not seen since 21 Dec. After a re-plug at the start
-      of sleep it stayed off in 1 of 8 tries; plug it in again.'
+    kernel: ecade607cd56
+    note: 'Plugged in while running: 2560x1440 at 144 Hz, seen by eye. Some starts
+      missed the monitor (linux#7093), not seen since 21 Dec. After a re-plug at the
+      start of a sleep it can stay off until plugged in again; fixed by linux#7449,
+      not in a public 7.3 kernel yet.'
     state: partial
   gpu:
     aura: dev-8785b07e4bf4
@@ -230,12 +229,10 @@ features:
       heard (Ryan), clean route-back to sgv2.voicing.j700 on unplug, 0 kernel errors.
     state: working
   input:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: Apple MTP keyboard, multi-touch, and SMC power/lid registered with 0 DART
-      faults.
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261223-neo-hands-on-7.3.0-87-and-7.4.md
+    kernel: ecade607cd56
+    note: 'By hand: typing, trackpad, volume and brightness keys, lid.'
     state: working
   jpeg:
     aura: 1.0.0b23
@@ -396,12 +393,10 @@ features:
       ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: aurora-sep 24/24 PASS (ready_ms=621, restore=restored), fprintd online with
-      3 enrolled fingerprints on b06c27f1 + CTXR aura 1.0.0b23.
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261223-neo-hands-on-7.3.0-87-and-7.4.md
+    kernel: ecade607cd56
+    note: 'By hand on public Beta 3: finger added in Settings, 5 of 5 unlocks.'
     state: working
   touchid-lid-disable:
     aura: 1.0.0b23
@@ -412,20 +407,20 @@ features:
       1->0->1 cleanly.'
     state: working
   usb:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: dwc3-apple 1 controller, 2 Type-C ports, lsusb=6.
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261223-neo-hands-on-7.3.0-87-and-7.4.md
+    kernel: ecade607cd56
+    note: 'By hand: a USB-C drive mounts in both ports, 10 Gb/s in one, 480 Mb/s in
+      the other (USB 2 port).'
     state: working
   usb-pd:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261222-neo-c05d7b65-main74.md
+    date: '2026-12-23'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261223-neo-hands-on-7.3.0-87-and-7.4.md
     issue: https://github.com/aurora-silicon/linux/issues/7091
-    kernel: c05d7b655ab9
-    note: May not charge from a USB-C monitor or dock, and may then ignore a charger
-      in the other port.
+    kernel: ecade607cd56
+    note: The charger alone charges in both ports. With a USB-C monitor that supplies
+      power it often doesn't charge, even with a charger connected too. Unplug the
+      monitor to charge.
     state: partial
   video:
     aura: dev-8785b07e4bf4

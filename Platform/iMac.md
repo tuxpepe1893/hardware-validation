@@ -75,3 +75,20 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 
 0 of 406 applicable cells working on target pin (0 stale working, 0 not applicable).
 
+## Versions
+
+The table above is per model. A start counts only for the version it was made on ([all chips and variants](../Variants.md)):
+
+| Mac | Version | Start |
+|---|---|---|
+| [iMac (24-inch, 4x USB-C, M1, 2021)](../Boards/j456.md#versions-of-this-mac) `j456` | 8 CPU / 8 GPU cores | ⬜ no start recorded |
+| [iMac (24-inch, 2x USB-C, M1, 2021)](../Boards/j457.md#versions-of-this-mac) `j457` | 8 CPU / 7 GPU cores | ⬜ no start recorded |
+| [iMac (24-inch, 2x USB-C, M3, 2023)](../Boards/j433.md#versions-of-this-mac) `j433` | 8 CPU / 8 GPU cores | ⬜ no start recorded |
+| [iMac (24-inch, 4x USB-C, M3, 2023)](../Boards/j434.md#versions-of-this-mac) `j434` | 8 CPU / 10 GPU cores | ⬜ no start recorded |
+| [iMac (24-inch, 2x USB-C, M4, 2024)](../Boards/j623.md#versions-of-this-mac) `j623` | 8 CPU / 8 GPU cores | ⬜ no start recorded |
+| [iMac (24-inch, 4x USB-C, M4, 2024)](../Boards/j624.md#versions-of-this-mac) `j624` | 10 CPU / 10 GPU cores | ⬜ no start recorded |
+| [iMac (24-inch, M6)](../Boards/j833ct.md#versions-of-this-mac) `j833ct` | 10 CPU / 10 GPU cores, 2 USB-C ports | ⬜ no start recorded |
+| [iMac (24-inch, M6)](../Boards/j833ct.md#versions-of-this-mac) `j833ct` | 12 CPU / 12 GPU cores, 4 USB-C ports | ⬜ no start recorded |
+
+✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
+

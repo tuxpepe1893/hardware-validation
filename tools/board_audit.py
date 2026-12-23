@@ -463,7 +463,7 @@ def main():
         parser.add_argument("--" + repo, type=Path, default=ROOT.parent / repo)
         parser.add_argument("--" + repo + "-ref", default="origin/main")
     parser.add_argument("--mesa", type=Path, help="Include public Mesa userspace sources")
-    parser.add_argument("--mesa-ref", default="origin/main")
+    parser.add_argument("--mesa-ref", default="origin/aurora-wip")
     parser.add_argument("--history", type=Path, help="Defaults to wall_of_shame_history.json beside the report")
     parser.add_argument("--dashboard", type=Path, help="Write a self-contained HTML dashboard")
     parser.add_argument("--check", action="store_true")

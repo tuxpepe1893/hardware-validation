@@ -1,0 +1,50 @@
+# Where sources disagree. Contradictions stay visible, with what we use and why.
+read: 2026-12-23
+conflicts:
+  - topic: Model identifier of the M6 iMac
+    says:
+      - {who: Apple support page, value: 'Mac18,3 (two ports) and Mac18,4 (four ports)', url: 'https://support.apple.com/en-us/108054'}
+      - {who: Apple's firmware, value: 'Mac18,2, board J833ct, for both', url: 'https://github.com/aurora-silicon/adt-collection/blob/main/extracted/27.2/t8152-j833ct.txt'}
+    we_use: Mac18,2. No owner has reported yet what the Mac itself says.
+  - topic: SoC number of the M5 Max and M5 Ultra
+    says:
+      - {who: Wikipedia, value: T6051 (Max) and T6052 (Ultra), url: 'https://en.wikipedia.org/wiki/Apple_silicon'}
+      - {who: 'AppleDB, and Apple''s firmware', value: 'T6050 for Pro, Max and Ultra', url: 'https://api.appledb.dev/device/main.json'}
+    we_use: T6050. The number alone can't tell the three chips apart; the board can.
+  - topic: M3 Ultra with 512 GB
+    says:
+      - {who: 'Apple page, archived in April 2025', value: '256 GB, or 512 GB with 32 CPU and 80 GPU cores', url: 'https://web.archive.org/web/20250420125433/https://support.apple.com/en-us/122211'}
+      - {who: Apple page today, value: 96 or 256 GB, url: 'https://support.apple.com/en-us/122211'}
+    we_use: Sold, then withdrawn. Macs with 512 GB exist.
+  - topic: Name of the fast cores in the base M5
+    says:
+      - {who: 'Apple page, archived in November 2025', value: 4 performance and 6 efficiency cores, url: 'https://web.archive.org/web/20251125164637/https://support.apple.com/en-us/125405'}
+      - {who: Apple page today, value: 4 super and 6 efficiency cores, url: 'https://support.apple.com/en-us/125405'}
+    we_use: Super. They are the same cores under a new name.
+  - topic: Memory bandwidth of the M1
+    says:
+      - {who: Wikipedia, value: 68.25 GB/s, url: 'https://en.wikipedia.org/wiki/Apple_silicon'}
+      - {who: Apple, value: 'no number on the M1 pages; the M6 announcement calls 170 GB/s 2.5 times the M1, which fits', url: 'https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/'}
+    we_use: 68.25 GB/s, from a single source.
+  - topic: Board ids of the M4 Pro and M4 Max MacBook Pros
+    says:
+      - {who: AppleDB, value: '14-inch 0x06, 16-inch 0x04', url: 'https://api.appledb.dev/device/main.json'}
+      - {who: Apple's restore image, value: '14-inch 0x04, 16-inch 0x06', url: 'https://updates.cdn-apple.com/2024FallFCS/fullrestores/072-12302/3786987A-AD94-4BFB-81B8-56D3841CA81B/UniversalMac_15.1_24B2083_Restore.ipsw'}
+    we_use: The restore image.
+  - topic: Ethernet chip of the newer desktops
+    says:
+      - {who: Apple's firmware, value: aqc107 for all of them, url: 'https://github.com/aurora-silicon/adt-collection'}
+      - {who: 'ChargerLAB, M6 Mac mini', value: Realtek RTL8125CPA, url: 'https://www.chargerlab.com/teardown-of-the-apple-mac-mini-m6-a3534'}
+      - {who: 'ChargerLAB, M5 Max Mac Studio', value: Realtek RTL8127APA, url: 'https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/'}
+      - {who: 'iFixit, M4 Mac mini with 1 Gb', value: Broadcom BCM57762, url: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+    we_use: What the Mac or a teardown shows. The kernel has drivers for all of them.
+  - topic: USB-C controller of the M4 Mac mini
+    says:
+      - {who: iFixit, value: SN26A23, url: 'https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986'}
+      - {who: ChargerLAB, value: SN26A43, url: 'https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238'}
+    we_use: Both. Either there are two versions or one marking was misread; the driver treats them alike.
+  - topic: Camera of the 13-inch M3 MacBook Air
+    says:
+      - {who: a J613 owner's log, value: IMX558, url: 'https://github.com/aurora-silicon/linux/issues/4021'}
+      - {who: TechInsights, value: IMX132, url: 'https://www.techinsights.com/blog/apple-macbook-air-a3113-teardown'}
+    we_use: IMX558, the id the camera itself reports.

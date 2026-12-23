@@ -29,27 +29,28 @@ Moved off the per-board hardware feature tables on 2026-12-14 (previously tracke
 - **What it checks:** real distro payload kernel + initrd first-boot path (per-install root/boot/ESP ID changes via `aurora-initrd-root`, root grow, `aurora-firstboot`, Plymouth animation/messages, graphical DM or text OOBE readiness, Boot 2 idempotency, zero failed systemd units, read-only `speakerguardd` status, and VM power-cut recovery for `CHANGING_FSID_V2` and mid-firstboot).
 - **Tooling / CI:** [`tools/aurora-firstboot-qa`](https://github.com/aurora-silicon/aurora-platform/pull/131) (`aurora-platform#131`), payload CI hook ([`aurora-distributions#122`](https://github.com/aurora-silicon/aurora-distributions/pull/122)), and full sweep receipt [evidence/firstboot-qa/20261220-firstboot-qa-matrix.md](evidence/firstboot-qa/20261220-firstboot-qa-matrix.md).
 
-### Images on offer, 22 December 2026
+### Beta 3 images, 23 December 2026
 
-First and second boot time per Mac; a dash means not tested. J316s and J473 had no screen, so their passes do not cover the picture. [Notes and limits](evidence/firstboot-qa/20261222-firstboot-qa-matrix.md)
+**92 rows passed, 3 failed.** First and second boot time per Mac; a dash means not tested. J316s and J473 had no screen, so their passes do not cover the picture. [Notes and limits](evidence/firstboot-qa/20261223-firstboot-qa-matrix.md) · [Earlier images, 22 December](evidence/firstboot-qa/20261222-firstboot-qa-matrix.md)
 
-| Payload | J316s (M1 Pro) | J413 (M2) | J473 (M2) | J615 (M3) | J713 (M4) | K114s (M5 Pro) | J700 (A18 Pro) |
-|---|---|---|---|---|---|---|---|
-| `arch-gnome-50648942996` | 21 / 22 s | – | 23 / 21 s | 15 / 13 s | 19 / 15 s | 16 / 14 s | 49 / 47 s |
-| `arch-kde-50648933077` | 12 / 10 s | 13 / 10 s | – | 12 / 9 s | 13 / 10 s | 14 / 12 s | 24 / 152 s (fix added) |
-| `arch-minimal-50648952638` | – | – | 10 / 9 s | 11 / 9 s | 16 / 10 s | 12 / 12 s | – |
-| `debian-gnome-50673159439` | 25 / 22 s | 13 / 11 s | – | 14 / 12 s | 17 / 15 s | 15 / 14 s | 47 / 47 s |
-| `debian-kde-50673156295` | 13 / 10 s | 11 / 10 s | 14 / 13 s | 12 / 11 s | 12 / 11 s | 13 / 14 s | – |
-| `debian-minimal-50673162625` | 12 / 10 s | 11 / 10 s | 10 / 12 s | 11 / 10 s | 11 / 10 s | – | – |
-| `fedora-gnome-50642176075` | 20 / 13 s | – | 17 / 16 s | 17 / 15 s | 21 / 20 s | 20 / 19 s | 50 / 45 s |
-| `fedora-kde-50645910319` | 20 / 15 s | 16 / 14 s | 21 / 19 s | 17 / 15 s | 20 / 16 s | 20 / 18 s | 47 / 45 s |
-| `fedora-minimal-50642178723` | 13 / 11 s | – | 15 / 11 s | 12 / 11 s | 14 / 11 s | – | – |
-| `nixos-gnome-50648578450` | 25 / 23 s | – | 23 / 22 s | 17 / 13 s | 21 / 17 s | 14 / 14 s | 26 / 26 s |
-| `nixos-kde-50648575663` | – | – | 11 / 9 s | 13 / 11 s | 17 / 13 s | – | 24 / 24 s |
-| `nixos-minimal-50648572799` | – | – | 9 / 9 s | 10 / 10 s | 11 / 10 s | – | – |
-| `omarchy-hyprland-50809462085` | 28 / 106 s | 33 / 95 s | 27 / 104 s | 26 / 92 s | 30 / 103 s | 12 / 11 s | 28 / 103 s |
-| `ubuntu-gnome-50700443945` | 25 / 23 s | – | 24 / 20 s | 14 / 13 s | 20 / 16 s | 19 / 19 s | 49 / 47 s |
-| `ubuntu-minimal-50700441209` | – | – | 10 / 10 s | 11 / 11 s | 12 / 11 s | – | 45 / 44 s |
+| Image | J316s (M1 Pro) | J413 (M2) | J473 (M2) | J615 (M3) | J713 (M4) | J616s (M4 Pro) | K114s (M5 Pro) | J700 (A18 Pro) |
+|---|---|---|---|---|---|---|---|---|
+| `arch-gnome-50980736634` | 24 / 22 s | 15 / 12 s | 14 / 12 s | 14 / 12 s | 19 / 14 s | 14 / 12 s | **failed** (16 / 14 s) | 14 / 13 s |
+| `arch-kde-50984137358` | 13 / 10 s | 11 / 10 s | 12 / 10 s | 12 / 10 s | 14 / 10 s | 13 / 10 s | 13 / 12 s | 12 / 10 s |
+| `arch-minimal-50980752585` | 11 / 10 s | 10 / 10 s | 11 / 10 s | – | – | – | – | – |
+| `debian-gnome-50980415626` | 24 / 22 s | 14 / 13 s | 16 / 12 s | 14 / 12 s | 17 / 17 s | 14 / 12 s | 15 / 14 s | 14 / 12 s |
+| `debian-kde-50980430195` | 13 / 11 s | 12 / 10 s | 12 / 10 s | 12 / 10 s | 13 / 10 s | 12 / 10 s | 13 / 14 s | 12 / 10 s |
+| `debian-minimal-50980516538` | – | 10 / 10 s | – | – | 11 / 10 s | – | – | – |
+| `fedora-gnome-50980384784` | 20 / 23 s | 15 / 13 s | 19 / 18 s | 17 / 15 s | 19 / 17 s | 19 / 14 s | 20 / 19 s | 15 / 17 s |
+| `fedora-kde-50987772586` | 20 / 15 s | 15 / 10 s | 24 / 22 s | 17 / 15 s | 21 / 15 s | 18 / 14 s | 20 / 18 s | 15 / 12 s |
+| `fedora-minimal-50980500498` | – | 12 / 10 s | 12 / 11 s | – | – | – | – | – |
+| `nixos-gnome-50980472252` | 25 / 23 s | 14 / 14 s | 14 / 14 s | 15 / 13 s | 21 / 17 s | 14 / 12 s | 14 / 14 s | 14 / 12 s |
+| `nixos-kde-50980486401` | 13 / 11 s | 12 / 12 s | 12 / 10 s | 13 / 11 s | 17 / 13 s | 13 / 10 s | 12 / 12 s | 12 / 10 s |
+| `nixos-minimal-50980545701` | 10 / 10 s | 10 / 10 s | 10 / 10 s | – | – | – | – | – |
+| `omarchy-hyprland-50982352229` | – | 27 / 102 s | 27 / 104 s | 26 / 100 s | 30 / 100 s | 28 / 98 s | 28 / 92 s | **failed** (29 / 108 s) |
+| `omarchy-hyprland-51124157815` | 30 / 104 s | – | 152 / 202 s | – | – | – | – | 81 / 117 s |
+| `ubuntu-gnome-50980446638` | **failed** (25 / 23 s) | 16 / 15 s | 18 / 23 s | 14 / 13 s | 19 / 18 s | 16 / 13 s | 20 / 19 s | 18 / 17 s |
+| `ubuntu-minimal-50980530833` | – | – | 11 / 10 s | – | 12 / 11 s | – | 13 / 12 s | – |
 
 ### Summary (2026-12-20 sweep)
 

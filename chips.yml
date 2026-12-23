@@ -8,6 +8,7 @@ chips:
     soc: T8103
     year: 2020
     dies: 1
+    process: 5 nm
     cpu:
       p_cores: 4
       e_cores: 4
@@ -16,15 +17,9 @@ chips:
       clusters: 1 P (4) + 1 E (4)
       p_max_mhz: 3204
       e_max_mhz: 2064
-    configs:
-      - 8-core CPU (4P+4E), 7-core GPU
-      - 8-core CPU (4P+4E), 8-core GPU
     gpu:
       gen: G13G
       isa: AGX2
-      cores:
-        - 7
-        - 8
     ane:
       cores: 16
       note: One ANE node in DT and ADT (DT apple,t8103-ane; ADT compatible ane,t8020).
@@ -44,8 +39,6 @@ chips:
       scaler: true
       note: No ProRes block in DT or ADT. 2 JPEG blocks, 1 scaler (ADT). Apple's M1 spec pages give no media-engine detail;
         AV1 decode unknown.
-    memory:
-      max_gb: 16
     io:
       usb4_ports: 2
       thunderbolt: TB3
@@ -58,6 +51,7 @@ chips:
       note: No *-fw27 DT files for T8103 on main; GPU node carries the 12.3 firmware compat.
     note: ADT arm-io compatible is t8103 (same as the DT SoC id). Top P OPP in DT is a turbo-mode entry.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/
       dies: dt:t8103.dtsi
       display.note: apple-spec:https://support.apple.com/en-us/111894
       io.note: adt:27.2/t8103-j313.txt
@@ -69,10 +63,8 @@ chips:
       cpu.p_max_mhz: dt:t8103.dtsi
       cpu.e_max_mhz: dt:t8103.dtsi
       year: apple-spec:https://support.apple.com/en-us/111883
-      configs: apple-spec:https://support.apple.com/en-us/111883
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111883
       ane.cores: apple-spec:https://support.apple.com/en-us/111883
       ane.note: adt:27.2/t8103-j313.txt
       isp: adt:27.2/t8103-j274.txt
@@ -80,7 +72,6 @@ chips:
       display.dcpext: adt:27.2/t8103-j313.txt
       display.max_external: apple-spec:https://support.apple.com/en-us/111894
       media: adt:27.2/t8103-j293.txt
-      memory.max_gb: apple-spec:https://support.apple.com/en-us/111883
       io.usb4_ports: adt:27.2/t8103-j313.txt
       io.thunderbolt: apple-spec:https://support.apple.com/en-us/111883
       io.pcie: dt:t8103.dtsi
@@ -92,6 +83,7 @@ chips:
     soc: T6000
     year: 2021
     dies: 1
+    process: 5 nm
     cpu:
       p_cores: 8
       e_cores: 2
@@ -100,16 +92,9 @@ chips:
       clusters: 2 P (4+4) + 1 E (2)
       p_max_mhz: 3228
       e_max_mhz: 2064
-    configs:
-      - 8-core CPU (6P+2E), 14-core GPU
-      - 10-core CPU (8P+2E), 14-core GPU
-      - 10-core CPU (8P+2E), 16-core GPU
     gpu:
       gen: G13X
       isa: AGX2
-      cores:
-        - 14
-        - 16
     ane:
       cores: 16
       note: One ANE node in the ADT (ane0, compatible ane,t8020); DT apple,t6000-ane.
@@ -131,7 +116,6 @@ chips:
       type: LPDDR5
       bus_bits: 256
       bandwidth_gbs: 200
-      max_gb: 32
     io:
       usb4_ports: 3
       thunderbolt: TB4
@@ -145,6 +129,7 @@ chips:
     note: DT t6000.dtsi is a cut-down t6001.dtsi. ADT arm-io compatible is t6000. ADT lists the full 8P+2E; the 6P+2E config
       is a binned part. DT GPU compatible is apple,agx-g13x (mesa chip G13X).
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/
       dies: dt:t6000.dtsi
       io.note: adt:27.2/t6000-j314s.txt
       cpu: adt:27.2/t6000-j314s.txt
@@ -154,10 +139,8 @@ chips:
       cpu.p_max_mhz: dt:t600x-firestorm-opp.dtsi
       cpu.e_max_mhz: dt:t600x-icestorm-opp.dtsi
       year: apple-spec:https://support.apple.com/en-us/111902
-      configs: apple-spec:https://support.apple.com/en-us/111902
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111902
       ane.cores: apple-spec:https://support.apple.com/en-us/111902
       ane.note: adt:27.2/t6000-j316s.txt
       isp: adt:27.2/t6000-j316s.txt
@@ -170,7 +153,6 @@ chips:
       memory.type: dt:t6000.dtsi
       memory.bus_bits: dt:t6000.dtsi
       memory.bandwidth_gbs: apple-spec:https://support.apple.com/en-us/111901
-      memory.max_gb: apple-spec:https://support.apple.com/en-us/111901
       io.usb4_ports: adt:27.2/t6000-j316s.txt
       io.thunderbolt: apple-spec:https://support.apple.com/en-us/111901
       io.pcie: dt:t600x-pciec.dtsi
@@ -184,6 +166,7 @@ chips:
     adt_arm_io: t6000
     year: 2021
     dies: 1
+    process: 5 nm
     cpu:
       p_cores: 8
       e_cores: 2
@@ -192,15 +175,9 @@ chips:
       clusters: 2 P (4+4) + 1 E (2)
       p_max_mhz: 3228
       e_max_mhz: 2064
-    configs:
-      - 10-core CPU (8P+2E), 24-core GPU
-      - 10-core CPU (8P+2E), 32-core GPU
     gpu:
       gen: G13X
       isa: AGX2
-      cores:
-        - 24
-        - 32
     ane:
       cores: 16
       note: ADT lists two ANE nodes (ane0, ane1; compatible ane,t8020) and DT has two (apple,t6000-ane, apple,t6001-ane);
@@ -225,7 +202,6 @@ chips:
       type: LPDDR5
       bus_bits: 512
       bandwidth_gbs: 400
-      max_gb: 64
     io:
       usb4_ports: 4
       thunderbolt: TB4
@@ -239,6 +215,7 @@ chips:
     note: ADT arm-io compatible is t6000 (shared with M1 Pro). DT GPU compatible apple,agx-t6001 / agx-g13c / agx-g13s; mesa
       groups it as G13X.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/
       dies: dt:t6001.dtsi
       display.note: apple-spec:https://support.apple.com/en-us/111900
       io.note: adt:27.2/t6001-j375c.txt
@@ -250,10 +227,8 @@ chips:
       cpu.e_max_mhz: dt:t600x-icestorm-opp.dtsi
       adt_arm_io: adt:27.2/t6001-j316c.txt
       year: apple-spec:https://support.apple.com/en-us/111901
-      configs: apple-spec:https://support.apple.com/en-us/111901
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111901
       ane.cores: apple-spec:https://support.apple.com/en-us/111901
       ane.note: adt:27.2/t6001-j316c.txt
       isp: adt:27.2/t6001-j375c.txt
@@ -266,7 +241,6 @@ chips:
       memory.type: dt:t6001.dtsi
       memory.bus_bits: dt:t6001.dtsi
       memory.bandwidth_gbs: apple-spec:https://support.apple.com/en-us/111901
-      memory.max_gb: apple-spec:https://support.apple.com/en-us/111901
       io.usb4_ports: adt:27.2/t6001-j375c.txt
       io.thunderbolt: apple-spec:https://support.apple.com/en-us/111900
       io.pcie: dt:t600x-pciec.dtsi
@@ -280,6 +254,7 @@ chips:
     adt_arm_io: t6000
     year: 2022
     dies: 2
+    process: 5 nm
     cpu:
       p_cores: 16
       e_cores: 4
@@ -288,15 +263,9 @@ chips:
       clusters: 4 P (4+4+4+4) + 2 E (2+2), two dies
       p_max_mhz: 3228
       e_max_mhz: 2064
-    configs:
-      - 20-core CPU (16P+4E), 48-core GPU
-      - 20-core CPU (16P+4E), 64-core GPU
     gpu:
       gen: G13X
       isa: AGX2
-      cores:
-        - 48
-        - 64
     ane:
       cores: 32
       note: ADT lists four ANE nodes (ane0..ane3, two per die); Apple's spec gives a 32-core Neural Engine.
@@ -317,7 +286,6 @@ chips:
       note: '2 AVD, 4 JPEG blocks, 4 scalers (ADT). Apple: 2 video decode, 4 video encode, 4 ProRes encode/decode engines.'
     memory:
       bandwidth_gbs: 800
-      max_gb: 128
     io:
       usb4_ports: 6
       thunderbolt: TB4
@@ -330,6 +298,7 @@ chips:
     note: Two T6001-class dies. ADT arm-io compatible is t6000. DT GPU compatible apple,agx-t6002 / agx-g13d / agx-g13s; mesa
       groups it as G13X.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/
       display.note: adt:27.2/t6002-j375d.txt
       io.note: adt:27.2/t6002-j375d.txt
       cpu: adt:27.2/t6002-j375d.txt
@@ -341,10 +310,8 @@ chips:
       adt_arm_io: adt:27.2/t6002-j375d.txt
       dies: dt:t6002.dtsi
       year: apple-spec:https://support.apple.com/en-us/111900
-      configs: apple-spec:https://support.apple.com/en-us/111900
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111900
       ane.cores: apple-spec:https://support.apple.com/en-us/111900
       ane.note: adt:27.2/t6002-j375d.txt
       isp: adt:27.2/t6002-j375d.txt
@@ -368,6 +335,7 @@ chips:
     adt_arm_io: t8110
     year: 2022
     dies: 1
+    process: 5 nm, second generation
     cpu:
       p_cores: 4
       e_cores: 4
@@ -376,15 +344,9 @@ chips:
       clusters: 1 P (4) + 1 E (4)
       p_max_mhz: 3504
       e_max_mhz: 2424
-    configs:
-      - 8-core CPU (4P+4E), 8-core GPU
-      - 8-core CPU (4P+4E), 10-core GPU
     gpu:
       gen: G14G
       isa: AGX2
-      cores:
-        - 8
-        - 10
     ane:
       cores: 16
       note: One ANE node in DT (apple,t8112-ane) and ADT (compatible ane,t8020).
@@ -409,7 +371,6 @@ chips:
       type: LPDDR5
       bus_bits: 128
       bandwidth_gbs: 100
-      max_gb: 24
     io:
       usb4_ports: 2
       thunderbolt: TB/USB4
@@ -424,6 +385,7 @@ chips:
         t8112-j493-fw27.dts.'
     note: ADT arm-io compatible is t8110, the DT SoC id is t8112. Top 3 P OPPs in DT are turbo-mode entries.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/
       dies: dt:t8112.dtsi
       cpu: adt:27.2/t8112-j413.txt
       cpu.p_core: dt:t8112.dtsi
@@ -433,10 +395,8 @@ chips:
       cpu.e_max_mhz: dt:t8112.dtsi
       adt_arm_io: adt:27.2/t8112-j413.txt
       year: apple-spec:https://support.apple.com/en-us/111867
-      configs: apple-spec:https://support.apple.com/en-us/111867
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111867
       ane.cores: apple-spec:https://support.apple.com/en-us/111867
       ane.note: adt:27.2/t8112-j413.txt
       isp: adt:27.2/t8112-j473.txt
@@ -450,7 +410,6 @@ chips:
       memory.type: dt:t8112.dtsi
       memory.bus_bits: dt:t8112.dtsi
       memory.bandwidth_gbs: apple-spec:https://support.apple.com/en-us/111867
-      memory.max_gb: apple-spec:https://support.apple.com/en-us/111867
       io.usb4_ports: adt:27.2/t8112-j413.txt
       io.thunderbolt: apple-spec:https://support.apple.com/en-us/111867
       io.note: apple-spec:https://support.apple.com/en-us/111837
@@ -464,6 +423,7 @@ chips:
     soc: T6020
     year: 2023
     dies: 1
+    process: 5 nm, second generation
     cpu:
       p_cores: 8
       e_cores: 4
@@ -472,15 +432,9 @@ chips:
       clusters: 2 P (4+4) + 1 E (4)
       p_max_mhz: 3504
       e_max_mhz: 2424
-    configs:
-      - 10-core CPU (6P+4E), 16-core GPU
-      - 12-core CPU (8P+4E), 19-core GPU
     gpu:
       gen: G14X
       isa: AGX2
-      cores:
-        - 16
-        - 19
     ane:
       cores: 16
       note: One ANE node in DT (apple,t6020-ane) and ADT (ane0, compatible ane,t8020).
@@ -501,7 +455,6 @@ chips:
       note: '2 JPEG blocks, 1 scaler (ADT). Apple: 1 video decode, 1 video encode, 1 ProRes encode/decode engine.'
     memory:
       bandwidth_gbs: 200
-      max_gb: 32
     io:
       usb4_ports: 4
       thunderbolt: TB4
@@ -515,6 +468,7 @@ chips:
     note: DT t6020.dtsi is a cut-down t6021.dtsi. ADT arm-io compatible is t6020. ADT lists the full 8P+4E; the 6P+4E config
       is a binned part. DT GPU compatible apple,agx-t6020 / agx-g14x / agx-g14s; mesa chip G14X.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/
       dies: dt:t6020.dtsi
       io.note: adt:27.2/t6020-j474s.txt
       cpu: adt:27.2/t6020-j414s.txt
@@ -524,10 +478,8 @@ chips:
       cpu.p_max_mhz: dt:t602x-common.dtsi
       cpu.e_max_mhz: dt:t602x-common.dtsi
       year: apple-spec:https://support.apple.com/en-us/111340
-      configs: apple-spec:https://support.apple.com/en-us/111837
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111340
       ane.cores: apple-spec:https://support.apple.com/en-us/111340
       ane.note: adt:27.2/t6020-j414s.txt
       isp: adt:27.2/t6020-j474s.txt
@@ -552,6 +504,7 @@ chips:
     adt_arm_io: t6020
     year: 2023
     dies: 1
+    process: 5 nm, second generation
     cpu:
       p_cores: 8
       e_cores: 4
@@ -560,15 +513,9 @@ chips:
       clusters: 2 P (4+4) + 1 E (4)
       p_max_mhz: 3504
       e_max_mhz: 2424
-    configs:
-      - 12-core CPU (8P+4E), 30-core GPU
-      - 12-core CPU (8P+4E), 38-core GPU
     gpu:
       gen: G14X
       isa: AGX2
-      cores:
-        - 30
-        - 38
     ane:
       cores: 16
       note: One ANE node in DT (apple,t6021-ane) and ADT (ane0, compatible ane,t8020).
@@ -589,7 +536,6 @@ chips:
       note: '2 JPEG blocks, 2 scalers (ADT). Apple: 1 video decode, 2 video encode, 2 ProRes encode/decode engines.'
     memory:
       bandwidth_gbs: 400
-      max_gb: 96
       note: 96 GB needs the 38-core GPU config (Apple).
     io:
       usb4_ports: 4
@@ -604,6 +550,7 @@ chips:
     note: ADT arm-io compatible is t6020 (shared with M2 Pro). DT GPU compatible apple,agx-t6021 / agx-g14x / agx-g14c / agx-g14s;
       mesa chip G14X.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/
       dies: dt:t6021.dtsi
       io.note: adt:27.2/t6021-j475c.txt
       cpu: adt:27.2/t6021-j414c.txt
@@ -614,10 +561,8 @@ chips:
       cpu.e_max_mhz: dt:t602x-common.dtsi
       adt_arm_io: adt:27.2/t6021-j414c.txt
       year: apple-spec:https://support.apple.com/en-us/111340
-      configs: apple-spec:https://support.apple.com/en-us/111340
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111340
       ane.cores: apple-spec:https://support.apple.com/en-us/111340
       ane.note: adt:27.2/t6021-j414c.txt
       isp: adt:27.2/t6021-j475c.txt
@@ -642,6 +587,7 @@ chips:
     adt_arm_io: t6020
     year: 2023
     dies: 2
+    process: 5 nm, second generation
     cpu:
       p_cores: 16
       e_cores: 8
@@ -650,15 +596,9 @@ chips:
       clusters: 4 P (4+4+4+4) + 2 E (4+4), two dies
       p_max_mhz: 3504
       e_max_mhz: 2424
-    configs:
-      - 24-core CPU (16P+8E), 60-core GPU
-      - 24-core CPU (16P+8E), 76-core GPU
     gpu:
       gen: G14X
       isa: AGX2
-      cores:
-        - 60
-        - 76
     ane:
       cores: 32
       note: ADT lists two ANE nodes (ane0, ane1; one per die); DT apple,t6022-ane.
@@ -681,7 +621,6 @@ chips:
       note: '2 AVD, 4 JPEG blocks, 4 scalers (ADT). Apple: 2 video decode, 4 video encode, 4 ProRes encode/decode engines.'
     memory:
       bandwidth_gbs: 800
-      max_gb: 192
     io:
       usb4_ports: 8
       thunderbolt: TB4
@@ -696,6 +635,7 @@ chips:
     note: Two T6021-class dies. ADT arm-io compatible is t6020. DT GPU compatible apple,agx-t6022 / agx-g14x / agx-g14d /
       agx-g14s; mesa chip G14X.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/06/apple-introduces-m2-ultra/
       cpu: adt:27.2/t6022-j475d.txt
       cpu.p_core: dt:t6022.dtsi
       cpu.e_core: dt:t6022.dtsi
@@ -705,10 +645,8 @@ chips:
       adt_arm_io: adt:27.2/t6022-j475d.txt
       dies: dt:t6022.dtsi
       year: apple-spec:https://support.apple.com/en-us/111835
-      configs: apple-spec:https://support.apple.com/en-us/111835
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/111835
       ane.cores: apple-spec:https://support.apple.com/en-us/111835
       ane.note: adt:27.2/t6022-j475d.txt
       isp: adt:27.2/t6022-j180d.txt
@@ -733,6 +671,7 @@ chips:
     soc: T8122
     year: 2023
     dies: 1
+    process: 3 nm
     cpu:
       p_cores: 4
       e_cores: 4
@@ -742,15 +681,9 @@ chips:
       p_max_mhz: 4056
       e_max_mhz: 2748
       isa: 'AArch64, no SME (measured: no sme hwcap, SME probe faults)'
-    configs:
-      - 8-core CPU (4P+4E), 8-core GPU
-      - 8-core CPU (4P+4E), 10-core GPU
     gpu:
       gen: G15G
       isa: AGX3B
-      cores:
-        - 8
-        - 10
     ane:
       cores: 16
     isp:
@@ -770,7 +703,6 @@ chips:
       note: 'ADT: 1 avd, 1 ave, 1 apr (ProRes), 2 jpeg, 1 scaler'
     memory:
       bandwidth_gbs: 100
-      max_gb: 24
     io:
       usb4_ports: 2
       thunderbolt: Thunderbolt 3 / USB4 (40 Gb/s)
@@ -784,6 +716,7 @@ chips:
     note: max_external 2 only with the built-in display off (MacBook lid closed); 1 with the lid open and on iMac (one dcpext;
       the internal DCP drives the second). gpu.gen G15G is named in the DT GPU comment and mesa's G15 rows.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/
       soc: dt:t8122.dtsi
       dies: dt:t8122.dtsi
       year: apple-spec:https://support.apple.com/en-us/117735
@@ -792,10 +725,8 @@ chips:
       cpu.p_max_mhz: dt:t8122.dtsi
       cpu.e_max_mhz: dt:t8122.dtsi
       cpu.isa: board:evidence/j615/20261205-board-sync.log
-      configs: apple-spec:https://support.apple.com/en-us/118551
       gpu.gen: dt:t8122-gpu.dtsi + mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/118551
       ane: apple-spec:https://support.apple.com/en-us/118551
       isp: adt:27.2/t8122-j613.txt
       display.internal_dcp: adt:27.2/t8122-j613.txt
@@ -816,6 +747,7 @@ chips:
     soc: T6030
     year: 2023
     dies: 1
+    process: 3 nm
     cpu:
       p_cores: 6
       e_cores: 6
@@ -824,15 +756,9 @@ chips:
       clusters: 1 E (6) + 1 P (6)
       p_max_mhz: 4056
       e_max_mhz: 2748
-    configs:
-      - 11-core CPU (5P+6E), 14-core GPU
-      - 12-core CPU (6P+6E), 18-core GPU
     gpu:
       gen: G15S
       isa: AGX3B
-      cores:
-        - 14
-        - 18
     ane:
       cores: 16
     isp:
@@ -852,7 +778,6 @@ chips:
       note: 'ADT: 1 avd, 1 ave, 1 apr, 2 jpeg, 1 scaler'
     memory:
       bandwidth_gbs: 150
-      max_gb: 36
     io:
       usb4_ports: 3
       thunderbolt: TB4
@@ -864,6 +789,7 @@ chips:
         and 27.3.
     note: DT GPU compatible lists apple,agx-g15s. The 11-core config has 5 of the 6 P cores the DT/ADT describe.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/
       soc: dt:t6030.dtsi
       dies: dt:t6030.dtsi
       year: apple-spec:https://support.apple.com/en-us/117736
@@ -871,10 +797,8 @@ chips:
       cpu.clusters: dt:t6030.dtsi
       cpu.p_max_mhz: dt:t6030.dtsi
       cpu.e_max_mhz: dt:t6030.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/117736
       gpu.gen: dt:t6030-gpu.dtsi + mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/117736
       ane: apple-spec:https://support.apple.com/en-us/117736
       isp: adt:27.2/t6030-j514s.txt
       display.internal_dcp: adt:27.2/t6030-j514s.txt
@@ -896,6 +820,7 @@ chips:
     adt_arm_io: t6031
     year: 2023
     dies: 1
+    process: 3 nm
     cpu:
       p_cores: 10
       e_cores: 4
@@ -904,12 +829,8 @@ chips:
       clusters: 1 E (4) + 2 P (6+6 core slots described)
       p_max_mhz: 4056
       e_max_mhz: 2568
-    configs:
-      - 14-core CPU (10P+4E), 30-core GPU
     gpu:
       isa: AGX3B
-      cores:
-        - 30
     ane:
       cores: 16
     isp:
@@ -929,7 +850,6 @@ chips:
       note: 'ADT: 1 avd, 2 ave, 2 apr, 2 jpeg, 2 scaler'
     memory:
       bandwidth_gbs: 300
-      max_gb: 96
     io:
       usb4_ports: 3
       thunderbolt: TB4
@@ -940,6 +860,7 @@ chips:
       gpu.gen is omitted (G15 generation; mesa: every Mac G15 part executes AGX3b). The ADT sgx compatible is gpu,t6034. No
       firmware version is named in its DT; ADT dumps exist for 26.6.2, 27.2 and 27.3. CPU OPPs come from the shared t6031-base.dtsi.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/
       soc: dt:t6034.dtsi
       dies: dt:t6034.dtsi
       adt_arm_io: adt:27.2/t6034-j514m.txt
@@ -950,9 +871,7 @@ chips:
       cpu.clusters: dt:t6031-base.dtsi
       cpu.p_max_mhz: dt:t6031-base.dtsi
       cpu.e_max_mhz: dt:t6031-base.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/117736
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/117736
       ane: apple-spec:https://support.apple.com/en-us/117736
       isp: adt:27.2/t6034-j514m.txt
       display.internal_dcp: adt:27.2/t6034-j514m.txt
@@ -972,6 +891,7 @@ chips:
     soc: T6031
     year: 2023
     dies: 1
+    process: 3 nm
     cpu:
       p_cores: 12
       e_cores: 4
@@ -980,13 +900,9 @@ chips:
       clusters: 1 E (4) + 2 P (6+6)
       p_max_mhz: 4056
       e_max_mhz: 2568
-    configs:
-      - 16-core CPU (12P+4E), 40-core GPU
     gpu:
       gen: G15C
       isa: AGX3B
-      cores:
-        - 40
     ane:
       cores: 16
     isp:
@@ -1006,7 +922,6 @@ chips:
       note: 'ADT: 1 avd, 2 ave, 2 apr, 2 jpeg, 2 scaler'
     memory:
       bandwidth_gbs: 400
-      max_gb: 128
     io:
       usb4_ports: 3
       thunderbolt: TB4
@@ -1017,6 +932,7 @@ chips:
       note: DT DCP comment names the 14.x/27.2 firmware. ADT dumps exist for 26.6.2, 27.2 and 27.3.
     note: E-core top OPP (2568 MHz) is lower than on M3/M3 Pro (2748 MHz).
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/
       soc: dt:t6031.dtsi
       dies: dt:t6031.dtsi
       year: apple-spec:https://support.apple.com/en-us/117737
@@ -1024,10 +940,8 @@ chips:
       cpu.clusters: dt:t6031-base.dtsi
       cpu.p_max_mhz: dt:t6031-base.dtsi
       cpu.e_max_mhz: dt:t6031-base.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/117737
       gpu.gen: dt:t6031-gpu.dtsi + mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/117737
       ane: apple-spec:https://support.apple.com/en-us/117737
       isp: adt:27.2/t6031-j516c.txt
       display.internal_dcp: adt:27.2/t6031-j516c.txt
@@ -1049,6 +963,7 @@ chips:
     adt_arm_io: t6031
     year: 2025
     dies: 2
+    process: 3 nm
     cpu:
       p_cores: 24
       e_cores: 8
@@ -1057,14 +972,8 @@ chips:
       clusters: per die 1 E (4) + 2 P (6+6); 2 E + 4 P clusters total
       p_max_mhz: 4056
       e_max_mhz: 2568
-    configs:
-      - 28-core CPU (20P+8E), 60-core GPU
-      - 32-core CPU (24P+8E), 80-core GPU
     gpu:
       isa: AGX3B
-      cores:
-        - 60
-        - 80
     ane:
       cores: 32
     display:
@@ -1081,7 +990,6 @@ chips:
       note: 'ADT: 2 avd, 4 ave, 4 apr, 4 jpeg, 4 scaler, 2 ane'
     memory:
       bandwidth_gbs: 819
-      max_gb: 256
     io:
       usb4_ports: 6
       thunderbolt: TB5
@@ -1092,6 +1000,7 @@ chips:
       ADT acio nodes are acio,v2 (as on the TB5 M4 Pro/Max). memory.max_gb is the current Apple page value. No firmware version
       is named in its DT; ADT dumps exist for 26.6.2, 27.2 and 27.3.
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/
       soc: dt:t6032.dtsi
       adt_arm_io: adt:27.2/t6032-j575d.txt
       year: apple-spec:https://support.apple.com/en-us/122211
@@ -1100,9 +1009,7 @@ chips:
       cpu.clusters: dt:t6032.dtsi
       cpu.p_max_mhz: dt:t6031-base.dtsi
       cpu.e_max_mhz: dt:t6031-base.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/122211
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/122211
       ane: apple-spec:https://support.apple.com/en-us/122211
       display.internal_dcp: adt:27.2/t6032-j575d.txt
       display.dcpext: adt:27.2/t6032-j575d.txt
@@ -1121,6 +1028,7 @@ chips:
     soc: T8132
     year: 2024
     dies: 1
+    process: 3 nm, second generation
     cpu:
       p_cores: 4
       e_cores: 6
@@ -1130,16 +1038,9 @@ chips:
       p_max_mhz: 4464
       e_max_mhz: 2892
       isa: AArch64 + SME/SME2 (measured hwcaps; streaming vector length 64 bytes)
-    configs:
-      - 8-core CPU (4P+4E), 8-core GPU
-      - 10-core CPU (4P+6E), 8-core GPU
-      - 10-core CPU (4P+6E), 10-core GPU
     gpu:
       gen: G16G
       isa: AGX3B
-      cores:
-        - 8
-        - 10
     ane:
       cores: 16
     isp:
@@ -1159,7 +1060,6 @@ chips:
       note: 'ADT: 1 avd, 1 ave, 1 apr, 2 jpeg, 1 scaler'
     memory:
       bandwidth_gbs: 120
-      max_gb: 32
     io:
       usb4_ports: 4
       thunderbolt: TB4
@@ -1174,6 +1074,7 @@ chips:
       is the per-board max (J624 iMac: 4 acio; Airs and J623: 2; J604/J773g: 3). max_external 3 is the Mac mini; MacBooks
       take 2. The 8-core CPU config is the two-port iMac. P-core top OPP 4464 MHz measured as cpuinfo_max on J713.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/
       soc: dt:t8132.dtsi
       dies: dt:t8132.dtsi
       year: apple-spec:https://support.apple.com/en-us/121552
@@ -1185,10 +1086,8 @@ chips:
       cpu.p_max_mhz: dt:t8132.dtsi
       cpu.e_max_mhz: dt:t8132.dtsi
       cpu.isa: board:evidence/j713/20261205-board-sync.log
-      configs: apple-spec:https://support.apple.com/en-us/122209 + apple-spec:https://support.apple.com/en-us/121556
       gpu.gen: mesa:src/asahi/lib/agx_chip.h + dt:t8132-gpu.dtsi
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/122209
       ane: apple-spec:https://support.apple.com/en-us/122209
       isp: adt:27.2/t8132-j713.txt
       display.internal_dcp: adt:27.2/t8132-j713.txt
@@ -1210,6 +1109,7 @@ chips:
     adt_arm_io: t6041
     year: 2024
     dies: 1
+    process: 3 nm, second generation
     cpu:
       p_cores: 10
       e_cores: 4
@@ -1219,15 +1119,9 @@ chips:
       p_max_mhz: 4512
       e_max_mhz: 2592
       isa: AArch64 + SME/SME2 (measured hwcaps; streaming vector length 64 bytes)
-    configs:
-      - 12-core CPU (8P+4E), 16-core GPU
-      - 14-core CPU (10P+4E), 20-core GPU
     gpu:
       gen: G16S
       isa: AGX3B
-      cores:
-        - 16
-        - 20
       alt_gen:
         - G17P
     ane:
@@ -1250,7 +1144,6 @@ chips:
         lists one video encode engine and the kernel uses one.'
     memory:
       bandwidth_gbs: 273
-      max_gb: 64
     io:
       usb4_ports: 3
       thunderbolt: TB5
@@ -1267,6 +1160,7 @@ chips:
       AGX3B + HAL200). max_external 3 is the Mac mini; MacBook Pros take 2. max_gb 64 is the Mac mini; MacBook Pros 48. P/E
       top OPPs 4512/2592 MHz measured as cpuinfo_max on J616s.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/
       soc: dt:t6040.dtsi
       dies: dt:t6040.dtsi
       adt_arm_io: adt:27.2/t6040-j616s.txt
@@ -1278,10 +1172,8 @@ chips:
       cpu.p_max_mhz: dt:t6040.dtsi
       cpu.e_max_mhz: dt:t604x.dtsi
       cpu.isa: board:evidence/j616s/20261205-board-sync.log
-      configs: apple-spec:https://support.apple.com/en-us/121553
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/121553
       ane: apple-spec:https://support.apple.com/en-us/121554
       isp: adt:27.2/t6040-j616s.txt
       display.internal_dcp: adt:27.2/t6040-j616s.txt
@@ -1304,6 +1196,7 @@ chips:
     soc: T6041
     year: 2024
     dies: 1
+    process: 3 nm, second generation
     cpu:
       p_cores: 12
       e_cores: 4
@@ -1312,15 +1205,9 @@ chips:
       clusters: 1 E (4) + 2 P (6+6)
       p_max_mhz: 4512
       e_max_mhz: 2592
-    configs:
-      - 14-core CPU (10P+4E), 32-core GPU
-      - 16-core CPU (12P+4E), 40-core GPU
     gpu:
       gen: G16C
       isa: AGX3B
-      cores:
-        - 32
-        - 40
       alt_gen:
         - G17P
     ane:
@@ -1342,7 +1229,6 @@ chips:
       note: 'ADT: 1 avd, 2 ave, 2 apr, 2 jpeg, 2 scaler; DT avd compatible apple,t6041-max-avd'
     memory:
       bandwidth_gbs: 546
-      max_gb: 128
     io:
       usb4_ports: 4
       thunderbolt: TB5
@@ -1358,6 +1244,7 @@ chips:
       per the J575c DT); MacBook Pros take 4. The MacBook Pros have 4 atc-phy but 3 acio (the fourth ATC is the HDMI DisplayPort
       path). CPU compatibles: DT apple,brava-p / apple,brava-e; ADT apple,everest / apple,sawtooth.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/
       soc: dt:t6041.dtsi
       dies: dt:t6041.dtsi
       year: apple-spec:https://support.apple.com/en-us/121554
@@ -1367,10 +1254,8 @@ chips:
       cpu.clusters: dt:t604x.dtsi
       cpu.p_max_mhz: dt:t6041.dtsi
       cpu.e_max_mhz: dt:t604x.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/121554
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/121554
       ane: apple-spec:https://support.apple.com/en-us/121554
       isp: adt:27.2/t6041-j616c.txt
       display.internal_dcp: adt:27.2/t6041-j575c.txt
@@ -1392,6 +1277,7 @@ chips:
     soc: T8142
     year: 2025
     dies: 1
+    process: 3 nm, third generation
     cpu:
       p_cores: 4
       e_cores: 6
@@ -1400,15 +1286,9 @@ chips:
       clusters: 1 E (6) + 1 P (4)
       p_max_mhz: 4608
       e_max_mhz: 3048
-    configs:
-      - 10-core CPU (4 super + 6 efficiency), 8-core GPU
-      - 10-core CPU (4 super + 6 efficiency), 10-core GPU
     gpu:
       gen: G17G
       isa: AGX3C
-      cores:
-        - 8
-        - 10
       neural_accel: true
     ane:
       cores: 16
@@ -1428,7 +1308,6 @@ chips:
       scaler: true
     memory:
       bandwidth_gbs: 153
-      max_gb: 32
     io:
       usb4_ports: 3
       thunderbolt: TB4
@@ -1439,6 +1318,7 @@ chips:
       (3); the Airs have 2. The Airs' ADTs carry the Apple N1 wireless block (centauri), the J704's a plain wlan node, matching
       the spec pages (Wi-Fi 7/Thread on the Airs, Wi-Fi 6E on the J704).
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/
       soc: dt:t8142.dtsi
       year: apple-spec:https://support.apple.com/en-us/125405
       dies: dt:t8142.dtsi
@@ -1446,10 +1326,8 @@ chips:
       cpu.clusters: dt:t8142.dtsi
       cpu.p_max_mhz: dt:t8142-j704.dts
       cpu.e_max_mhz: dt:t8142-j704.dts
-      configs: apple-spec:https://support.apple.com/en-us/126320
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/126320
       gpu.neural_accel: apple-spec:https://support.apple.com/en-us/125405
       ane: apple-spec:https://support.apple.com/en-us/125405
       isp: dt:t8142-j813-isp.dtsi
@@ -1471,6 +1349,7 @@ chips:
     soc: T6050
     year: 2026
     dies: 1
+    process: 3 nm, third generation
     cpu:
       p_cores: 6
       m_cores: 12
@@ -1479,15 +1358,9 @@ chips:
       clusters: 1 P (6) + 2 M (6+6)
       p_max_mhz: 4608
       m_max_mhz: 4380
-    configs:
-      - 15-core CPU (5 super + 10 performance), 16-core GPU
-      - 18-core CPU (6 super + 12 performance), 20-core GPU
     gpu:
       gen: G17S
       isa: AGX3C
-      cores:
-        - 16
-        - 20
       neural_accel: true
     ane:
       cores: 16
@@ -1507,7 +1380,6 @@ chips:
       scaler: true
     memory:
       bandwidth_gbs: 307
-      max_gb: 64
     io:
       usb4_ports: 3
       thunderbolt: TB5
@@ -1520,6 +1392,7 @@ chips:
       are full-template dumps (36 CPU nodes, 2 ave nodes); the live Pro ADTs show 18 CPUs and 1 ave, matching the spec. The
       J873s spec page says USB4 up to 40Gb/s on its TB5 ports where the MacBook Pro pages say 120Gb/s.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/
       soc: dt:t6050-base.dtsi
       year: apple-spec:https://support.apple.com/en-us/126318
       dies: adt:27.2/t6050-j714s.txt
@@ -1527,10 +1400,8 @@ chips:
       cpu.clusters: dt:t6050-max.dtsi
       cpu.p_max_mhz: dt:t6050-base.dtsi
       cpu.m_max_mhz: dt:t6050-base.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/126318
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/126318
       gpu.neural_accel: apple-spec:https://support.apple.com/en-us/126318
       ane: apple-spec:https://support.apple.com/en-us/126318
       isp: dt:t6050-isp.dtsi
@@ -1557,6 +1428,7 @@ chips:
       - t6051
     year: 2026
     dies: 1
+    process: 3 nm, third generation
     cpu:
       p_cores: 6
       m_cores: 12
@@ -1565,15 +1437,9 @@ chips:
       clusters: 1 P (6) + 2 M (6+6)
       p_max_mhz: 4608
       m_max_mhz: 4380
-    configs:
-      - 18-core CPU (6 super + 12 performance), 32-core GPU
-      - 18-core CPU (6 super + 12 performance), 40-core GPU
     gpu:
       gen: G17C
       isa: AGX3C
-      cores:
-        - 32
-        - 40
       neural_accel: true
     ane:
       cores: 16
@@ -1593,7 +1459,6 @@ chips:
       scaler: true
     memory:
       bandwidth_gbs: 614
-      max_gb: 128
     io:
       usb4_ports: 4
       thunderbolt: TB5
@@ -1607,6 +1472,7 @@ chips:
       40-core GPU and 460 GB/s for the 32-core GPU. max_external is 4 on the MacBook Pros; the J775c Mac Studio drives a fifth
       display over HDMI and has 4 TB5 ports (the laptops have 3).'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/
       soc: adt:27.2/t6050-j716c.txt
       aliases: site:devices.json
       year: apple-spec:https://support.apple.com/en-us/126319
@@ -1615,10 +1481,8 @@ chips:
       cpu.clusters: dt:t6050-max.dtsi
       cpu.p_max_mhz: dt:t6050-base.dtsi
       cpu.m_max_mhz: dt:t6050-base.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/126319
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/126319
       gpu.neural_accel: apple-spec:https://support.apple.com/en-us/126319
       ane: apple-spec:https://support.apple.com/en-us/126319
       isp: dt:t6050-isp.dtsi
@@ -1645,6 +1509,7 @@ chips:
       - t6052
     year: 2026
     dies: 2
+    process: 3 nm, third generation
     cpu:
       p_cores: 12
       m_cores: 24
@@ -1653,15 +1518,9 @@ chips:
       clusters: 2 dies x (1 P (6) + 2 M (6+6))
       p_max_mhz: 4608
       m_max_mhz: 4380
-    configs:
-      - 30-core CPU (10 super + 20 performance), 64-core GPU
-      - 36-core CPU (12 super + 24 performance), 80-core GPU
     gpu:
       gen: G17D
       isa: AGX3C
-      cores:
-        - 64
-        - 80
       neural_accel: true
     ane:
       cores: 32
@@ -1678,7 +1537,6 @@ chips:
       scaler: true
     memory:
       bandwidth_gbs: 1200
-      max_gb: 512
     io:
       usb4_ports: 6
       thunderbolt: TB5
@@ -1691,6 +1549,7 @@ chips:
       (the 30-core part); the 36-core part follows from the spec and the six-core clusters of the one-die part. Apple gives
       bandwidth as 1.2TB/s.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/
       soc: dt:t6050-ultra.dtsi
       aliases: site:devices.json
       year: apple-spec:https://support.apple.com/en-us/128107
@@ -1701,10 +1560,8 @@ chips:
       cpu.clusters: adt:27.2/t6050-j775d.txt
       cpu.p_max_mhz: dt:t6050-base.dtsi
       cpu.m_max_mhz: dt:t6050-base.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/128107
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/128107
       gpu.neural_accel: apple-spec:https://support.apple.com/en-us/128107
       ane: apple-spec:https://support.apple.com/en-us/128107
       display.internal_dcp: adt:27.2/t6050-j775d.txt
@@ -1725,6 +1582,7 @@ chips:
     soc: T8152
     year: 2026
     dies: 1
+    process: 2 nm
     cpu:
       p_cores: 2
       m_cores: 4
@@ -1735,15 +1593,9 @@ chips:
       clusters: 1 E (6) + 1 P (2) + 1 M (4); P and M share a performance domain
       p_max_mhz: 4788
       e_max_mhz: 2940
-    configs:
-      - 10-core CPU (2 super + 3 performance + 5 efficiency), 10-core GPU
-      - 12-core CPU (2 super + 4 performance + 6 efficiency), 12-core GPU
     gpu:
       gen: G18G
       isa: AGX3D
-      cores:
-        - 10
-        - 12
       neural_accel: true
     ane:
       cores: 32
@@ -1763,7 +1615,6 @@ chips:
       scaler: true
     memory:
       bandwidth_gbs: 170
-      max_gb: 32
     io:
       usb4_ports: 4
       thunderbolt: TB4
@@ -1776,6 +1627,7 @@ chips:
       iMac (J833ct ADT: 4 USB4 routers); J804 and J873g have 3. The iMac 10-core/10-core GPU config is the two-port model;
       which iMac board(s) J833ct covers is not established.'
     src:
+      process: apple-spec:https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/
       soc: dt:t8152.dtsi
       year: apple-spec:https://support.apple.com/en-us/148300
       dies: dt:t8152.dtsi
@@ -1785,10 +1637,8 @@ chips:
       cpu.e_core: adt:27.2/t8152-j873g.txt
       cpu.p_max_mhz: dt:t8152-j873g.dts
       cpu.e_max_mhz: dt:t8152-j873g.dts
-      configs: apple-spec:https://support.apple.com/en-us/148299
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/148299
       gpu.neural_accel: apple-spec:https://support.apple.com/en-us/148300
       ane: apple-spec:https://support.apple.com/en-us/148300
       ane.note: adt:27.2/t8152-j804.txt
@@ -1819,13 +1669,9 @@ chips:
       clusters: 1 E (4) + 1 P (2)
       p_max_mhz: 4044
       e_max_mhz: 2424
-    configs:
-      - 6-core CPU (2P+4E), 5-core GPU
     gpu:
       gen: G17P
       isa: AGX3B
-      cores:
-        - 5
     ane:
       cores: 16
     isp:
@@ -1842,7 +1688,6 @@ chips:
       scaler: true
     memory:
       bandwidth_gbs: 60
-      max_gb: 8
     io:
       usb4_ports: 0
       thunderbolt: none
@@ -1860,10 +1705,8 @@ chips:
       cpu.clusters: dt:t8140.dtsi
       cpu.p_max_mhz: dt:t8140.dtsi
       cpu.e_max_mhz: dt:t8140.dtsi
-      configs: apple-spec:https://support.apple.com/en-us/126322
       gpu.gen: mesa:src/asahi/lib/agx_chip.h
       gpu.isa: mesa:src/asahi/lib/agx_chip.h
-      gpu.cores: apple-spec:https://support.apple.com/en-us/126322
       ane: apple-spec:https://support.apple.com/en-us/126322
       isp: dt:t8140.dtsi
       display.internal_dcp: adt:27.2/t8140-j700.txt

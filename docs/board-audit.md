@@ -9,7 +9,7 @@ Use Python 3.10+, PyYAML, Git, GNU cpp and dtc with annotations (tested with 1.8
 ```sh
 git -C ../linux fetch origin main:refs/remotes/origin/main
 git -C ../aura fetch origin main:refs/remotes/origin/main
-git -C ../mesa fetch origin main:refs/remotes/origin/main
+git -C ../mesa fetch origin aurora-wip:refs/remotes/origin/aurora-wip
 python3 tools/board_audit.py --mesa ../mesa --dashboard index.html
 ```
 

@@ -1,6 +1,7 @@
 # Columns of the board: one per Mac model (board id = Apple J-code, lowercase; K-codes = M5 OLED MacBook Pros).
 # Model list mirrors aurorasilicon.org/devices (J-tags); soc = kernel DT SoC id; chip links chips.yml; group = series page.
 # tester is who usually runs rows on that board. Hardware facts below id..tester are public facts with a source in src:
+# GPU core counts and memory sizes: ledger/variants.yml, never here.
 # (apple-spec: Apple tech-spec page, dt: kernel DT file, adt: aurora-silicon/adt-collection, site: aurorasilicon.org data).
 # To add a Mac: id, name, soc, group, tester are required; the rest is optional. tools/hv check validates links.
 boards:
@@ -24,8 +25,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: '16'
-    memory_max_gb: 32
     adt_versions: ['13.5', '26.2', 26.6.2, '27.2', 27.2.1, '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/95
     src: {default: 'apple-spec:https://support.apple.com/en-us/111901', product: 'dt:t6000-j316s.dts', apple_model: 'adt:13.5/t6000-j316s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -49,8 +48,6 @@ boards:
     mics: 3
     camera: 720p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: 7 or 8
-    memory_max_gb: 16
     adt_versions: [11.0.1, 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/96
     src: {default: 'apple-spec:https://support.apple.com/en-us/111883', product: 'dt:t8103-j313.dts', apple_model: 'adt:11.0.1/t8103-j313.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -74,8 +71,6 @@ boards:
     mics: 3
     camera: 720p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: '8'
-    memory_max_gb: 16
     adt_versions: [11.0.1, 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/95
     src: {default: 'apple-spec:https://support.apple.com/en-us/111893', product: 'dt:t8103-j293.dts', apple_model: 'adt:11.0.1/t8103-j293.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -99,8 +94,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: 14 or 16
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/95
     src: {default: 'apple-spec:https://support.apple.com/en-us/111902', product: 'dt:t6000-j314s.dts', apple_model: 'adt:26.6.2/t6000-j314s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -124,8 +117,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: 24 or 32
-    memory_max_gb: 64
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/95
     src: {default: 'apple-spec:https://support.apple.com/en-us/111902', product: 'dt:t6001-j314c.dts', apple_model: 'adt:26.6.2/t6001-j314c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -149,8 +140,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: 24 or 32
-    memory_max_gb: 64
     adt_versions: ['13.5', 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/95
     src: {default: 'apple-spec:https://support.apple.com/en-us/111901', product: 'dt:t6001-j316c.dts', apple_model: 'adt:13.5/t6001-j316c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -170,8 +159,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: '8'
-    memory_max_gb: 16
     adt_versions: [11.0.1, '13.5', 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/94
     src: {default: 'apple-spec:https://support.apple.com/en-us/111894', product: 'dt:t8103-j274.dts', apple_model: 'adt:11.0.1/t8103-j274.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -191,8 +178,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: 24 or 32
-    memory_max_gb: 64
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/103
     src: {default: 'apple-spec:https://support.apple.com/en-us/111900', product: 'dt:t6001-j375c.dts', apple_model: 'adt:26.6.2/t6001-j375c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -212,8 +197,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: 48 or 64
-    memory_max_gb: 128
     adt_versions: ['13.5', 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/103
     src: {default: 'apple-spec:https://support.apple.com/en-us/111900', product: 'dt:t6002-j375d.dts', apple_model: 'adt:13.5/t6002-j375d.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -236,8 +219,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: '8'
-    memory_max_gb: 16
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/97
     src: {default: 'apple-spec:https://support.apple.com/en-us/111895', product: 'dt:t8103-j456.dts', apple_model: 'adt:26.6.2/t8103-j456.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -260,8 +241,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: '7'
-    memory_max_gb: 16
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/97
     src: {default: 'apple-spec:https://support.apple.com/en-us/111895', product: 'dt:t8103-j457.dts', apple_model: 'adt:26.6.2/t8103-j457.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -285,8 +264,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.3'}
-    gpu_cores: 8 or 10
-    memory_max_gb: 24
     adt_versions: ['13.5', 26.6.2, '27.2', 27.2.1, '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/105
     src: {default: 'apple-spec:https://support.apple.com/en-us/111867', product: 'dt:t8112-j413.dts', apple_model: 'adt:13.5/t8112-j413.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -306,8 +283,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/107
     src: {default: 'apple-spec:https://support.apple.com/en-us/111837', product: 'dt:t8112-j473.dts', apple_model: 'adt:26.6.2/t8112-j473.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -331,8 +306,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/105
     src: {default: 'apple-spec:https://support.apple.com/en-us/111346', product: 'dt:t8112-j415.dts', apple_model: 'adt:26.6.2/t8112-j415.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -356,8 +329,6 @@ boards:
     mics: 3
     camera: 720p FaceTime HD
     wireless: {wifi: Wi-Fi 6, bluetooth: '5.0'}
-    gpu_cores: '10'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/106
     src: {default: 'apple-spec:https://support.apple.com/en-us/111869', product: 'dt:t8112-j493.dts', apple_model: 'adt:26.6.2/t8112-j493.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -381,8 +352,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 16 or 19
-    memory_max_gb: 32
     adt_versions: ['13.5', 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/106
     src: {default: 'apple-spec:https://support.apple.com/en-us/111340', product: 'dt:t6020-j414s.dts', apple_model: 'adt:13.5/t6020-j414s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -406,8 +375,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 30 or 38
-    memory_max_gb: 96
     adt_versions: ['13.5', 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/106
     src: {default: 'apple-spec:https://support.apple.com/en-us/111340', product: 'dt:t6021-j414c.dts', apple_model: 'adt:13.5/t6021-j414c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -431,8 +398,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '19'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/106
     src: {default: 'apple-spec:https://support.apple.com/en-us/111838', product: 'dt:t6020-j416s.dts', apple_model: 'adt:26.6.2/t6020-j416s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -456,8 +421,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 30 or 38
-    memory_max_gb: 96
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/106
     src: {default: 'apple-spec:https://support.apple.com/en-us/111838', product: 'dt:t6021-j416c.dts', apple_model: 'adt:26.6.2/t6021-j416c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -477,8 +440,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 16 or 19
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/107
     src: {default: 'apple-spec:https://support.apple.com/en-us/111837', product: 'dt:t6020-j474s.dts', apple_model: 'adt:26.6.2/t6020-j474s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -498,8 +459,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 30 or 38
-    memory_max_gb: 96
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/114
     src: {default: 'apple-spec:https://support.apple.com/en-us/111835', product: 'dt:t6021-j475c.dts', apple_model: 'adt:26.6.2/t6021-j475c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -519,8 +478,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 60 or 76
-    memory_max_gb: 192
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/114
     src: {default: 'apple-spec:https://support.apple.com/en-us/111835', product: 'dt:t6022-j475d.dts', apple_model: 'adt:26.6.2/t6022-j475d.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -540,8 +497,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 60 or 76
-    memory_max_gb: 192
     adt_versions: ['13.5', 26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/116
     src: {default: 'apple-spec:https://support.apple.com/en-us/111343', product: 'dt:t6022-j180d.dts', apple_model: 'adt:13.5/t6022-j180d.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -565,8 +520,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 8 or 10
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/120
     src: {default: 'apple-spec:https://support.apple.com/en-us/118551', product: 'dt:t8122-j613.dts', apple_model: 'adt:26.6.2/t8122-j613.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -590,8 +543,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/120
     src: {default: 'apple-spec:https://support.apple.com/en-us/118552', product: 'dt:t8122-j615.dts', apple_model: 'adt:26.6.2/t8122-j615.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -615,8 +566,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117735', product: 'dt:t8122-j504.dts', apple_model: 'adt:26.6.2/t8122-j504.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -639,8 +588,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '8'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/117
     src: {default: 'apple-spec:https://support.apple.com/en-us/117733', product: 'dt:t8122-j433.dts', apple_model: 'adt:26.6.2/t8122-j433.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -663,8 +610,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/117
     src: {default: 'apple-spec:https://support.apple.com/en-us/117734', product: 'dt:t8122-j434.dts', apple_model: 'adt:26.6.2/t8122-j434.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -688,8 +633,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 14 or 18
-    memory_max_gb: 36
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117736', product: 'dt:t6030-j514s.dts', apple_model: 'adt:26.6.2/t6030-j514s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -713,8 +656,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '18'
-    memory_max_gb: 36
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117737', product: 'dt:t6030-j516s.dts', apple_model: 'adt:26.6.2/t6030-j516s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -738,8 +679,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '40'
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117736', product: 'dt:t6031-j514c.dts', apple_model: 'adt:26.6.2/t6031-j514c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -763,8 +702,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '40'
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117737', product: 'dt:t6031-j516c.dts', apple_model: 'adt:26.6.2/t6031-j516c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -788,8 +725,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '30'
-    memory_max_gb: 96
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117736', product: 'dt:t6034-j514m.dts', apple_model: 'adt:26.6.2/t6034-j514m.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -813,8 +748,6 @@ boards:
     mics: 3
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '30'
-    memory_max_gb: 96
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/119
     src: {default: 'apple-spec:https://support.apple.com/en-us/117737', product: 'dt:t6034-j516m.dts', apple_model: 'adt:26.6.2/t6034-j516m.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -834,8 +767,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 60 or 80
-    memory_max_gb: 256
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/128
     src: {default: 'apple-spec:https://support.apple.com/en-us/122211', product: 'dt:t6032-j575d.dts', apple_model: 'adt:26.6.2/t6032-j575d.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -859,8 +790,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '20'
-    memory_max_gb: 48
     adt_versions: [26.6.2, '27.0', '27.2', 27.2.1, '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/129
     src: {default: 'apple-spec:https://support.apple.com/en-us/121554', product: 'dt:t6040-j616s.dts', apple_model: 'adt:26.6.2/t6040-j616s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -884,8 +813,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 8 or 10
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/133
     src: {default: 'apple-spec:https://support.apple.com/en-us/122209', product: 'dt:t8132-j713.dts', apple_model: 'adt:26.6.2/t8132-j713.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -909,8 +836,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/129
     src: {default: 'apple-spec:https://support.apple.com/en-us/121552', product: 'dt:t8132-j604.dts', apple_model: 'adt:26.6.2/t8132-j604.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -934,8 +859,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/133
     src: {default: 'apple-spec:https://support.apple.com/en-us/122210', product: 'dt:t8132-j715.dts', apple_model: 'adt:26.6.2/t8132-j715.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -955,8 +878,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/130
     src: {default: 'apple-spec:https://support.apple.com/en-us/121555', product: 'dt:t8132-j773g.dts', apple_model: 'adt:26.6.2/t8132-j773g.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -979,8 +900,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '8'
-    memory_max_gb: 24
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/131
     src: {default: 'apple-spec:https://support.apple.com/en-us/121556', product: 'dt:t8132-j623.dts', apple_model: 'adt:26.6.2/t8132-j623.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1003,8 +922,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/131
     src: {default: 'apple-spec:https://support.apple.com/en-us/121557', product: 'dt:t8132-j624.dts', apple_model: 'adt:26.6.2/t8132-j624.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1028,8 +945,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 16 or 20
-    memory_max_gb: 48
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/129
     src: {default: 'apple-spec:https://support.apple.com/en-us/121553', product: 'dt:t6040-j614s.dts', apple_model: 'adt:26.6.2/t6040-j614s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1049,8 +964,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 16 or 20
-    memory_max_gb: 64
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/130
     src: {default: 'apple-spec:https://support.apple.com/en-us/121555', product: 'dt:t6040-j773s.dts', apple_model: 'adt:26.6.2/t6040-j773s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1074,8 +987,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/129
     src: {default: 'apple-spec:https://support.apple.com/en-us/121553', product: 'dt:t6041-j614c.dts', apple_model: 'adt:26.6.2/t6041-j614c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1099,8 +1010,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/129
     src: {default: 'apple-spec:https://support.apple.com/en-us/121554', product: 'dt:t6041-j616c.dts', apple_model: 'adt:26.6.2/t6041-j616c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1120,8 +1029,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/141
     src: {default: 'apple-spec:https://support.apple.com/en-us/122211', product: 'dt:t6041-j575c.dts', apple_model: 'adt:26.6.2/t6041-j575c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1145,8 +1052,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 16 or 20
-    memory_max_gb: 64
     adt_versions: ['27.2', 27.2.1, '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/148301', product: 'dt:t6050-k114s.dts', apple_model: 'adt:27.2/t6050-k114s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1170,8 +1075,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 8 or 10
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/135
     src: {default: 'apple-spec:https://support.apple.com/en-us/126320', product: 'dt:t8142-j813.dts', apple_model: 'adt:26.6.2/t8142-j813.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1195,8 +1098,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: '10'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/135
     src: {default: 'apple-spec:https://support.apple.com/en-us/126321', product: 'dt:t8142-j815.dts', apple_model: 'adt:26.6.2/t8142-j815.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1220,8 +1121,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 6E, bluetooth: '5.3'}
-    gpu_cores: '10'
-    memory_max_gb: 32
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/125405', product: 'dt:t8142-j704.dts', apple_model: 'adt:26.6.2/t8142-j704.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1245,8 +1144,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 16 or 20
-    memory_max_gb: 64
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/126318', product: 'dt:t6050-j714s.dts', apple_model: 'adt:26.6.2/t6050-j714s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1270,8 +1167,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/126318', product: 'dt:t6050-j714c.dts', apple_model: 'adt:26.6.2/t6050-j714c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1295,8 +1190,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: '20'
-    memory_max_gb: 64
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/126319', product: 'dt:t6050-j716s.dts', apple_model: 'adt:26.6.2/t6050-j716s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1320,8 +1213,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: [26.6.2, '27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/126319', product: 'dt:t6050-j716c.dts', apple_model: 'adt:26.6.2/t6050-j716c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1341,8 +1232,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 16 or 20
-    memory_max_gb: 64
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/146
     src: {default: 'apple-spec:https://support.apple.com/en-us/128108', product: 'dt:t6050-j873s.dts', apple_model: 'adt:27.2/t6050-j873s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1362,8 +1251,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/92
     src: {default: 'apple-spec:https://support.apple.com/en-us/128107', product: 'dt:t6050-j775c.dts', apple_model: 'adt:27.2/t6050-j775c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1383,8 +1270,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 64 or 80
-    memory_max_gb: 512
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/92
     src: {default: 'apple-spec:https://support.apple.com/en-us/128107', product: 'dt:t6050-j775d.dts', apple_model: 'adt:27.2/t6050-j775d.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1408,8 +1293,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/148301', product: 'dt:t6050-k114c.dts', apple_model: 'adt:27.2/t6050-k114c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1433,8 +1316,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: '20'
-    memory_max_gb: 64
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/148302', product: 'dt:t6050-k116s.dts', apple_model: 'adt:27.2/t6050-k116s.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1458,8 +1339,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 32 or 40
-    memory_max_gb: 128
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/142
     src: {default: 'apple-spec:https://support.apple.com/en-us/148302', product: 'dt:t6050-k116c.dts', apple_model: 'adt:27.2/t6050-k116c.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1483,8 +1362,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: '12'
-    memory_max_gb: 32
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/1222
     src: {default: 'apple-spec:https://support.apple.com/en-us/148300', apple_model: 'adt:27.2/t8152-j804.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1504,8 +1381,6 @@ boards:
     touch_bar: false
     speakers: 1 speaker
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: '12'
-    memory_max_gb: 32
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/93
     src: {default: 'apple-spec:https://support.apple.com/en-us/128108', product: 'dt:t8152-j873g.dts', apple_model: 'adt:27.2/t8152-j873g.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1527,8 +1402,6 @@ boards:
     mics: 3
     camera: 12MP Center Stage
     wireless: {wifi: Wi-Fi 7 (Apple N1), bluetooth: '6.0', thread: true}
-    gpu_cores: 10 or 12
-    memory_max_gb: Two-port 24; Four-port 32
     adt_versions: ['27.2', '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/1221
     src: {default: 'apple-spec:https://support.apple.com/en-us/148299', apple_model: 'adt:27.2/t8152-j833ct.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
@@ -1545,15 +1418,13 @@ boards:
     display: {size_in: 13.0, res: 2408x1506, ppi: 219, refresh_max_hz: 60, promotion: false, panel: LCD (IPS), hdr: false, nits_sdr: 500}
     external_displays_max: 1
     ports: [2x USB-C (USB 3 10 Gb/s + USB 2), 3.5 mm headphone jack]
-    touch_id: built-in
+    touch_id: '512 GB model: built-in; 256 GB model: none'
     touch_bar: false
     battery_wh: 36.5
     speakers: 2 speakers (stereo)
     mics: 2
     camera: 1080p FaceTime HD
     wireless: {wifi: Wi-Fi 6E, bluetooth: '6.0'}
-    gpu_cores: '5'
-    memory_max_gb: 8
     adt_versions: [26.6.2, '27.2', 27.2.1, '27.3']
     discussion: https://github.com/aurora-silicon/linux/discussions/72
     src: {default: 'apple-spec:https://support.apple.com/en-us/126322', product: 'dt:t8140-j700.dts', apple_model: 'adt:26.6.2/t8140-j700.txt', adt_versions: 'adt:github.com/aurora-silicon/adt-collection', discussion: 'site:devices.json'}
