@@ -220,13 +220,11 @@ features:
       +4/+3 s and post-sleep fresh type0/1 Enabled, 0 errors.'
     state: working
   headphones:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 promoted EDGE. Jack detect (Headphones sink 123), 3 left then 3 right
-      heard (Ryan), clean route-back to sgv2.voicing.j700 on unplug, 0 kernel errors.
+    date: '2026-12-24'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261224-neo-headphones-disk-load.md
+    kernel: ad6dc4f47178648360be068abb3b4529fc669796
+    note: '7.3.0-88 with speakerguardd-v2 0.94, by hand: headphones take over by themselves
+      while the speakers play; pulled out, the speakers play again.'
     state: working
   input:
     date: '2026-12-23'
@@ -265,11 +263,12 @@ features:
     note: apple-stockholm SPMI bound (3-09).
     state: working
   nvme:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 8 MiB fsync SHA-256 verified (1b89bb5314ac3507).
+    date: '2026-12-24'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261224-neo-headphones-disk-load.md
+    kernel: dae46dda304686512c0eab5c60aaf8f624e3bee3
+    note: '7.4.0-aurora9: 10 min of load, 200 GiB written, 628 GiB read, every read
+      correct. One firmware crash reported on another Neo (7.3.0-77, linux#7796) is
+      unexplained.'
     state: working
   nvram:
     aura: 1.0.0b23

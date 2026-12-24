@@ -184,14 +184,16 @@ features:
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
-    date: '2026-12-23'
+    date: '2026-12-24'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md
-    issue: https://github.com/aurora-silicon/linux/pull/6801
+    issue: https://github.com/aurora-silicon/linux/issues/7914
     kernel: dae46dda
     note: '7.4.0-aurora9 (dae46dda, boot 733aa17d, matched DTB 57842faa397e0a10, DT
       dcp@28ec00000 [1,1,0,0]) + GNOME 51.2: overview 56.25-60.01 Hz, app_open 60.0
       Hz (0 >1.5p), animation 59.71-60.0 Hz (0-2 >1.5p), pointer 59.86 Hz (1000 req,
-      1 >1.5p), glmark2 [build] 9092 FPS; hardware cursor planes 0 (0/496 samples).'
+      1 >1.5p), glmark2 [build] 9092 FPS; hardware cursor planes 0 (0/496 samples,
+      withheld by #7339 until fw27.2 opaque-X A352 0x4f is enabled on M1-M4 panels,
+      tracked in linux#7914).'
     state: partial
   device-security:
     aura: dev-8785b07e4bf4

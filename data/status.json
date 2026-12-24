@@ -9083,13 +9083,13 @@
     "desktop-smooth": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#desktop-smooth",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md",
-     "issue": "https://github.com/aurora-silicon/linux/pull/6801",
+     "issue": "https://github.com/aurora-silicon/linux/issues/7914",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md",
      "kernel": "dae46dda",
      "aura": "dev-8785b07e4bf4",
-     "note": "7.4.0-aurora9 (dae46dda, boot 733aa17d, matched DTB 57842faa397e0a10, DT dcp@28ec00000 [1,1,0,0]) + GNOME 51.2: overview 56.25-60.01 Hz, app_open 60.0 Hz (0 >1.5p), animation 59.71-60.0 Hz (0-2 >1.5p), pointer 59.86 Hz (1000 req, 1 >1.5p), glmark2 [build] 9092 FPS; hardware cursor planes 0 (0/496 samples).",
+     "note": "7.4.0-aurora9 (dae46dda, boot 733aa17d, matched DTB 57842faa397e0a10, DT dcp@28ec00000 [1,1,0,0]) + GNOME 51.2: overview 56.25-60.01 Hz, app_open 60.0 Hz (0 >1.5p), animation 59.71-60.0 Hz (0-2 >1.5p), pointer 59.86 Hz (1000 req, 1 >1.5p), glmark2 [build] 9092 FPS; hardware cursor planes 0 (0/496 samples, withheld by #7339 until fw27.2 opaque-X A352 0x4f is enabled on M1-M4 panels, tracked in linux#7914).",
      "matches_pin": false
     }
    }
@@ -23602,12 +23602,11 @@
     "headphones": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#headphones",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 promoted EDGE. Jack detect (Headphones sink 123), 3 left then 3 right heard (Ryan), clean route-back to sgv2.voicing.j700 on unplug, 0 kernel errors.",
+     "date": "2026-12-24",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261224-neo-headphones-disk-load.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261224-neo-headphones-disk-load.md",
+     "kernel": "ad6dc4f47178648360be068abb3b4529fc669796",
+     "note": "7.3.0-88 with speakerguardd-v2 0.94, by hand: headphones take over by themselves while the speakers play; pulled out, the speakers play again.",
      "matches_pin": false
     },
     "mics": {
@@ -23906,12 +23905,11 @@
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#nvme",
-     "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md",
-     "kernel": "b06c27f1b913",
-     "aura": "1.0.0b23",
-     "note": "8 MiB fsync SHA-256 verified (1b89bb5314ac3507).",
+     "date": "2026-12-24",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261224-neo-headphones-disk-load.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261224-neo-headphones-disk-load.md",
+     "kernel": "dae46dda304686512c0eab5c60aaf8f624e3bee3",
+     "note": "7.4.0-aurora9: 10 min of load, 200 GiB written, 628 GiB read, every read correct. One firmware crash reported on another Neo (7.3.0-77, linux#7796) is unexplained.",
      "matches_pin": false
     },
     "ane": {

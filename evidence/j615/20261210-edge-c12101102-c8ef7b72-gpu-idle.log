@@ -15,15 +15,15 @@ SYSFS: agx_stats 'utilisation_status valid\nutil_tiler_percent 0\nutil_renderer_
 PS_GFX 001e0: 1000230f
 GENPD gfx on 0
 GENPD  292400000.gpu active 0 SW
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S0: main=0 MHz auxiliary=0 MHz core=125 mV SRAM=790 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=635 mV SRAM=790 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S2: main=618 MHz auxiliary=618 MHz core=675 mV SRAM=790 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S3: main=796 MHz auxiliary=796 MHz core=720 mV SRAM=790 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S4: main=928 MHz auxiliary=836 MHz core=760 mV SRAM=790 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S5: main=1056 MHz auxiliary=952 MHz core=795 mV SRAM=795 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S6: main=1170 MHz auxiliary=1053 MHz core=850 mV SRAM=850 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S7: main=1278 MHz auxiliary=1152 MHz core=890 mV SRAM=890 mV
-Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S8: main=1338 MHz auxiliary=1204 MHz core=915 mV SRAM=915 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S0: main=0 MHz auxiliary=0 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S2: main=618 MHz auxiliary=618 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S3: main=796 MHz auxiliary=796 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S4: main=928 MHz auxiliary=836 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S5: main=1056 MHz auxiliary=952 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S6: main=1170 MHz auxiliary=1053 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S7: main=1278 MHz auxiliary=1152 MHz core=removed SRAM=removed
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S8: main=1338 MHz auxiliary=1204 MHz core=removed SRAM=removed
 Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: M4 initdata (26B123 G15G): 31 objects, 12 submit channel pairs, 46 register-map slots, S1 startup (S8 tables)
 Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: G16: stopped UAT epoch published, root[0..2]=0x0 0x0 0x101fff74003
 Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: RTKit: Initializing (protocol version 12)

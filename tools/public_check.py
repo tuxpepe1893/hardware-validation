@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail when the ledger holds something that must not be public.
 
-  tools/public_check.py                 the ledger files, and the pages and data made from them
+  tools/public_check.py                 the ledger files, and the pages and data made from them; one Mac's voltages everywhere
   tools/public_check.py --names FILE    also fail on every word listed in FILE (kept outside this repository)
 
 Looks for MAC addresses, serial numbers and other device ids, private addresses, local paths, host names, e-mail addresses,
@@ -27,6 +27,13 @@ RULES = {
     "web page source": r"(?i)</?(html|head|body|div|span|script|style|table|td|tr|p|a|img|meta)\b[^>]*>|&nbsp;|\bdoctype\b",
     "security issue": r"(?i)\baurora-security\b|\bsecurity#\d+",
 }
+# Values the factory sets for one chip: GPU and CPU voltages and leakage. Clocks are the same for every Mac of a model.
+UNIT = {
+    "voltage of one Mac": r"\b(core|SRAM|CS|AFR)=(?!0\b)\d+ ?[mu]V\b",
+    "voltage or leakage table of one Mac": r"\b(opp-microvolt[\w-]*|(voltage|perf)-states[\w-]*|[\w-]*leak-coef)\s*[=:]\s*<?\s*(0x|0 )*0*[1-9a-f]",
+}
+# Where test logs and notes live. Everything there that is text gets checked.
+NOTES = ("docs", "entries", "evidence", "Platform", "results", "status", "traces")
 # Our repositories that everybody can open. A link to any other one points to something private.
 PUBLIC_REPOS = {"adt-collection", "agent-guidelines", "alarm-aurora", "aura", "aurora-installer", "aurora-silicon.github.io", "Glass",
                 "hardware-validation", "linux", "mesa"}
@@ -71,6 +78,23 @@ def scan(text, people, ok=PARTS_OK):
     return bad
 
 
+def unit_values(text):
+    """[(line number, rule)] for values of one Mac. The value itself isn't repeated: CI logs are public too."""
+    return [(n, rule) for n, line in enumerate(text.splitlines(), 1) for rule, rx in UNIT.items() if re.search(rx, line)]
+
+
+def notes():
+    """Every text file in the folders with test results."""
+    for top in NOTES:
+        for d, _, files in os.walk(os.path.join(infobase.ROOT, top)):
+            for f in sorted(files):
+                p = os.path.join(d, f)
+                with open(p, "rb") as fh:
+                    raw = fh.read()
+                if b"\0" not in raw:
+                    yield os.path.relpath(p, infobase.ROOT), raw.decode("utf-8", "replace")
+
+
 def texts():
     """What the ledger adds to this repository: its files, and the pages and data made from them."""
     root = infobase.ROOT
@@ -96,6 +120,10 @@ def main():
         for line, rule, what in scan(text, people, ok):
             bad += 1
             print(f"{name}:{line}: {rule}: {what}")
+    for name, text in notes():
+        for line, rule in unit_values(text):
+            bad += 1
+            print(f"{name}:{line}: {rule}: replace the value with 'removed'")
     print(f"{n} texts checked against {len(RULES) + 1} rules and {len(people)} names: {bad or 'nothing'} found")
     return bool(bad)
 

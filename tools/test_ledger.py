@@ -80,6 +80,17 @@ class PublicCheck(unittest.TestCase):
                      "https://github.com/aurora-silicon/some-private-repo/pull/3"):
             self.assertTrue(public_check.scan(text, {"Some-Tester"}), text)
 
+    def test_finds_values_of_one_mac(self):
+        for text in ("GPU ADT DVFS S1: main=338 MHz core=611 mV SRAM=removed", "S1: cluster 2 SRAM=777 mV",
+                     "opp-microvolt = <611000 612000>;", "opp-microvolt-sram = <0 777000>;",
+                     "voltage-states5 = 0011", "perf-states: 0x00000001", "apple,core-leak-coef = <0x44bbb000>;"):
+            self.assertTrue(public_check.unit_values(text), text)
+
+    def test_lets_clocks_and_removed_values_pass(self):
+        for text in ("GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=removed SRAM=removed", "opp-microvolt-sram = <0 0>;",
+                     "voltage-states5 = zeroes(0xa0)", "opp-microvolt-sram present for all 13 OPPs", "voltage_now=4397000 uV"):
+            self.assertEqual(public_check.unit_values(text), [], text)
+
     def test_lets_facts_pass(self):
         for text in ("Mac17,5, A3404, board id 0x64", "Winbond W25Q16 (id ef6515)", "evidence/j700/20261218-sweep.md", "kernel b06c27f1b913",
                      "https://updates.cdn-apple.com/x/D3417F21-41BD-4DDF-9135-FA5A129AF6AF/a.ipsw", "RTL8127APA", "/arm-io/spi2"):

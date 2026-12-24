@@ -183,13 +183,13 @@ aurora-g16 292400000.gpu: T6030: power acknowledged, version=0x7031100 counts=0x
 aurora-g16 292400000.gpu: T6030: 18 cores enabled
 aurora-g16 292400000.gpu: G16: UAT leaf self-check passed (9 classes)
 aurora-g16 292400000.gpu: GPU ADT DVFS: 14 source states -> 9 firmware rows (9-row layout), top 1380 MHz
-aurora-g16 292400000.gpu: GPU ADT DVFS S0: main=0 MHz auxiliary=0 MHz core=125 mV SRAM=810 mV
-aurora-g16 292400000.gpu: GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=650 mV SRAM=810 mV
-aurora-g16 292400000.gpu: GPU ADT DVFS S2: main=618 MHz auxiliary=618 MHz core=690 mV SRAM=810 mV
-aurora-g16 292400000.gpu: GPU ADT DVFS S3: main=796 MHz auxiliary=796 MHz core=710 mV SRAM=810 mV
-aurora-g16 292400000.gpu: GPU ADT DVFS S4: main=924 MHz auxiliary=832 MHz core=750 mV SRAM=810 mV
-aurora-g16 292400000.gpu: GPU ADT DVFS S5: main=1056 MHz auxiliary=952 MHz core=825 mV SRAM=825 mV
-aurora-g16 292400000.gpu: GPU ADT DVFS S6: main=1182 MHz auxiliary=1064 MHz core=875 mV SRAM=875 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S0: main=0 MHz auxiliary=0 MHz core=removed SRAM=removed
+aurora-g16 292400000.gpu: GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=removed SRAM=removed
+aurora-g16 292400000.gpu: GPU ADT DVFS S2: main=618 MHz auxiliary=618 MHz core=removed SRAM=removed
+aurora-g16 292400000.gpu: GPU ADT DVFS S3: main=796 MHz auxiliary=796 MHz core=removed SRAM=removed
+aurora-g16 292400000.gpu: GPU ADT DVFS S4: main=924 MHz auxiliary=832 MHz core=removed SRAM=removed
+aurora-g16 292400000.gpu: GPU ADT DVFS S5: main=1056 MHz auxiliary=952 MHz core=removed SRAM=removed
+aurora-g16 292400000.gpu: GPU ADT DVFS S6: main=1182 MHz auxiliary=1064 MHz core=removed SRAM=removed
 === 3. #5441/#5465 PMP-REPORT + #5455/#5496 APPLE-SIO (AES + AUDIO) ===
 apple-pmp-report 3503c0000.pmp-report: memory floor 0x2004000200000000: waiting for the PMP before admission
 apple-pmp-report 3503c0000.pmp-report: T6030 PMP handed over: requests 0x10380; starting it now
