@@ -30,6 +30,7 @@ starts:
   - {board: j616c, version: m4-max-16c40g, state: working, who: outside tester, src: evidence/j616c/20261207-linux-4918-gpu-sleep.md, note: 40 GPU cores}
   - {board: j575c, version: null, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/1498'}
   - {board: j813, version: m5-10c8g, state: working, who: outside tester, kernel: 9017509234a5, src: evidence/j813/20261216-rtb1-90175092-suite.log, note: '8 of 10 GPU cores, linux#6538'}
+  - {board: j813, version: m5-10c10g, state: working, who: outside tester, kernel: ea9febb17d1c, src: evidence/j813/20261225-ea9febb1-validation-sweep.md, note: '10 of 10 GPU cores (G17G C0, rev 0x20), 24 GB RAM'}
   - {board: k114s, version: m5-pro-18c20g, state: working, who: ours, kernel: dae46dda, src: evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md, note: 18 CPU and 20 GPU cores}
   - {board: k114s, version: m5-pro-15c16g, state: working, who: outside tester, kernel: a98b1c0a849e, src: 'https://github.com/aurora-silicon/linux/pull/6848', note: 15 CPU cores; the report doesn't mention the GPU}
   - {board: j714s, version: m5-pro-18c20g, state: working, who: team, kernel: 9017509234a5, src: evidence/j714s/rtb1-90175092.txt, note: '18 CPU cores; 20 GPU cores, mesa#1427'}

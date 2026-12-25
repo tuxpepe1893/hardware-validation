@@ -91,6 +91,7 @@ seen:
   - {board: j775d, part: nor-c88317, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/3099'}
   - {board: j813, part: nor-ef6517, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/2817'}
   - {board: j813, part: ssd-ap0512z, who: outside tester, src: 'https://github.com/aurora-silicon/Glass/pull/12'}
+  - {board: j813, part: ssd-ap1024z, who: outside tester, src: evidence/j813/20261225-ea9febb1-validation-sweep.md}
   - {board: j813, part: imx958-2224_01, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/7159'}
   - {board: j815, part: imx958-2226_02, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/2194'}
   - {board: j873g, part: nor-ef6514, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/3441'}

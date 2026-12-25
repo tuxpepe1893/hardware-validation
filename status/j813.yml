@@ -13,18 +13,22 @@ features:
       and idle park with 0 errors.'
     state: working
   av1:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
-    note: avd (/dev/video15) via GStreamer v4l2slav1dec decodes 15/15 640x480 AV1
-      frames (46.51 dB PSNR).
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: avd (/dev/video16) via GStreamer v4l2slav1dec decodes 15/15 640x480@30 AV1
+      frames (54.00 dB PSNR); 0 faults.
     state: working
   battery:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: macsmc-battery 100% (Full, 7 cycles), macsmc-ac online.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: macsmc-battery 81% Not charging (charge_control_end_threshold=80), 73 cycles,
+      12.601 V; macsmc-ac online=1.
     state: working
   bench-cpu:
     aura: 1.0.0b21.3-ga50b4a4c
@@ -86,13 +90,14 @@ features:
       on stop.'
     state: working
   camera:
-    aura: 1.0.0b19-g4d795572
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
-    kernel: e89765077333
-    note: apple-isp (/dev/video0 MacBook Air Camera) captures live frames cleanly
-      via v4l2-ctl --stream-mmap.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: apple-isp /dev/video0 (MacBook Air Camera, 1280x720/1440x1080 up to 60 fps
+      NV12) captured 30/30 frames; /dev/video1 (Desk View Camera, 1920x1440 up to
+      30 fps NV12) captured 15/15 frames via v4l2-ctl --stream-mmap=4.
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b21.3-ga50b4a4c
@@ -107,53 +112,51 @@ features:
       (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.'
     state: working
   center-stage:
-    aura: 1.0.0b21.3-ga50b4a4c
-    by: sithglan
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md
-    issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 7.3.0-10-aurora
-    note: 'Sys fw 27.2; Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9
-      on sensor:imx958-uw (7.3.0-17): PipeWire camera.framing.supported=true (zoom
-      1.0-3.0x across 6 discrete NV12 modes); hands-on eyes-on live 1280x720@30 Wayland
-      preview with camera.framing=true and auto-zoom confirmed smooth face tracking
-      and framing (0 ISP/ANE faults). Partial: Desk View not yet tested (/dev/video0
-      only).'
-    state: partial
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'aurora-camera-denoise(-framing) 0.1.0-18 on sensor:imx958-uw: PipeWire
+      camera.framing.supported=true (zoom 1.0-3.0x); MacBook Air Camera (/dev/video0,
+      10 NV12 formats) with camera.framing=true,zoom=0.0 captured 30/30 1280x720@30
+      and 15/15 1920x1080@30 real frames (ANE H17 low-light active); Desk View Camera
+      (/dev/video1) captured 30/30 1920x1440@30 real frames (124416000 B); 0 ISP/ANE
+      faults.'
+    state: working
   cpu-info:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
-    kernel: e89765077333
-    note: 'lscpu + cpufreq: 6 E-cores (300-2964 MHz) + 4 P-cores (300-4464 MHz), 10/10
-      online.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'Apple M5, 10/10 CPUs online: 6 E-cores (300-2964 MHz) + 4 P-cores (300-4464
+      MHz).'
     state: working
   cpufreq:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
-    kernel: e89765077333
-    note: 'schedutil active on 10/10 CPUs: policy0 P-cluster 300-4464 MHz, policy1
-      E-cluster 300-2964 MHz.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'schedutil active on 10/10 CPUs: policy0 (0 7 8 9) 300-4464 MHz, policy1
+      (1-6) 300-2964 MHz.'
     state: working
   cpuidle:
-    aura: 1.0.0b19-g4d795572
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
-    kernel: e89765077333
-    note: apple_idle active with WFI state0/state1 residency (2.32M entries, 61.3s
-      on cpu0).
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: WFI state0 (809 entries) and state1 (297651 entries) active on cpu0.
     state: working
   crypto-aes:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
-    kernel: e89765077333
-    note: ctr/cbc/ecb-aes-apple-sio hardware AES drivers selftest passed in /proc/crypto.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: ctr/cbc/ecb-aes-apple-sio (priority 150) selftest passed in /proc/crypto.
     state: working
   deep-sleep:
     aura: 1.0.0b21-g500e5111
@@ -177,13 +180,13 @@ features:
       found); Settings Device Security panel verified offscreen on Xvfb.'
     state: working
   display:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 3 DCP devices (fw 27.2.0), card1-eDP-1 2560x1664@60.0
-      Hz active, apple-panel-bl 140/500 after 3x deep sleep.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: card1-eDP-1 2560x1664 connected (DP-1/DP-2 disconnected); apple-panel-bl
+      write/readback/restore 99 -> 149 -> 99 (max 500).
     state: working
   ext-display:
     aura: 1.0.0b21.3-ga50b4a4c
@@ -196,14 +199,14 @@ features:
       clean picture.
     state: working
   gpu:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: aurora (/dev/dri/renderD128, G17G C0, 12 OPP states
-      338-1578 MHz); Borealis VK 1.4.363 + GL 4.6 / GLES 3.2 + gles-compute smoke
-      PASS after 3x deep sleep.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'drm_aurora / Borealis Mesa 27.0.0-devel (git-6e98bc6c87) on Apple M5 (G17G
+      C0, 0x8142, rev 0x20, 10/10 cores enabled): Vulkan 1.4.370, GL 4.6, GLES 3.2,
+      agx_stats valid (pstate 12, 1578 MHz reached), 0 GPU faults.'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
@@ -245,24 +248,23 @@ features:
       interactively (haptic click strength not separately tuned).
     state: working
   jpeg:
-    aura: 1.0.0b20-gfaaeed17
-    by: sithglan
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/pull/6225
-    kernel: 79bf2c2b6f62
-    note: Both apple-jpeg engines (301000000/301060000.jpeg) encode and decode cleanly
-      (16/16 decode matrix bit-identical across both engines, Y/U/V max_diff <= 1,
-      PSNR 64.8-70.0 dB, 4:2:0/4:2:2/4:4:4/greyscale + cross-format + odd sizes up
-      to 4K; GStreamer v4l2jpegenc -> v4l2jpegdec 30-frame 1080p NV12 round-trip and
-      6-frame dynamic resolution change PASS; negative controls cleanly rejected).
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: Both apple-jpeg engines (301000000/301060000.jpeg, /dev/video12->13 & /dev/video14->15,
+      HWREV 0x110010) 1920x1080 NV12 -> JPEG (77578 B, valid SOI/EOI, yuvj420p) ->
+      NV12 (V4L2_EVENT_SOURCE_CHANGE 1920x1088 stride-aligned, unpadded 3110400 B,
+      41.44 dB PSNR); both engines bit-identical on enc and dec; 0 faults.
     state: working
   kbd-backlight:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
-    kernel: e89765077333
-    note: kbd_backlight sysfs write 0 -> 64 -> 0 verified (max 255).
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: kbd_backlight sysfs write/readback/restore 127 -> 64 -> 127 (max 255).
     state: working
   magsafe:
     aura: 1.0.0b21.3-ga50b4a4c
@@ -303,32 +305,30 @@ features:
       physical mem deep sleep (0 dmesg faults).'
     state: working
   nfc:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log
-    kernel: 7.3.0-10-aurora
-    note: 'FW 27.2; apple-stockholm 0-09: NCI 1.0 controller, manufacturer 0x04, firmware
-      41010160, 0 RF interfaces; parked off cleanly.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'apple-stockholm 0-09: NCI 1.0 controller, manufacturer 0x04, firmware 45010160,
+      0 RF interfaces; parked off.'
     state: working
   notch:
-    aura: 1.0.0b20-gfaaeed17
-    by: sithglan
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-notch-shown.md
-    kernel: 7.3.0-10-aurora
-    note: 'Stub 27.2: apple-dcp detects 64 px notch in both hidden (2560x1600@60,
-      evidence/j813/20261209-board-rows.log) and shown mode (Detected display with
-      notch of 64 pixel (shown) on stock 7.3.0-10-aurora default boot).'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: apple-dcp 286e00000.dcp detects 64 px notch (shown); sysfs notch=shown,
+      notch_rows=64, safe_area 0 64 2560 1600, cutout 1125 0 310 58 0 20 9 9.
     state: working
   nvme:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: APPLE SSD AP0512Z fw 241.40.4 live (3 namespaces, 25.9
-      C).'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'APPLE SSD AP1024Z fw 241.60.3 (3 namespaces: 931.8G, 3M, 128M; 30 C).'
     state: working
   nvram:
     aura: 1.0.0b20-gfaaeed17
@@ -341,29 +341,32 @@ features:
       VariableNotFound with all 38 original vars intact.'
     state: working
   perf-pmu:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
-    kernel: e89765077333
-    note: apple_t8142_pmu counts cycles (501,444) and instructions (908,405) via perf
-      stat.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: perf stat -e cycles,instructions -- true counts 1,210,247 cycles and 957,845
+      instructions.
     state: working
   power-profiles:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log
-    kernel: e89765077333
-    note: apple-clpc platform-profile-0 live switched balanced -> low-power -> performance
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: apple-clpc platform-profile-0 switched balanced -> low-power -> performance
       -> balanced with exact readback.
     state: working
   prores:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
-    note: apple-prores (/dev/video13) encodes 1920x1080 NV16 -> 302263 B icpf ProRes
-      frame; apple-prores-decode (/dev/video14) decodes back to 4177920 B NV16 with
-      MSE=0.000.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: apple-prores (3a1000000.prores, id 0x40018, /dev/video10->11) 1920x1080
+      NV16 -> PRES (280638 B, icpf) -> NV16 (4147200 B, MSE 0.0071, 69.62 dB PSNR);
+      0 faults.
     state: working
   reboot:
     aura: 1.0.0b21-g500e5111
@@ -383,14 +386,14 @@ features:
     note: Suspend and resume work cleanly with audio on -56.
     state: working
   scaler:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261210-display-scaler.log
-    kernel: 312df2d12fd3
-    note: Stub 27.2; apple-scaler 305000000.scaler (MSR23, /dev/video16) via GStreamer
-      v4l2convert passes NV12 640x480 -> BGRA 1:1 (640x480), 2x downscale (320x240),
-      and upscale (1280x720) with non-zero output frames and 0 DART/scaler faults.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: apple-scaler (305000000.scaler, MSR23, /dev/video18) direct V4L2 M2M NV12
+      640x480 -> AR24 at 640x480 (1228800 B), 320x240 (307200 B), and 1280x720 (3686400
+      B), exact byte sizes and non-zero output; 0 faults.
     state: working
   secure-boot:
     aura: 1.0.0b23
@@ -409,31 +412,29 @@ features:
       & GRUB restored bit-for-bit (failed=0).'
     state: working
   sensors-aop:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 6 AOP IIO sensors live (als, accel, als-temp, gyro,
-      devmotion6, las) after 3x deep sleep.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: '6 AOP IIO sensors live with real readings: als, las, devmotion6, als-temp,
+      accel, gyro.'
     state: working
   sep:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: apple_sep bound (6 host state files), /dev/sep-bio
-      present, resumed cleanly across 3x deep sleep.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'SEP device nodes present: /dev/sep-{attest,bio,bio-rearm,key,pnon}.'
     state: working
   smc:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 14 hwmon devices, 62 temp channels (22.0-29.0 C), 44
-      power rails, fanless.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 14 hwmon devices, 66 temp channels (22.6-60.4 C), 44 power rails, fanless.
     state: working
   sme:
     aura: 1.0.0b21-g500e5111
@@ -446,13 +447,13 @@ features:
       11-suite PASS (41 pass, 0 fail).
     state: working
   speakers:
-    aura: 1.0.0b19
-    by: itspollo
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: apple_admac works without blacklist on -56 (linux#4256); aurora-speaker-upgrade
-      run passed all checks and speakerguardd v2 owns speakers.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: speakerguardd-v2 (1.0.0alpha.2-48) active; AppleJ813 Primary/Secondary playback
+      devices and PipeWire sinks (j813.miraeq, sgv2.voicing.j813) present.
     state: working
   stub-272:
     by: sithglan
@@ -510,35 +511,54 @@ features:
       domains (4 devices).'
     state: working
   usb-pd:
-    aura: 1.0.0b18-100-g99488019
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
-    kernel: e89765077333
-    note: tps6598x dual Type-C ports bound (port0/port1 + partners), source-psy online=1.
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: tps6598x-source-psy-3-08 online=1 (20 V), 3-0a/3-0c bound; sn201202x USB4/TB
+      routers bound (3-0a, 3-0c); port0 (+partner), port1, port2 present.
     state: working
   video:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
-    note: 'avd (/dev/video15) via GStreamer v4l2codecs decodes 30/30 640x480 frames:
-      H.264 v4l2slh264dec (43.65 dB PSNR), HEVC v4l2slh265dec (40.45 dB PSNR), VP9
-      v4l2slvp9dec (44.95 dB PSNR).'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'avd (/dev/video16) via GStreamer v4l2codecs decodes 30/30 640x480@30 frames:
+      H.264 v4l2slh264dec (43.82 dB PSNR), HEVC v4l2slh265dec (42.57 dB PSNR), VP9
+      v4l2slvp9dec (41.95 dB PSNR); vainfo reports H.264/HEVC/HEVC Main10/VP9/AV1
+      via libva-v4l2-request-avd 1.3.r11-31; 0 faults.'
     state: working
   video-enc:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
-    note: 'apple-ave (/dev/video12) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps):
-      H.264 h264_v4l2m2m (259505 B, 48.47 dB PSNR) and HEVC hevc_v4l2m2m (261561 B,
-      50.32 dB PSNR).'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'apple-ave (/dev/video17) encodes 30/30 640x480@30 NV12 (2 Mbps): h264_v4l2m2m
+      (259548 B, 48.47 dB PSNR), hevc_v4l2m2m (261726 B, 50.32 dB PSNR via AVD v4l2slh265dec;
+      frame 0 bit-identical across sw/vaapi/avd), hevc_vaapi (50.02 dB PSNR); 0 faults.'
     state: working
   wifi:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-rtb1-90175092-suite.log
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: apple_centauri wlp1s0f0 linked (2462 MHz, -55 dBm)
-      after 3x deep sleep.'
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: apple_centauri wlp1s0f0 (fw Rev 93.1.7 PrxB1 dF=0) linked on 5 GHz (5320
+      MHz, 160 MHz width, -41 dBm, HE-MCS 11 NSS 2, rx 2402.0 / tx 2401.9 MBit/s);
+      6 GHz verified separately.
+    state: working
+  wifi-6ghz:
+    aura: 1.0.0b23.2
+    by: EmilyTsum
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261225-ea9febb1-validation-sweep.md
+    kernel: ea9febb17d1c
+    note: 'apple_centauri wlp1s0f0 (fw Rev 93.1.7 PrxB1 dF=0) linked on 6 GHz (6295
+      MHz, -62 dBm, WPA3) with concurrent LE Audio 48_6_2 (20 s): ping 35/35 0% loss,
+      avg 6.76 ms (4.81-9.14 ms); see linux#7827#issuecomment-8057878176.'
     state: working
   wifi7:
     aura: 1.0.0b21-g500e5111

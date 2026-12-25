@@ -662,7 +662,7 @@
    "chip_name": "M2",
    "gpu_gen": "G14G",
    "validation": {
-    "working": 43,
+    "working": 45,
     "applicable": 51,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md"
    }
@@ -824,7 +824,7 @@
    "chip_name": "M2 Pro",
    "gpu_gen": "G14X",
    "validation": {
-    "working": 2,
+    "working": 27,
     "applicable": 69,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md"
    }
@@ -1271,7 +1271,7 @@
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
-    "working": 53,
+    "working": 54,
     "applicable": 64,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md"
    }
@@ -1868,7 +1868,7 @@
    "chip_name": "M4 Pro",
    "gpu_gen": "G16S",
    "validation": {
-    "working": 62,
+    "working": 64,
     "applicable": 75,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md"
    }
@@ -1921,7 +1921,7 @@
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
-    "working": 52,
+    "working": 53,
     "applicable": 66,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md"
    }
@@ -2030,7 +2030,7 @@
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
-    "working": 30,
+    "working": 31,
     "applicable": 66,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md"
    }
@@ -2487,7 +2487,7 @@
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
-    "working": 63,
+    "working": 65,
     "applicable": 80,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md"
    }
@@ -2541,7 +2541,7 @@
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
-    "working": 55,
+    "working": 57,
     "applicable": 70,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md"
    }
@@ -3228,7 +3228,7 @@
    "chip_name": "M6",
    "gpu_gen": "G18G",
    "validation": {
-    "working": 1,
+    "working": 23,
     "applicable": 78,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j804.md"
    }

@@ -38,6 +38,18 @@ features:
       desktop; LUKS passphrase on the built-in keyboard; systemctl --failed empty
       (system and user).'
     state: working
+  boot-kbd-internal:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/u-boot/pull/143#issuecomment-7875911497
+    kernel: 18caeca80831
+    note: '26.6.2 stub, Omarchy edge (tested 2026-12-19). Upstream U-Boot #143 at
+      110ff67d1357 (CI 2026.07-gefe852e7ec6b, babe88502d2c) one-shot aura-try warm
+      + cold PASS: built-in arrows move Limine boot menu selection, LUKS prompt works,
+      bootstage mtpkbd ready, mtp-live-v1, Linux adopted 3 retained buffers, keyboard/trackpad/Force
+      Click live with 0 MTP/DART errors. Packaged U-Boot roll pending #143 merge.'
+    state: working
   camera:
     aura: 1.0.0b23.1-2-gb7dfa1bc
     by: tuxpepe1893

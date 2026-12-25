@@ -1,14 +1,265 @@
 # Status for j414s. Edit with tools/hv set; history: git log -p status/j414s.yml
 features:
+  battery:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. macsmc-battery telemetry accurate and 75-80%
+      charge limit (auto-discharge) held across docked and battery use.
+    state: working
+  bluetooth:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. bluez 5.88 worked all day with Bluetooth earbuds
+      (audio) and Bluetooth peripherals (MX Master 3S, Keychron K3).
+    state: working
+  boot:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 kernel 7.3.0-86, OS fw 27.2, default cmdline with j414s DTB reached
+      KDE Plasma 6.8.4 Wayland cleanly across multiple boots; SELinux enforcing, 0
+      failed units.
+    state: working
+  cam-privacy-led:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Owner confirmed hardware camera privacy LED lit
+      during webcam capture.
+    state: working
+  camera:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. FaceTime HD Camera (platform:384000000.isp, /dev/video0)
+      with aurora-camera-denoise confirmed working by owner.
+    state: working
+  cpu-info:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: 'Fedora 45 -86, OS fw 27.2. lscpu and cpufreq policies report all 10 cores
+      across 3 clusters: 4x Blizzard-M2-Pro (912-2424 MHz) and 6x Avalanche-M2-Pro
+      (702-3504 MHz), 36 MiB L2.'
+    state: working
+  cpufreq:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. All 10 CPUs online under schedutil; 350 ms per-CPU
+      pinned sweep reached 2424 MHz on cpu0-3 (Blizzard) and 3504 MHz on cpu4-9 (Avalanche).
+    state: working
+  cpuidle:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. apple_idle with menu governor active; both WFI
+      (state0) and CPU PD (state1) accumulated residency across E- and P-clusters.
+    state: working
+  crypto-aes:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. /proc/crypto self-tests passed for ctr-aes-apple-sio,
+      cbc-aes-apple-sio, and ecb-aes-apple-sio (apple_aes).
+    state: working
+  display:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Internal eDP-1 ran at 3024x1964@120Hz (scale
+      2) with apple-panel-bl (max 500) and working brightness control.
+    state: working
+  ext-display:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Apple Studio Display 5K (DP-3, 5120x2880@60Hz,
+      10-bit) worked through full-day desktop use with USB hub and USB audio.
+    state: working
+  gpu:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Direct OpenGL 4.6 / GLES 3.2 and Borealis Vulkan
+      1.4.370 accelerated on Apple M2 Pro (G14S B1, Mesa 27.0.0-devel ede6b1ff5d);
+      peak GPU clocks not directly measured.
+    state: partial
+  hdr:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. KDE HDR toggle works on eDP-1 (HDR and Wide Color
+      Gamut enabled, Allow EDR unsupported); mini-LED dimming and luminance were not
+      metered.
+    state: partial
+  input:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Built-in Apple MTP keyboard, multi-touch trackpad,
+      and Force Click haptic actuator confirmed working by owner.
+    state: working
+  jpeg:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: 'Fedora 45 -86, OS fw 27.2. Apple JPEG engines (/dev/video11-14): v4l2jpegenc
+      -> v4l2jpegdec round-tripped 12 distinct 640x480 NV12 frames (SHA-256 verified).'
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. /sys/class/leds/kbd_backlight (max 255) and aurora-kbd-light
+      ambient/idle dimming confirmed by owner.
+    state: working
+  magsafe:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Owner confirmed MagSafe 3 charging and charge
+      LED working.
+    state: working
+  mics:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. speakerguardd-v2 provisioned 3-mic array sgv2.mic.j414
+      (48 kHz, blob v2, health 0) as default PipeWire source with raw array internal;
+      owner confirmed live capture.
+    state: working
+  notch:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. apple-dcp detected 74 px notch; aurora-control
+      notch off (3024x1890) and on (3024x1964) switched live and persisted.
+    state: working
+  nvme:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. APPLE SSD AP0512Z ran encrypted Btrfs across
+      reboots and s2idle; fio throughput, TRIM, and deep-sleep flush not benchmarked.
+    state: partial
+  reboot:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Multiple clean reboots verified; power-off and
+      watchdog fault tests not run separately.
+    state: partial
+  refresh:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. ProMotion modes 120/60/59.94/50/48/47.95 Hz exposed
+      on eDP-1; owner confirmed refresh-rate switching without DCP faults.
+    state: working
   s2idle:
-    aura: 7cdedb7f80c5
-    by: DjDeveloperr
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/linux/pull/3998#issuecomment-7368077411
-    kernel: 6a2ac7dbaf18
-    note: 2026-12-03 on 27.2. Five-second freeze and wake returned 0, Vulkan smoke
-      8/8 before and after, zero GPU, MMU or RTKit faults. PMU RTC registered as rtc0
-      on J414s per https://github.com/aurora-silicon/linux/pull/3933.
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Two s2idle suspend/resume cycles with Studio
+      Display attached (deep sleep vetoed by f01ac0000.cio) resumed cleanly with zero
+      GPU or RTKit faults.
+    state: working
+  scaler:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: 'Fedora 45 -86, OS fw 27.2. Apple scaler/CSC (/dev/video15): v4l2convert
+      scaled 12 distinct 640x480 NV12 frames to 320x240 BGRA (SHA-256 verified).'
+    state: working
+  sensors-aop:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Six AOP IIO devices registered; ALS (lux + color
+      temp), ALS temp, and lid angle returned live values, while accel, devmotion6,
+      and gyro returned ENODATA on direct sysfs reads.
+    state: partial
+  sep:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. apple_sep loaded with /dev/sep-{attest,bio,bio-rearm,key,pnon}
+      and Touch ID auth works; standalone TRNG and secure-storage tests not run.
+    state: partial
+  smc:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. macsmc_hwmon exposed 2 fans and 23 temp sensors;
+      AC adapter, lid switch, and power button worked; RTC wake not timed.
+    state: partial
+  speakers:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Manual aurora-speaker-upgrade switched AID14
+      to speakerguardd-v2 (macOS 26B123 tuning, 6 tas2764 amps); 5/5 silent pilots
+      passed with 0 xruns and +0.018/-0.102 dB voicing parity; owner heard playback
+      with external/BT audio excluded.
     state: working
   stub-272:
     aura: 7cdedb7f80c5
@@ -19,4 +270,59 @@ features:
     note: 2026-12-03 J414s test unit. Both system and OS firmware 27.2 per https://github.com/aurora-silicon/aura/pull/649.
       Matched DTB e889ef6ffd0e, G14S registered and Plasma reached the internal panel.
       Historical result for this unit.
+    state: working
+  tb-display-tunnel:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Apple Studio Display bound on thunderbolt 2-1
+      and routed 5120x2880@60Hz over Thunderbolt DP tunnel dpin0.
+    state: working
+  touchid-internal:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Built-in Touch ID (fprintd, libfprint-1.94.100,
+      /dev/sep-bio) worked for enrolment, unlock, sudo, and Polkit.
+    state: working
+  usb:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Thunderbolt domains 0-2 bound; Apple Studio Display
+      USB hub and USB audio worked through full-day use.
+    state: working
+  usb-pd:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. Four tps6598x controllers bound and Studio Display
+      USB-C/TB charging worked; per-port fast-charge wattage not separately measured.
+    state: partial
+  video:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: 'Fedora 45 -86, OS fw 27.2. GStreamer 1.28.10 on avd (/dev/video10): v4l2slh264dec,
+      v4l2slh265dec, and v4l2slvp9dec each decoded 12 distinct 640x480 NV12 frames
+      (SHA-256 verified).'
+    state: working
+  wifi:
+    aura: 1.0.0b23.1-1-g839d6986
+    by: bayasdev
+    date: '2026-12-22'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
+    kernel: 461837dc6091
+    note: Fedora 45 -86, OS fw 27.2. wld0 held a stable 5 GHz 160 MHz link across
+      full-day use (6 GHz untested).
     state: working

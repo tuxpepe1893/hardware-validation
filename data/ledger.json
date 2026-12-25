@@ -1786,7 +1786,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j473.md#validation",
-      "kernel": "b06c27f1b913"
+      "kernel": "8062547142f4"
      }
     }
    ],
@@ -3087,7 +3087,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j615.md#validation",
-      "kernel": "dae46dda"
+      "kernel": "80625471"
      }
     }
    ],
@@ -4264,7 +4264,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j616s.md#validation",
-      "kernel": "b06c27f1b913"
+      "kernel": "8062547142f4"
      }
     }
    ],
@@ -6075,7 +6075,11 @@
      "bandwidth_gbs": [153],
      "source": "https://support.apple.com/en-us/126320",
      "start": {
-      "state": "untested"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "ea9febb17d1c",
+      "src": "evidence/j813/20261225-ea9febb1-validation-sweep.md",
+      "note": "10 of 10 GPU cores (G17G C0, rev 0x20), 24 GB RAM"
      }
     }
    ],
@@ -6096,6 +6100,14 @@
        {
         "who": "outside tester",
         "src": "https://github.com/aurora-silicon/Glass/pull/12"
+       }
+      ]
+     },
+     "ssd-ap1024z": {
+      "seen": [
+       {
+        "who": "outside tester",
+        "src": "evidence/j813/20261225-ea9febb1-validation-sweep.md"
        }
       ]
      }
@@ -7642,8 +7654,9 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/148300",
      "start": {
-      "state": "partial",
-      "src": "Boards/j804.md#validation"
+      "state": "working",
+      "src": "Boards/j804.md#validation",
+      "kernel": "1ce5def3908e"
      }
     }
    ],

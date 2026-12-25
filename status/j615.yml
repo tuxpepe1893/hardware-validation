@@ -1,96 +1,61 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-short.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      one-shot ND=3 PASS: glmark2 12792/12813/12773 -> 12745, COMPUTE-HEAVY 4/4, 3/3
-      deep sleeps (0 refused, 2/2 GPUOK across sleep with 5-6s R135 stall) + 2/2 s2idle,
-      39/40 gw pings, H.264/HEVC 600/600 bit-exact, SEP/BT/Wi-Fi/ANE/NVMe/USB/SMC
-      clean, SPLATS=0, failed=0.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   av1:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   battery:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   bench-cpu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: Beta 4 7.4.0-aurora9 (dae46dda) Geekbench 6.7.1 CPU PASS (https://browser.geekbench.com/v6/cpu/19630045,
-      0 faults; Borealis Vulkan also PASS at compute/7024966).
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   bench-gpu:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md
-    kernel: dae46dda
-    note: '7.4.0-aurora9 (dae46dda, Mesa 27.0.0-devel git-ede6b1ff5d): Geekbench 6.7.1
-      Borealis Vulkan PASS (https://browser.geekbench.com/v6/compute/7024966) and
-      rusticl OpenCL PASS (https://browser.geekbench.com/v6/compute/7024991), 0 severe
-      faults.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   bluetooth:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   boot:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   boot-attestation:
-    aura: 1.0.0b23.1-1-g839d6986
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: ad6dc4f4
-    note: 'F45 7.3.0-88 (ad6dc4f4) + published b23.1 + U-Boot 2026.07-34: 6 boot measurements
-      (measurement@0..5) + /dev/sep-attest present; Stage 2 signature disabled pending
-      1TR Full Security policy.'
+    date: '2026-12-25'
+    evidence: evidence/j615/20261225-boot-attestation.md
+    note: '2026-12-25: saved-default (7.3.0-88 + b23.1) 4/4 DAK ECDSA PASS (1.114s/1.089s)
+      AND paired 8-stage enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1,
+      lockdown=integrity, 26 DMA+1 identity IOMMU) 4/4 DAK ECDSA ACCEPT (1.497s/1.078s)
+      + e5c-tamperctl dtb REJECT against golden enforcing CoRIM + advisory REJECT;
+      saved default stays advisory, no /dev/tpm0 or Apple dcrt'
     state: partial
   boot-kbd-internal:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   boot-kbd-usb:
     aura: dev-8785b07e4bf4
@@ -117,70 +82,45 @@ features:
     state: working
   camera:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   capture-privacy-overlay:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   cpu-info:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   cpufreq:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   cpuidle:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   crypto-aes:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   deep-sleep:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   desktop-smooth:
     aura: dev-8785b07e4bf4
@@ -196,24 +136,16 @@ features:
       tracked in linux#7914).'
     state: partial
   device-security:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   display:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   display-audio:
     aura: dev-8785b07e4bf4
@@ -252,23 +184,15 @@ features:
     state: partial
   gpu:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   gpu-rt-mesh:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -305,198 +229,129 @@ features:
     state: untested
   input:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   jpeg:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   kbd-backlight:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   magsafe:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   mic-lid-disconnect:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   mics:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md
-    kernel: dae46dda
-    note: '7.4.0-aurora9 (dae46dda, boot 71c555dd, matched DTB 57842faa397e0a10):
-      arecord -l exposes AppleJ615Mic hpai+lpai; 2.00 s PipeWire 48 kHz 2ch S16_LE
-      capture 384,000 B (184,156/192,000 non-zero, RMS 16701.65, in-memory stats only,
-      muted speakers), 0 severe faults.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   nfc:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   notch:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   nvme:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   nvram:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   perf-pmu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   power-profiles:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   prores:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   reboot:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   s2idle:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   scaler:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   secure-boot:
-    aura: 1.0.0b23.1-1-g839d6986
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-b231-88-live-check.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    aura: v1.0.0b23-15-gc106f72f
+    date: '2026-12-25'
+    evidence: evidence/j615/20261225-secure-boot.md
     kernel: ad6dc4f4
-    note: 'F45 7.3.0-88 (ad6dc4f4) + published b23.1 + U-Boot 2026.07-34: fwupdmgr
-      security shows UEFI vars Locked, SEP + Stage 1 hash Found, kernel Untainted;
-      Stage 2 signature/UEFI secure boot/Full Security disabled pending 1TR Full Security
-      enrollment.'
-    state: partial
+    note: '2026-12-25: 8-stage enforcing Secure Boot matrix PASS from live aura/stage2.bin
+      (e1-signed SecureBoot=1 lockdown=integrity sig_enforce=Y kexec=1 26 DMA+1 identity
+      IOMMU signed addon verified unsigned/stranger rejected 7/7 runtime refusals
+      + signed dummy.ko PASS; e2-unsigned/e3-stranger/e4-tampered-uki/e5-tampered-stage2
+      all refused & self-reverted 50-51s; e5c-tamperctl PASS; final-prod restored
+      byte-exact)'
+    state: working
   sensors-aop:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   sep:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   smc:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   speakers:
     aura: 1.0.0b23.1-1-g839d6986
@@ -510,13 +365,10 @@ features:
       verify mic pass (3 mics 48 kHz); muted, audible held by policy.'
     state: partial
   stub-272:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   tb-display-tunnel:
     aura: dev-8785b07e4bf4
@@ -531,13 +383,10 @@ features:
       because two cards saw the MSI.
     state: untested
   tb-p2p:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   touchid-external:
     aura: dev-8785b07e4bf4
@@ -551,42 +400,28 @@ features:
       physical finger.
     state: untested
   touchid-internal:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   touchid-lid-disable:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   usb:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   usb-pd:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -602,50 +437,31 @@ features:
     state: working
   video:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   video-enc:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   wake-on-lan:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working
   wifi:
     aura: 1.0.0b23.3
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-b233-pair.md
-    kernel: dae46dda
-    note: 'Beta 4 pair PASS (run-final.sh, PAIR OK): 7.4.0-aurora9 (dae46dda, matched
-      DTB 57842faa) + Stage 2 1.0.0b23.3 (c106f72f, 2dcf7e23) + Dec 22 U-Boot (gd1c688d19b53):
-      deep=5/5 (27-28s, 0 veto, 10/10 gw pings), gpu_across_sleep=4/4 (GPUOK, 0 stalls),
-      light=1/1, video=2/2 (H.264/HEVC 600/600 same_picture=YES), SPLATS=0, failed_units=0,
-      muted.'
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md
+    kernel: '80625471'
     state: working
   wifi-6ghz:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
-    date: '2026-12-23'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-full-sweep.md
-    kernel: dae46dda
-    note: 'Beta 4 7.4.0-aurora9 (dae46dda, t8122-j615.dtb 57842faa397e, without xe)
-      full sweep PASS: SEVERE_FAULTS=0, failed=0, Enforcing, muted.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-full-sweep.md
+    kernel: '80625471'
     state: working

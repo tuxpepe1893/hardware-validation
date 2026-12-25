@@ -8,12 +8,12 @@ Features that work on at least one Mac with that chip. Macs with the same chip s
 
 | Chip | Support | Works | Partly | Features |
 |---|---|---|---|---|
-| [M1](Series/M1.md) | `█████████░` 86% | 60 | 3 | 70 |
-| [M2](Series/M2.md) | `███████░░░` 74% | 55 | 7 | 74 |
-| [M3](Series/M3.md) | `████████░░` 81% | 61 | 6 | 75 |
-| [M4](Series/M4.md) | `█████████░` 87% | 67 | 6 | 77 |
+| [M1](Series/M1.md) | `█████████░` 86% | 60 | 4 | 70 |
+| [M2](Series/M2.md) | `████████░░` 84% | 62 | 3 | 74 |
+| [M3](Series/M3.md) | `████████░░` 83% | 62 | 5 | 75 |
+| [M4](Series/M4.md) | `█████████░` 88% | 68 | 5 | 77 |
 | [M5](Series/M5.md) | `█████████░` 90% | 74 | 3 | 82 |
-| [M6](Series/M6.md) | `██████░░░░` 59% | 47 | 2 | 79 |
+| [M6](Series/M6.md) | `██████░░░░` 62% | 49 | 5 | 79 |
 | [A18 Pro](Series/A18-Pro.md) | `████████░░` 82% | 47 | 8 | 57 |
 
 **Is your Mac missing results?** That means nobody has reported on that exact model yet, not that it doesn't work. We only mark what somebody has tested on the real machine. If you have one, [add your results](CONTRIBUTING.md), every report helps.
@@ -38,25 +38,25 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 
 | Series | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|---|
-| [M1](Series/M1.md) | 11 | `███░░░░░░░` 30% | 0/636 | 190 | 30 | 2 | 414 | 6 |
-| [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 12% | 0/725 | 89 | 15 | 1 | 620 | 1 |
-| [M3](Series/M3.md) | 12 | `██░░░░░░░░` 25% | 0/804 | 200 | 58 | 13 | 533 | 0 |
-| [M4](Series/M4.md) | 12 | `████░░░░░░` 37% | 0/797 | 297 | 51 | 4 | 445 | 1 |
-| [M5](Series/M5.md) | 14 | `███░░░░░░░` 32% | 0/1039 | 330 | 51 | 8 | 650 | 0 |
-| [M6](Series/M6.md) | 3 | `██░░░░░░░░` 23% | 0/201 | 47 | 4 | 2 | 148 | 1 |
+| [M1](Series/M1.md) | 11 | `███░░░░░░░` 30% | 0/636 | 190 | 31 | 1 | 414 | 6 |
+| [M2](Series/M2.md) | 12 | `██░░░░░░░░` 16% | 0/725 | 116 | 22 | 1 | 586 | 1 |
+| [M3](Series/M3.md) | 12 | `██░░░░░░░░` 25% | 0/804 | 201 | 57 | 13 | 533 | 0 |
+| [M4](Series/M4.md) | 12 | `████░░░░░░` 38% | 0/797 | 301 | 48 | 4 | 444 | 1 |
+| [M5](Series/M5.md) | 14 | `███░░░░░░░` 32% | 0/1039 | 334 | 48 | 8 | 649 | 0 |
+| [M6](Series/M6.md) | 3 | `███░░░░░░░` 34% | 0/201 | 69 | 11 | 9 | 112 | 1 |
 | [A18 Pro](Series/A18-Pro.md) | 1 | `████████░░` 82% | 0/57 | 47 | 8 | 0 | 2 | 0 |
 | [DTK](Series/DTK.md) | 1 | `░░░░░░░░░░` 0% | 0/0 | 0 | 0 | 0 | 0 | 0 |
-| **All** | 66 | `███░░░░░░░` 28% | 0/4259 | 1200 | 217 | 30 | 2812 | 9 |
+| **All** | 66 | `███░░░░░░░` 30% | 0/4259 | 1258 | 225 | 36 | 2740 | 9 |
 
 ### By product
 
 | Platform | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|---|
-| [MacBook Air](Platform/MacBook-Air.md) | 9 | `██████░░░░` 62% | 0/579 | 360 | 47 | 3 | 169 | 0 |
-| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `██░░░░░░░░` 24% | 0/2323 | 559 | 143 | 23 | 1598 | 5 |
+| [MacBook Air](Platform/MacBook-Air.md) | 9 | `██████░░░░` 63% | 0/579 | 365 | 44 | 3 | 167 | 0 |
+| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `███░░░░░░░` 26% | 0/2323 | 610 | 155 | 29 | 1529 | 5 |
 | [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `████████░░` 82% | 0/57 | 47 | 8 | 0 | 2 | 0 |
 | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0/406 | 0 | 0 | 0 | 406 | 0 |
-| [Mac mini](Platform/Mac-mini.md) | 7 | `████░░░░░░` 44% | 0/384 | 169 | 13 | 4 | 198 | 4 |
+| [Mac mini](Platform/Mac-mini.md) | 7 | `████░░░░░░` 45% | 0/384 | 171 | 12 | 4 | 197 | 4 |
 | [Mac Studio](Platform/Mac-Studio.md) | 8 | `█░░░░░░░░░` 14% | 0/455 | 65 | 6 | 0 | 384 | 0 |
 | [Mac Pro](Platform/Mac-Pro.md) | 1 | `░░░░░░░░░░` 0% | 0/55 | 0 | 0 | 0 | 55 | 0 |
 | [Other](Platform/Other.md) | 1 | `░░░░░░░░░░` 0% | 0/0 | 0 | 0 | 0 | 0 | 0 |

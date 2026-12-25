@@ -1,55 +1,49 @@
 # Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
 features:
   ane:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   bench-cpu:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://browser.geekbench.com/v6/cpu/19612091
-    kernel: b06c27f1b913
-    note: Geekbench 6.7.1 CPU on F45 7.3.0-73 (rtb-1 b06c27f1) + aura 1.0.0b23
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://browser.geekbench.com/v6/cpu/19636259
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.3: Geekbench 6.7.1 CPU PASS,
+      SPLATS=0'
     state: working
   bench-gpu:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://browser.geekbench.com/v6/compute/7020293
-    kernel: b06c27f1b913
-    note: Geekbench 6.7.1 Vulkan (7020293) + OpenCL rusticl (7020297) on F45 7.3.0-73
-      (rtb-1 b06c27f1) + aura 1.0.0b23
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://browser.geekbench.com/v6/compute/7026793
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.3: Geekbench 6.7.1 Vulkan
+      (7026793) + OpenCL (7026796) PASS, SPLATS=0'
     state: working
   bluetooth:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: BCM4388
-      hci0 up pre-sleep and firmware reloaded cleanly after deep wake.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   boot:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1, fedora#905) + aura v1.0.0b23
-      (10cb6df53887) guarded one-shot boot (29c5e271): default cmdline, Enforcing,
-      0 failed units, 0 SME flags, 0 severe kernel faults, clean saved return.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   boot-attestation:
-    aura: dev-3924ed24 (aura#904 trial)
-    by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261217-boot-attestation-stage2-trial.md
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1
-    note: 'Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel,
-      t8112 DTB with sep-handoff-version 1): 12 endpoints, key store open, 16 and
-      32 byte challenges 4/4 signatures, sealed log match, tamper rejected, strict
-      offline verify PASS. Apple certificate chain unchecked. Saved boot restored.
-      Default attestation pending.'
+    kernel: 7.3.0-86
+    note: Saved-default (7.3.0-86 + b23.1) AND paired enforcing-boot (b23.3 e1-signed
+      + e5c-tamperctl) live remote SEP attestation PASS (0x8112/0x2f, 4/4 ECDSA, exact
+      DTB+U-Boot witnesses, e5c-tamperctl & advisory REJECT against enforcing CoRIM);
+      remains partial pending default enforce, /dev/tpm0, release keys, and dcrt.
     state: partial
   boot-kbd-usb:
     aura: dev-8785b07e4bf4
@@ -62,62 +56,60 @@ features:
       provides no paired keyboard registration or GRUB navigation result.
     state: untested
   cpu-info:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   cpufreq:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   cpuidle:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   crypto-aes:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   deep-sleep:
-    aura: 1.0.0b23
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261221-7163-classic.md
-    kernel: d23e7a96ca2f3dfab9335e76ae38c63fd64eecfe
-    note: 27.2. One rtc1 deep sleep on each of 48a30421 and d23e7a96. Same boot on
-      wake, 0 to 1 successes, zero failures and matching GL and Vulkan readbacks on
-      both.
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   desktop-smooth:
-    by: RyanTheTide
-    date: '2026-12-21'
-    note: 'Not measurable remotely on 2026-12-21: HDMI-A-1, DP-1 and DP-2 all disconnected
-      on the saved 7.3.0+ boot (DCP HPD 0 since boot), so no lit output for desktop-smooth
-      v2. Needs the external monitor powered and connected (hands); then run v2 control
-      + pointer.'
-    state: untested
+    aura: 1.0.0b23.1-1-g839d6986
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-desktop-smooth.md
+    kernel: 7.3.0-86.fc45.aurora.aarch64
+    note: 'Native GNOME 51.2 / Mutter 51.2 on lit HDMI-A-1 1920x1080@120 Hz via desktop-smooth
+      v2 (control + pointer): app_open 119.97-120.02 Hz (0 gaps), animation DCP 119.14-119.28
+      Hz (p50 8.333 ms, p99 8.351-8.693 ms), pointer motion 118.71 Hz (p50 8.333 ms,
+      p99 8.522 ms, 1000 reqs / 7.99 s), 0 DCP/GPU kernel warnings, Enforcing, FAILED=0'
+    state: working
   device-security:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   display-audio:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md
-    kernel: 735485e60c8c
-    note: 'Apple HDMI card 8: Jack on, PCM ELD populated (QG270 S3), PipeWire sink
-      QG270 S3, silent 3s /dev/zero pw-play + aplay rc=0, 0 DCP audio errors on promoted
-      EDGE 735485e6 12-15 BOARD-SYNC: 07adaadd: Apple HDMI card 8 and the HDMI1 PipeWire
-      sink present (Acer QG270 S3 on HDMI-A-1); ELD + silent-PCM row left to MAC-J473
-      (hands-free).'
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   egpu:
     aura: 1.0.0b19
@@ -132,22 +124,20 @@ features:
       TB device.'
     state: working
   ethernet:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: Broadcom
-      tg3 end0 link up at 1000 Mbps full duplex pre-sleep, post-s2idle, and post-deep.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   ext-display:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: native HDMI-A-1 (Acer QG270 S3) connected and
-      enabled 1920x1080 under an active Wayland session; both USB-C DP connectors
-      disconnected.'
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   ext-display-max:
     aura: dev-b8c198bdd3c1
@@ -159,13 +149,10 @@ features:
       with DPMS On before and after s2idle, DCP 2/2. Beta retest pending.
     state: working
   gpu:
-    aura: 1.0.0b23
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261221-7163-classic.md
-    kernel: d23e7a96ca2f3dfab9335e76ae38c63fd64eecfe
-    note: '27.2. J473 Tier 3 at #7163 matched 840 ordered outcomes on 48a30421. Both
-      boots completed 80/80 compute.light runs and reopened GL and Vulkan. Two slower
-      Vulkan depths remain in the separate 5bfad0df driver comparison.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -178,12 +165,14 @@ features:
       services); apple_sep ready with hdcp endpoint.'
     state: working
   hdmi-out:
-    aura: dev-8785b07e4bf4
-    by: MAC-J473
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: 07adaadd saved zero-reboot re-verify 2026-12-15
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   headphones:
     aura: dev-048369eb64c8
@@ -208,108 +197,107 @@ features:
     note: 'Mac mini: no built-in keyboard or trackpad'
     state: na
   jpeg:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   nfc:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   nvme:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   nvram:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2: mtd3=nvram, aurora-nvram
+      read rc=0 (36 vars), 20/20 quick20 deep sleeps, SPLATS=0'
     state: working
   perf-pmu:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   power-profiles:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   prores:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   reboot:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: clean one-shot
-      reboot into trial 29c5e271 and clean reboot back to saved 7.3.0+ (967771df,
-      boot_success=1, Enforcing, 0 failed).'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   s2idle:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: s2idle
-      x1 PASS (suspend_stats success 0->1, fail 0->0, rc=0), 0 kernel faults.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   scaler:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   secure-boot:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#secure-boot
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: 27.2 stub, saved default. Five measurements, policy off, unverified, UEFI
-      secure boot off. Enforcement pending.
-    state: partial
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-272-secure-boot-enforce.md
+    kernel: 461837dc6091
+    note: Full 8-stage Secure Boot enforce matrix PASS on 7.3.0-86 + Aura v1.0.0b23.3
+      (SecureBoot=1, lockdown=integrity, 25/25 DMA IOMMU, aurora.vendorfw bound, signed
+      addon verified, unsigned/stranger addons rejected, 7/7 runtime refusals + signed
+      dummy.ko PASS, e2/e3/e4/e5 self-reverted, e5c-tamperctl PASS, final-prod restored).
+      Production Stage 1/release keys remain tracked in aurora-platform#57.
+    state: working
   sep:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   smc:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   speakers:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261221-speakers-425-offline.md
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/425
-    kernel: 07adaadd88ab
-    note: '27.2, saved SGV2 0.75. The 12-18 release after 185 ms followed a speaker
-      PCM open failure (ENODEV) while the greeter held the display, as in #425. speakerguardd#436
-      (merged 12-20, not in 0.75) withholds grants on sink errors. Seat0 now belongs
-      to the active user with PCM access. Acoustic row pending a sound window.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora18-b233-full-sweep.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/415
+    kernel: 302ed355f062
+    note: 'Silent SGV2 selfcheck on 7.4.0-aurora18 + speakerguardd-v2 0.91 (Volume
+      0.01 [MUTED], zero audible playback): kernel, hardware (wiring 5429615c46b1b4c1
+      derived), and voicing (AID12 552cda3a079f, +0.111/-0.804 dB vs macOS 25G83)
+      pass; verify graph refused (speaker protection re-granted during 5 silent pilot
+      starts, 2 new grants). Audible verification held by night policy.'
     state: partial
   stub-272:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -322,47 +310,37 @@ features:
       with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md).'
     state: untested
   tb-p2p:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: thunderbolt0
-      carrier=1 and USB4 XDomain 0-1/0-1.0 active pre-sleep and re-linked cleanly
-      after deep wake.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   touchid-external:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-21'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261221-touchid-external-setprotocol.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/828
-    kernel: 07adaadd88ab
-    note: 'J473, stub 27.2, saved kernel (no keyboard Touch ID driver; linux#6313
-      still draft). Cause of the 12-16 identification failure on #6313: stock BlueZ
-      UHID never selected Report protocol. With bluez 5.88-1.aurora2 (fedora-aurora#836)
-      the keyboard 004C:029F accepts SET_PROTOCOL(Report) in 46 ms on reconnect, input
-      kept. Identification on a #6313 kernel with this BlueZ still to run (no finger
-      needed).'
+    issue: https://github.com/aurora-silicon/linux/issues/4426
+    kernel: 302ed355f062
+    note: 27.2 stub; BlueZ SET_PROTOCOL(Report) fix deployed (bluez-5.88-1.fc45.aurora3),
+      while kernel Magic Keyboard Touch ID driver (linux#6313) remains draft.
     state: broken
   usb:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   usb-a:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
-    kernel: b06c27f1b913
-    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: ASMedia
-      USB-A 3/3 attached devices (2109:2817, 2109:0817, 090c:1000) enumerated pre-sleep
-      and post-deep.'
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   usb-pd:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -378,32 +356,38 @@ features:
       TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device.'
     state: working
   video:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   video-enc:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working
   wake-on-lan:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.2
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b232-lit-hdmi.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.2 (c4de841f) + U-Boot ge42101402032
+      lit HDMI-A-1 1920x1080@120: 2/2 boots (start + restart), 3/3 Mutter DPMS off/on,
+      3/3 rtc1 deep sleep + 2/2 WoL deep wake + 2/2 s2idle, card 8 HDMI audio, vkcube
+      wayland-0 + gpubench-vk PASS, 0 linux#8153 -110 timeouts, 0 splats'
     state: working
   wifi:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
+    note: '7.4.0-aurora21 (8062547142f4) + aura 1.0.0b23.3: wld0 scan PASS (nmcli
+      23 BSS, iw scan flush 17 BSS, 54 6GHz ch), SPLATS=0'
     state: working
   wifi-6ghz:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261225-linux-7.4-aurora21-b233.md
+    kernel: 8062547142f4
     state: working

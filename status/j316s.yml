@@ -50,16 +50,15 @@ features:
       failed units. Headless, two DCP property errors.
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-status.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: Stub 27.2. Saved install lacks /dev/sep-attest, TPM devices and a TCG event
-      log. No fresh quote possible. Prior b23 trial had five measurements and /dev/sep-attest.
-      Strict verification remains required.
-    state: broken
+    date: '2026-12-25'
+    evidence: evidence/j316s/20261225-boot-attestation.md
+    note: '2026-12-25: saved-default (7.3.0-89 + b23.1) M1 3/3 PASS (1.173s/0.902s)
+      AND paired enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1, lockdown=integrity,
+      28 DMA IOMMU) M1 3/3 cold-start SEP ACCEPT (1.101s/0.890s) + e5c-tamperctl dtb
+      REJECT against golden enforcing CoRIM + advisory REJECT + strict 4/4 aaBlob
+      REJECT preserved; stays partial pending M1 verifier policy, enforcing default,
+      /dev/tpm0, and Apple dcrt'
+    state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
@@ -399,15 +398,16 @@ features:
       evidence/j316s/20261207-sdcard.log).'
     state: working
   secure-boot:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-status.md
+    aura: 1.0.0b23.3
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-272-secure-boot-enforce.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: Stub 27.2. Saved Linux has three boot measurements. SecureBoot 0, SetupMode
-      1, lockdown none and module signature enforcement N. Strict enforcement remains
-      open.
+    kernel: 97e6863748ac
+    note: Full 8-stage Secure Boot enforce matrix PASS on 7.3.0-89 + Aura v1.0.0b23.3
+      (SecureBoot=1, lockdown=integrity, 28/28 DMA IOMMU, aurora.vendorfw bound, signed
+      addon verified, unsigned/stranger addons rejected, 7/7 runtime refusals + signed
+      dummy.ko PASS, e2/e3/e4/e5 self-reverted, e5c-tamperctl PASS, final-prod restored);
+      kept partial pending M1 aaBlob policy (matching j274/j313).
     state: partial
   sensors-aop:
     aura: 1.0.0b23
