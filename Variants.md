@@ -121,7 +121,7 @@ T8122 · 3 nm · G15G GPU · 1 video encode and 1 ProRes engine · [more](Chips.
 | 8 (4P+4E) | 8 | [MacBook Air (13-inch, M3, 2024)](Boards/j613.md#versions-of-this-mac) `j613` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ❔ the model has started, this version wasn't recorded |
 | 8 (4P+4E) | 8 | [iMac (24-inch, 2x USB-C, M3, 2023)](Boards/j433.md#versions-of-this-mac) `j433` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1 TB | Ethernet none or 1 Gb | ⬜ no start recorded |
 | 8 (4P+4E) | 10 | [MacBook Air (13-inch, M3, 2024)](Boards/j613.md#versions-of-this-mac) `j613` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (outside tester)](https://github.com/aurora-silicon/aura/pull/5) |
-| 8 (4P+4E) | 10 | [MacBook Air (15-inch, M3, 2024)](Boards/j615.md#versions-of-this-mac) `j615` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (kernel `80625471`)](Boards/j615.md#validation) |
+| 8 (4P+4E) | 10 | [MacBook Air (15-inch, M3, 2024)](Boards/j615.md#versions-of-this-mac) `j615` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (kernel `de3d42b7`)](Boards/j615.md#validation) |
 | 8 (4P+4E) | 10 | [MacBook Pro (14-inch, M3, 2023)](Boards/j504.md#versions-of-this-mac) `j504` | 8, 16, 24 GB | 100 GB/s | 512 GB, 1, 2 TB |  | ✅ [started (outside tester, kernel `7.3.0.aurora`)](https://github.com/aurora-silicon/linux/pull/524) |
 | 8 (4P+4E) | 10 | [iMac (24-inch, 4x USB-C, M3, 2023)](Boards/j434.md#versions-of-this-mac) `j434` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ⬜ no start recorded |
 
