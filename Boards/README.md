@@ -19,7 +19,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j375d`](j375d.md) | Mac Studio M1 Ultra | [M1 Ultra](../Chips.md#m1-ultra) | [G13X](../GPUs.md#g13x) AGX2, 48/64 cores |  | [0/52 working](../Series/M1.md) |
 | [`j456`](j456.md) | iMac 24", 4× USB-C M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 23.5" 4480x2520 60 Hz | [0/53 working](../Series/M1.md) |
 | [`j457`](j457.md) | iMac 24", 2× USB-C M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 23.5" 4480x2520 60 Hz | [0/53 working](../Series/M1.md) |
-| [`j413`](j413.md) | MacBook Air 13" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/61 on pin (54 stale)](../Series/M2.md) |
+| [`j413`](j413.md) | MacBook Air 13" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/61 on pin (55 stale)](../Series/M2.md) |
 | [`j473`](j473.md) | Mac mini M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores |  | [0/51 on pin (45 stale)](../Series/M2.md) |
 | [`j415`](j415.md) | MacBook Air 15" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/61 working](../Series/M2.md) |
 | [`j493`](j493.md) | MacBook Pro 13" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 13.3" 2560x1600 60 Hz | [0/60 working](../Series/M2.md) |

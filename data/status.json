@@ -5581,14 +5581,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 54,
-    "partial": 2,
+    "working": 55,
+    "partial": 1,
     "broken": 1,
     "untested": 4,
     "na": 0,
     "applicable": 61,
     "working_on_pin": 0,
-    "stale_working": 54
+    "stale_working": 55
    },
    "features": {
     "boot": {
@@ -6005,15 +6005,14 @@
      "matches_pin": false
     },
     "ane": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#ane",
-     "date": "2026-12-21",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261221-ane-4532-pcore.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4532",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261221-ane-4532-pcore.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "ANE works until the first deep sleep (fresh boot 60/60 ane_base power-ons <=63 us). After one deep sleep, with no ANE use needed, ane_base takes 0.1-10 ms whenever every P core is in CPU PD and quarantines the ANE past 5 ms (27th wake). It stays fast with a P core awake or P-core CPU PD off. Clearing the P cluster UP_DONE latch at wake did not fix it (one-shot 2026-12-21). Cause open in linux#4532.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261227-ane-9d430902.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261227-ane-9d430902.md",
+     "kernel": "9d4309020f44",
+     "aura": "1.0.0b23.2",
+     "note": "27.2 stub, main 9d4309020f44 (includes linux#8626 fix for linux#4532): H14 ANE (/dev/accel/accel0, ABI 3) passed 70/70 E-core-pinned fp16 add compute runs (512/512 exact) across 10 consecutive committed deep sleeps (boot object resumes 0->10, 8-core CPU load before cycles 3/6/9) plus post-deep s2idle; 40/40 post-10-deep-sleep soak wakes had ps_ane_base (0xc018) ramps 2.0-57.0 us (0 >100 us) with P-core CPU PD active, 0 timeouts, 0 quarantine errors.",
      "matches_pin": false
     },
     "video": {
