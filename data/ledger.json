@@ -6944,17 +6944,48 @@
      "note": "Apple's page doesn't tie the 48 and 64 GB options to a core count.",
      "source": "https://support.apple.com/en-us/128108",
      "start": {
-      "state": "partial",
+      "state": "working",
       "who": "outside tester",
-      "src": "https://github.com/aurora-silicon/linux/pull/5733",
-      "note": "18 CPU cores"
+      "kernel": "31bdeb4573cd",
+      "src": "evidence/j873s/20261227-j873s-validation.md",
+      "note": "18 CPU and 20 GPU cores (G17S B1), 64 GB RAM"
      }
     }
    ],
    "parts": {
-    "nvram_flash": {},
-    "internal_storage": {},
-    "memory_maker": {},
+    "nvram_flash": {
+     "nor-c88317": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "src": "evidence/j873s/20261227-j873s-validation.md"
+       }
+      ]
+     }
+    },
+    "internal_storage": {
+     "ssd-ap1024z": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "src": "evidence/j873s/20261227-j873s-validation.md"
+       }
+      ]
+     }
+    },
+    "memory_maker": {
+     "memory-samsung": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "src": "evidence/j873s/20261227-j873s-validation.md"
+       }
+      ]
+     }
+    },
     "wifi_bluetooth": {
      "n1": {
       "count": 1
@@ -6988,6 +7019,15 @@
     "ethernet": {
      "aqc-family": {
       "count": 1
+     },
+     "rtl8127a": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "src": "evidence/j873s/20261227-j873s-validation.md"
+       }
+      ]
      }
     },
     "nfc": {

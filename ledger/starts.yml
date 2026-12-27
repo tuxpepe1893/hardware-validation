@@ -41,7 +41,7 @@ starts:
   - {board: j714c, version: m5-max-18c32g, state: working, who: outside tester, kernel: 1ce5def3908e, src: evidence/j714c/20261226-arch-100.md, note: 32 of 40 GPU cores}
   - {board: j714c, version: null, state: partial, who: outside tester, src: evidence/j714c/20261211-headphone-and-sd-reader.md}
   - {board: j716c, version: m5-max-18c40g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5126', note: 40 of 40 GPU cores}
-  - {board: j873s, version: m5-pro-18c20g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5733', note: 18 CPU cores}
+  - {board: j873s, version: m5-pro-18c20g, state: working, who: outside tester, kernel: 31bdeb4573cd, src: evidence/j873s/20261227-j873s-validation.md, note: '18 CPU and 20 GPU cores (G17S B1), 64 GB RAM'}
   - {board: j775c, version: m5-max-18c40g, state: working, who: outside tester, src: 'https://github.com/aurora-silicon/mesa/pull/1279', note: 40 GPU cores}
   - {board: j775c, version: null, state: working, who: outside tester, kernel: 9a170f847fc0, src: 'https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448'}
   - {board: j775d, version: m5-ultra-30c64g, state: partial, who: outside tester, kernel: bcbb6346cc04, src: evidence/j775d/20261206-checks.log, note: 30 CPU cores}

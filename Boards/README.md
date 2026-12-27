@@ -50,7 +50,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j773g`](j773g.md) | Mac mini M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores |  | [0/55 on pin (40 stale)](../Series/M4.md) |
 | [`j623`](j623.md) | iMac 24" M4 (2 ports) | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 24" 4480x2520 60 Hz | [0/60 working](../Series/M4.md) |
 | [`j624`](j624.md) | iMac 24" M4 (4 ports) | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 24" 4480x2520 60 Hz | [0/60 working](../Series/M4.md) |
-| [`j614s`](j614s.md) | MacBook Pro 14" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 14.2" 3024x1964 120 Hz | [0/75 on pin (26 stale)](../Series/M4.md) |
+| [`j614s`](j614s.md) | MacBook Pro 14" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 14.2" 3024x1964 120 Hz | [0/75 on pin (31 stale)](../Series/M4.md) |
 | [`j773s`](j773s.md) | Mac mini M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores |  | [0/57 working](../Series/M4.md) |
 | [`j614c`](j614c.md) | MacBook Pro 14" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 14.2" 3024x1964 120 Hz | [0/75 on pin (48 stale)](../Series/M4.md) |
 | [`j616c`](j616c.md) | MacBook Pro 16" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 16.2" 3456x2234 120 Hz | [0/75 on pin (40 stale)](../Series/M4.md) |
@@ -63,7 +63,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j714c`](j714c.md) | MacBook Pro 14" M5 Max | [M5 Max](../Chips.md#m5-max) | [G17C](../GPUs.md#g17c) AGX3C, 32/40 cores | 14.2" 120 Hz | [0/79 on pin (36 stale)](../Series/M5.md) |
 | [`j716s`](j716s.md) | MacBook Pro 16" M5 Pro | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 16.2" 3456x2234 120 Hz | [0/79 working](../Series/M5.md) |
 | [`j716c`](j716c.md) | MacBook Pro 16" M5 Max | [M5 Max](../Chips.md#m5-max) | [G17C](../GPUs.md#g17c) AGX3C, 32/40 cores | 16.2" 120 Hz | [0/79 working](../Series/M5.md) |
-| [`j873s`](j873s.md) | Mac mini M5 Pro | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores |  | [0/61 working](../Series/M5.md) |
+| [`j873s`](j873s.md) | Mac mini M5 Pro | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores |  | [0/60 on pin (47 stale)](../Series/M5.md) |
 | [`j775c`](j775c.md) | Mac Studio M5 Max | [M5 Max](../Chips.md#m5-max) | [G17C](../GPUs.md#g17c) AGX3C, 32/40 cores |  | [0/63 on pin (33 stale)](../Series/M5.md) |
 | [`j775d`](j775d.md) | Mac Studio M5 Ultra | [M5 Ultra](../Chips.md#m5-ultra) | [G17D](../GPUs.md#g17d) AGX3C, 64/80 cores |  | [0/63 on pin (32 stale)](../Series/M5.md) |
 | [`k114c`](k114c.md) | MacBook Pro 14" M5 Max (OLED) | [M5 Max](../Chips.md#m5-max) | [G17C](../GPUs.md#g17c) AGX3C, 32/40 cores | 14.2" 3024x1986 120 Hz | [0/80 working](../Series/M5.md) |

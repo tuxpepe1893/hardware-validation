@@ -58,7 +58,7 @@ jobs:
             index.html
 
   record:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'aurora-silicon/hardware-validation'
     needs: audit
     runs-on: ubuntu-latest
     permissions:

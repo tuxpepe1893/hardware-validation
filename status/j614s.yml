@@ -18,6 +18,29 @@ features:
     note: stub 26.6.2. macsmc-battery telemetry live and AC online; end threshold
       80 stopped charging at 97% (Not charging), restore 100 resumed Charging.
     state: working
+  bench-cpu:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://browser.geekbench.com/v6/cpu/19643406
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Geekbench 6.7.1: SC 3686 / MC 19194. Idle desktop after
+      2.5 min, 65 W USB-C charger, balanced profile. macOS 27.3.1 on the same Mac,
+      Geekbench 6: SC 3876 / MC 21258 (https://browser.geekbench.com/v6/cpu/19645036),
+      so Linux is 95 % single and 90 % multi.'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://browser.geekbench.com/v6/compute/7028916
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Vulkan 130567 (evidence). OpenCL (rusticl, 16 compute
+      units) 43730: https://browser.geekbench.com/v6/compute/7028918. Idle desktop,
+      65 W USB-C charger. macOS 27.3.1 on the same Mac, Geekbench 6: Metal 102424
+      (https://browser.geekbench.com/v6/compute/7029374) and OpenCL 62095 (https://browser.geekbench.com/v6/compute/7029377),
+      so Linux OpenCL is 70 %; Vulkan and Metal are not comparable.'
+    state: working
   bluetooth:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
@@ -48,33 +71,36 @@ features:
       guarantee.
     state: working
   camera:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: stub 26.6.2. /dev/video0 NV12 1920x1080 capture OK; after 1.5 s warm-up
-      frame non-blank (YAVG 132.7, YMIN 3, YMAX 255, 78 KB JPEG); dmesg notes no ispane
-      afpp ANE endpoint/MLVNR.
-    state: working
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#camera
+    issue: https://github.com/aurora-silicon/linux/issues/8785
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. No /dev/video0, no video source in PipeWire, apple-isp
+      not bound and no isp node in the live device tree (only the ISP firmware reserved-memory
+      regions); never worked on this install, works in macOS on this unit. Another
+      J614s worked on the Fedora kernel 84734bd09c79 with aura 1.0.0b20 and stub 26.6.2.
+    state: broken
   cpu-info:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. cpu-x --dump + lscpu: 12/12 CPUs online (8P 1260-4512 MHz,
-      4E 1020-2592 MHz), Apple M4 Pro J614s, 24 GiB.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#cpu-identification-cpu-info
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. lscpu + cpufreq policies (CPU-X is not packaged for aarch64):
+      12/12 CPUs online (8P 1260-4512 MHz, 4E 1020-2592 MHz), Apple M4 Pro, 48 GB
+      (12 CPU / 16 GPU unit).'
     state: working
   cpufreq:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. apple-cpufreq schedutil 3 policies: 8P max 4512 MHz + 4E max
-      2592 MHz; single-core 4512 MHz, all-core burst 4512 then sustained ~2616/2592
-      MHz for 90 s.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#cpu-frequency-scaling
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. apple-cpufreq schedutil, 3 policies: with 12 busy loops
+      P cores held 4512 MHz and E cores 2592 MHz for 35 s; back to 1260 MHz (P) /
+      1788 MHz (E) 5 s after.'
     state: working
   cpuidle:
     aura: 1.0.0b20-gfaaeed17
@@ -86,42 +112,51 @@ features:
       1 us; only clock-gated idle states.'
     state: partial
   deep-sleep:
-    by: DjDeveloperr
-    date: '2026-12-03'
-    issue: https://github.com/aurora-silicon/linux/pull/4158
-    note: 'node disabled; 26.6.2 test of the bare node reset the Mac, #4158 carries
-      the rest of the J616s wiring'
-    state: broken
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#deep-sleep-results
+    issue: https://github.com/aurora-silicon/linux/issues/8782
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. rtcwake -d rtc1 -m mem -s 20 sleeps and wakes cleanly
+      (NVMe, SD, Wi-Fi, display back); lid close suspends and lid open wakes, one
+      sleep of 7 h 47 min. Gap: with a Bluetooth device connected, deep suspends wake
+      at once with wifibt (2 of 4 and 8 of 8 in the logged runs, plus a 15-cycle PowerDevil
+      loop overnight), 0 of 15 cycles with no device connected; linux#8782. No USB4
+      partner tested.'
+    state: partial
   display:
-    aura: 1.0.0b17
-    by: e-fu
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150
-    kernel: 844781f1
-    note: 'Receipt 2026-11-30: internal panel at 120 Hz under Plasma Wayland, unaffected
-      by a USB-C display unplug/replug. kernel-aurora 7.3.0-47 = 844781f1.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#internal-display
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. Internal panel at 3024x1890@120 under Plasma Wayland as
+      a secondary display; backlight apple-panel-bl 116 -> 300 -> 116 of 600 through
+      logind, readback matched and the tester saw the panel get brighter.
     state: working
   ext-display:
-    aura: 1.0.0b17
-    by: e-fu
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150
-    issue: https://github.com/aurora-silicon/linux/issues/6159
-    kernel: 844781f1
-    note: 'Receipt 2026-11-30: USB-C DP alt mode 3840x2160@60, unplug and replug restores
-      4K60, no LogicalQueue refusals or GPU errors in that cycle. Partial: J614s external-display
-      bugs linux#6159 (hard hang on modeset with lid closed) and linux#3314 are still
-      open.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#clamshell-and-dock
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. HDMI port (Lenovo P27q-20, 2560x1440): connect, 3 hot-plugs,
+      mode switches, 3 deep sleeps, lid close/open, clamshell (lid closed, awake,
+      3 min 39 s) and one reboot with a login while the lid was closed all worked
+      without a hang (linux#6159 is closed; that report was a race, so one pass is
+      not proof). The same monitor through a USB-C dock (DP alt mode to HDMI) worked
+      after one retry with DPTX link faults. Earlier USB-C DP alt receipt: https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150'
+    state: working
   gpu:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. Apple M4 Pro (G16S B1), Mesa 26.3.0-devel git-73256d5c5e:
-      GL 4.6 + GLES 3.2 accelerated, Vulkan 1.4.363 Borealis enumerates rayQuery/meshShader;
-      glmark2 800x600 score 5746.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#gpu
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. G16S B1 16 cores, Mesa 27.0.0-devel git-6e98bc6c87: GL
+      4.6 + GLES 3.2 accelerated, Vulkan 1.4.370 Borealis, OpenCL via rusticl; Geekbench
+      GPU Vulkan 130567 and OpenCL 43730 ran on it. GPU clocks not measured.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b23.2
@@ -133,6 +168,18 @@ features:
       matches a CPU calculation for 1.3M rays, task+mesh shader output exact for 1.3M
       pixels, 0 wrong. Ray tracing pipeline exposed but not tested; no CTS.'
     state: working
+  hdmi-out:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#hdmi-output
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Lenovo P27q-20 on the HDMI port: native 2560x1440@59.95
+      on connect; switched to 1920x1080, 1280x720 and back; 3 unplug/replug cycles
+      at the monitor end, picture back each time. Logs audiosrv close failed -110
+      on each unplug and DCP firmware EDT/pmu read messages on each mode switch, no
+      hang. 4K/high refresh not testable on this display.'
+    state: working
   headphones:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
@@ -142,14 +189,25 @@ features:
     note: stub 26.6.2. 3.5 mm jack detect switches on plug, PipeWire default sink
       -> Headphones, tone audible, clean route back to speakers on unplug.
     state: working
+  input:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#input-observation-by-the-person-at-the-machine
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Internal keyboard and trackpad work, also after deep
+      sleep and lid close/open. Force Touch: click sound plus a second click on a
+      harder press; multi-finger gestures work (observed by the tester, nothing measured).'
+    state: working
   kbd-backlight:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#keyboard-backlight
-    kernel: 84734bd09c79
-    note: stub 26.6.2. apple::kbd_backlight range 0-255; brightness set to 255 via
-      sysfs, readback 255, keys visibly lit (user observed).
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#keyboard-backlight
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. apple::kbd_backlight range 0-255: set 255 through logind,
+      readback 255; the tester saw the effect when changing the brightness with the
+      desktop controls.'
     state: working
   magsafe:
     aura: 1.0.0b20-gfaaeed17
@@ -162,36 +220,39 @@ features:
       observed.'
     state: partial
   mics:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. Default source sgv2.mic.j614 (AppleJ614HPAI v2 graph) captures:
-      near-field 440 Hz tone peaks jump ~-40 to -33.7/-34.6/-16.4 dB at sec 6-8; LP
-      not exposed in PipeWire (raw ALSA still lists lpai).'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#microphones
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Default source sgv2.mic.j614 records: room -60.9 dBFS
+      rms, voice -26 to -34 dBFS rms over 7 s. Low-power mic not checked.'
     state: working
   notch:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: stub 26.6.2. 74 px notch shown on 3024x1964 panel (kscreen geometry 1779x1156
-      at scale 1.7, full panel); desktop safe area below camera housing not visually
-      verified.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#internal-display
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. Default mode is 3024x1890 so the desktop ends below the
+      notch; the 3024x1964 mode of the older receipt is not offered. Per the tester,
+      fullscreen and moved windows use the top of the desktop; the strip beside the
+      notch is not used.
     state: partial
   nvme:
     aura: 1.0.0b23.2
-    by: ulaas
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-nvme.md
-    kernel: 1ce5def3908e21552866975449f133e45f7e7183
-    note: 'Stub 27.2. APPLE SSD AP2048Z fw 241.60.3, Btrfs over dm-crypt: 256 MiB
-      direct write/read SHA-256 match; 4 GiB sequential dd (3 runs) write 2.6-2.9
-      GB/s, read 4.7-4.9 GB/s; TRIM reaches the SSD through dm-crypt; no errors logged.
-      Flush across sleep not tested.'
-    state: partial
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#nvme-storage
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. 512 GB SSD (AP0512Z): O_DIRECT fio 4 GiB QD32 write 3810
+      MiB/s, read 5713 MiB/s; 4 KiB randread QD64 232k IOPS; fstrim trimmed 16.9 GiB;
+      256 MiB file intact (page cache dropped) after 7 deep + 3 s2idle cycles, which
+      closes the flush-across-sleep gap. Cmdline has nvme_apple.flush_interval=0 from
+      the NixOS config. Earlier receipt by ulaas on the same kernel (2 TB AP2048Z,
+      Btrfs over dm-crypt, SHA-256 match, dd write 2.6-2.9 GB/s, read 4.7-4.9 GB/s,
+      TRIM through dm-crypt): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-nvme.md'
+    state: working
   nvram:
     aura: 1.0.0b17
     by: e-fu
@@ -203,13 +264,14 @@ features:
       not exercised.'
     state: partial
   perf-pmu:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-performance-counters
-    kernel: 84734bd09c79
-    note: stub 26.6.2. apple_t6040_pmu registered; perf stat counted cycles/instructions/branches/branch-misses
-      on P (cpu0) and E (cpu1) cores for the same workload (user-space only, perf_event_paranoid=2).
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#cpu-performance-counters
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. apple_t6040_pmu registered; perf stat counted cycles,
+      instructions, branches and branch-misses on cpu0 (P) and cpu1 (E) for the same
+      workload (user space only, perf_event_paranoid=2).
     state: working
   power-profiles:
     aura: 1.0.0b23.2
@@ -222,16 +284,37 @@ features:
       and performance 4512 MHz, 28-29 W. Restored to balanced. Battery and GPU load
       not tested.'
     state: working
-  refresh:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. eDP-1 3024x1964: 120 -> 60 -> 120 Hz switch clean, panel active
-      each time, no DCP crash/DRM error; other ProMotion rates advertised but not
-      switched.'
+  reboot:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#reboot
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Reboot twice (one with the login while the lid was closed)
+      and poweroff from the desktop: clean shutdown each time, hardware watchdog handed
+      over (kernel logs watchdog did not stop), no reset, booted again on the same
+      kernel. The watchdog resetting a hung machine was not exercised.'
     state: working
+  refresh:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#internal-display
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Internal panel 3024x1890: 120 -> 60 -> 120 Hz switched
+      with kscreen-doctor, connector stayed connected/enabled, brief flicker at the
+      switch, no kernel error.'
+    state: working
+  s2idle:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#s2idle-results
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. rtcwake -m freeze -s 20: 3 cycles slept the full 20.6-21.1
+      s, Wi-Fi and NVMe intact. One earlier cycle returned in under 1 s with no logged
+      wake source (1 of 4). Display, SD card and USB4 partner after resume not tested.'
+    state: partial
   scaler:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
@@ -243,23 +326,25 @@ features:
     state: working
   sdcard:
     aura: 1.0.0b23.2
-    by: ulaas
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-sdcard.md
-    kernel: 1ce5def3908e21552866975449f133e45f7e7183
-    note: Stub 27.2. GL9755, 239 GiB SDXC exFAT at SDR104; 256 MiB direct write/read
-      SHA-256 match (31.4/46.3 MB/s); one remove/reinsert re-enumerated at SDR104
-      on the first try, no errors logged. I/O after reinsert and after sleep not tested.
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#sd-card-across-sleep
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. 15 GB SD card: 64 MiB file written, intact after each
+      of 3 deep sleeps (page cache dropped), still mounted, no mmc errors. Earlier
+      receipt by ulaas on the same kernel (GL9755, 239 GiB SDXC at SDR104, 256 MiB
+      read/write SHA-256 match, remove/reinsert at SDR104): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-sdcard.md
+      . I/O after reinsert not tested.'
     state: working
   sensors-aop:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#aop-sensors
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. All 6 AOP IIO devices present: ALS ~458 lux, colour temp ~5370
-      K, lid angle 113 deg (~1.97 rad), accel Z ~-9.70 m/s^2 at rest (gravity), gyro
-      near zero at 50 Hz; als-temp ~26.8 C and devmotion6 quaternion present.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#aop-sensors
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. All 6 AOP IIO devices present: ALS 34.6 lux / 4007 K,
+      lid angle 128 deg, accelerometer magnitude 9.83 m/s^2 at rest, gyro near zero
+      at 50 Hz, als-temp 22.2 C; devmotion6 quaternion present (scale reads 0).'
     state: working
   sep:
     aura: 1.0.0b20-gfaaeed17
@@ -272,34 +357,41 @@ features:
       exercised via Touch ID enrol/match; secure storage not tested.
     state: partial
   smc:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#smc-fans-and-thermals
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. Fans on SMC auto policy: off below ~98 C die, minimum at 98.5
-      C, leave minimum at ~104 C, rising at 108 C (matches macOS curve, linux#579/#670);
-      sensors, AC online/offline on MagSafe replug and power key work; lid switch
-      and RTC wake not tested.'
-    state: partial
-  sme:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#sme
-    kernel: 84734bd09c79
-    note: stub 26.6.2. HWCAP2 SME and SME2 set; smstart/rdsvl/zero {za}/smstop executed
-      in a test program, streaming vector length 512 bits.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#wake-sources-second-boot-2026-12-27-0841-to-0847
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Lid close suspends and lid open wakes (3 of 3 plus a
+      7 h 47 min sleep); wake from deep sleep by power button (24 s of a 120 s alarm,
+      SMC wake record pwrbtn), by a key press and by the rtc1 alarm (macsmc-rtc rtc0
+      has no wake alarm). Sensors, fans on the SMC auto policy, AC adapter and power
+      key events from the earlier receipt by obonhector (kernel 84734bd09c79, linux#579/#670
+      curve): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#smc-fans-and-thermals'
     state: working
+  sme:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#arm-sme
+    issue: https://github.com/aurora-silicon/linux/pull/6775
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Off by default on this kernel (no sme in /proc/cpuinfo,
+      AT_HWCAP2 SME/SME2 clear, SYS_ID_AA64PFR1_EL1[27:24] forced to 0; the older
+      receipt on 84734bd09c79 had it on). With id_aa64pfr1.sme=2 on the command line:
+      sme and sme2 in cpuinfo and HWCAP2, SVL 64 bytes, smstart/rdsvl/zero za/smstop
+      test program exit 0, no crash in a desktop session.'
+    state: partial
   speakers:
-    aura: 1.0.0b18.r20261203-1
-    by: maralcbr
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261211-speakerguardd386-protected-playback.md
-    kernel: 7.3.0-labe2b8d904-e63b
-    note: 'Receipt 2026-12-11: speakerguardd v2 AID34 gate row (speakerguardd#386):
-      420 s protected-playback ladder plus supervisor kill failover PASS, 0 amp/TDM/DART
-      errors.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#speakers
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. 3 s 440 Hz tone to the MacBook Pro Speakers sink (sgv2.voicing.j614):
+      speakerguardd granted protection (report=ok), kernel logged Speaker protection
+      granted and withdrawn, the tester heard it clearly with no pops, cracks or distortion.
+      No ladder or long-run protection test.'
     state: working
   stub-272:
     aura: 1.0.0b23.2
@@ -311,16 +403,16 @@ features:
       (27.3 per adt-collection#20).
     state: working
   touchid-internal:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#touch-id
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. Built-in Touch ID: right index enrolled (5 stages) and fprintd-verify
-      matched; sudo authorised via pam_fprintd without a password; KDE lock screen
-      rejected a non-enrolled finger via the SEP and unlocked with the enrolled finger;
-      polkit prompts also via pam_fprintd.'
-    state: working
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#touch-id
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. Two fingers enrolled on the SEP sensor, fprintd-verify
+      returned verify-match; pam_fprintd is in the sudo stack but the journal does
+      not show whether sudo used it, lock screen not tried, no new enrolment on this
+      kernel.
+    state: partial
   video:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
@@ -342,11 +434,12 @@ features:
       frames, visually correct vs source); MCTF pre-filter not exercised.
     state: partial
   wifi:
-    aura: 1.0.0b17-g5a244b5b
-    by: e-fu
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/aurora-installer/issues/286
-    kernel: 844781f1
-    note: 'Receipt 2026-11-30: BCM4388 at 5 GHz / 80 MHz on the Nightly install. kernel-aurora
-      7.3.0-47 = 844781f1 per linux#3619.'
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#wi-fi
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. BCM4388 on 5 GHz (5260 MHz, 80 MHz, VHT-MCS 9, 2 streams,
+      780 Mbit/s, -47 dBm); reassociates within 7 s after every deep sleep resume.
+      6 GHz not tested.
     state: working

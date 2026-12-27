@@ -216,3 +216,7 @@ seen:
   - {board: j873g, part: rtl8127a, who: outside tester, src: evidence/j873g/20261209-board-rows.log}
   - {board: j775d, part: rtl8127a, who: outside tester, src: evidence/j775d/20261207-wol.log}
   - {board: j714c, part: ssd-ap2048z, who: outside tester, src: evidence/j714c/20261225-fedora45-94.md}
+  - {board: j873s, part: nor-c88317, version: m5-pro-18c20g, who: outside tester, src: evidence/j873s/20261227-j873s-validation.md}
+  - {board: j873s, part: ssd-ap1024z, version: m5-pro-18c20g, who: outside tester, src: evidence/j873s/20261227-j873s-validation.md}
+  - {board: j873s, part: memory-samsung, version: m5-pro-18c20g, who: outside tester, src: evidence/j873s/20261227-j873s-validation.md}
+  - {board: j873s, part: rtl8127a, version: m5-pro-18c20g, who: outside tester, src: evidence/j873s/20261227-j873s-validation.md}

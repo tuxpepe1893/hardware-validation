@@ -1,0 +1,447 @@
+# Status for j873s. Edit with tools/hv set; history: git log -p status/j873s.yml
+features:
+  ane:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'H17 ANE (/dev/accel/accel0, ABI 3, fw 27.2): 10-frame h17-320x240 inference
+      at 0.64 ms p50 after s2idle, 0 faults.'
+    state: working
+  av1:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'AVD hw 40020 via v4l2slav1dec (640x480, 15 frames, 0 faults): AV1 47.94
+      dB PSNR PASS.'
+    state: working
+  bench-cpu:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://browser.geekbench.com/v6/cpu/19644907
+    kernel: 31bdeb4573cd
+    note: Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS (18 cores, 32/32 workloads,
+      0 failed units).
+    state: working
+  bench-gpu:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://browser.geekbench.com/v6/compute/7029337
+    kernel: 31bdeb4573cd
+    note: 'Geekbench 6.7.1 Preview GPU on Apple M5 Pro (G17S B1): 8/8 Vulkan (compute/7029337)
+      and 8/8 OpenCL rusticl (https://browser.geekbench.com/v6/compute/7029339), 0
+      GPU faults.'
+    state: working
+  bluetooth:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: hci0 (Apple N1 BT 6.0 btcentauri_t6050) UP RUNNING, discovers nearby LE
+      devices.
+    state: working
+  boot:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Debian Testing boots to Sway Wayland in 12.393 s with 0 failed units; sys
+      fw 27.2, mBoot-20457.41.3.
+    state: working
+  boot-attestation:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 31bdeb4573cd
+    note: Read-only live /dev/sep-attest challenges (32B 0.435 s, 16B 0.420 s) PASS
+      (chip 0x6050, AONSecurity 0x0800002f, nonce/TBPM/ECDSA/5-event locked AURMBL01
+      and dtb/U-Boot SHA-384 witnesses match); partial fleet-wide until default-enforcing
+      Secure Boot + Apple dcrt + CoRIM (aurora-platform#57).
+    state: partial
+  boot-kbd-usb:
+    aura: 1.0.0b23-130-g41789925 / U-Boot 0a3f6ab86666
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Interactive USB keyboard in GRUB verified on both front VL822 hub and rear
+      USB-C port (u-boot#178), followed by clean Linux boot.
+    state: working
+  cpu-info:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'lscpu + cpufreq: 18/18 cores online (2x6 M-cores 300-4380 MHz, 6 P-cores
+      300-4608 MHz).'
+    state: working
+  cpufreq:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: All 3 clusters scale to max under load (policy0/6 4380 MHz, policy12 4608
+      MHz) and idle down to 300 MHz.
+    state: working
+  cpuidle:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Deep idle state1 active across all clusters (>117 s residency).
+    state: working
+  crypto-aes:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: apple-aes SIO ctr/cbc/ecb selftests pass; AF_ALG cbc(aes)-256 roundtrip
+      1698.4 MB/s PASS.
+    state: working
+  device-security:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: fwupd 2.1.10-1+aurora2 fwupdmgr security reports all Aurora Apple HSI attributes
+      cleanly.
+    state: working
+  display-audio:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/linux/pull/8596
+    kernel: 31bdeb4573cd
+    note: HDMI/DP audio (plughw:8,0) verified before and after s2idle (linux#8596).
+    state: working
+  ethernet:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: end0 (Realtek RTL8127A 10 GbE, r8169) active 1000Mb/s Full link.
+    state: working
+  ext-display:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Simultaneous USB-C DP-1 (1920x1080@120, Dell U2424H) and HDMI-A-1 (1920x1200@100,
+      Dell P2425E).
+    state: working
+  ext-display-max:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: All 3 simultaneous external displays (2x USB-C + 1x HDMI, Apple max) lit
+      up cleanly.
+    state: working
+  gpu:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'Apple M5 Pro (G17S B1, 20 cores): OpenGL 4.6 / ES 3.2, Vulkan 1.4.370,
+      OpenCL rusticl on Mesa 27.0.0-devel Borealis.'
+    state: working
+  gpu-neural:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'Live Vulkan VK_KHR_cooperative_matrix (29 modes): 16x16x16 fp16*fp16+fp32
+      coopMatMulAdd 256/256 bit-exact PASS, 0 GPU faults.'
+    state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Live Vulkan VK_KHR_ray_query BLAS/TLAS hit (t=1.0000) & miss PASS + VK_EXT_mesh_shader
+      16x16 render 256/256 RGBA PASS, 0 GPU faults.
+    state: working
+  hdcp:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: HDMI-A-1 (dcp@2b2e00000) Content Protection reaches Enabled (2) with HDCP
+      Type 0 (encrypted, type 0 repeater) and tears down cleanly.
+    state: working
+  hdmi-cec:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/linux/pull/8781
+    kernel: 5d0fa6f9c801
+    note: With linux#8781 (apple,hdmi-cec;), /dev/cec0 registers on 2b2e00000.dcp,
+      reads phys_addr 1.0.0.0, allocates LA 4, and transmits cleanly; live ACK with
+      a CEC TV untested.
+    state: partial
+  hdmi-out:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/aura/pull/1099
+    kernel: 31bdeb4573cd
+    note: Stage 2 Aura/GRUB 1920x1080 HDMI framebuffer (aura#1099) with clean apple-drm
+      handoff to 1920x1200@100.
+    state: working
+  headphones:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 3.5 mm headphone jack (CS42L84) live ear-check PASS.
+    state: working
+  input:
+    by: sithglan
+    date: '2026-12-27'
+    note: Desktop Mac mini has no built-in keyboard or trackpad.
+    state: na
+  jpeg:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'Dual JPEG engines (HWREV 0x110010): both encode bit-identical 640x480 NV12->JPEG
+      and decode back cleanly (0 faults).'
+    state: working
+  mte:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Userspace PROT_MTE irg/stg write/read PASS and sync tag mismatch SIGSEGV
+      SEGV_MTESERR PASS.
+    state: working
+  nfc:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: apple-stockholm NCI 1.0 controller (manufacturer 0x04, fw 45010160) probed
+      and parked off.
+    state: working
+  nvme:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'APPLE SSD AP1024Z (FW 241.60.3): 1.8 GB/s direct write, 11.0 GB/s direct
+      read, 256 MiB SHA-256 bit-exact PASS, discard enabled.'
+    state: working
+  nvram:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: aurora-nvram read reads NVRAM variables from mtd3 (GD25UF64E) cleanly.
+    state: working
+  perf-pmu:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Hardware cycles and instructions counters verified via perf_event_open on
+      all 3 clusters (cpu0, cpu6, cpu12).
+    state: working
+  power-profiles:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: powerprofilesctl switches cleanly across power-saver, balanced, and performance.
+    state: working
+  prores:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'ProRes codec (id 0x40018): 640x480 NV16->PRES (icpf) encode and decode
+      PASS (0 faults).'
+    state: working
+  reboot:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Multiple clean reboots and /dev/watchdog0 present.
+    state: working
+  s2idle:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Multiple rtcwake -d rtc1 -m mem cycles PASS with audio, ANE, WoL, and TB4
+      NVMe verified across wake.
+    state: working
+  scaler:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'Dual MSR23 scalers (/dev/video18 & /dev/video19): 640x480 AR24->320x240
+      NV12 PASS (0 faults).'
+    state: working
+  secure-boot:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-272-secure-boot-enforce.md
+    kernel: 31bdeb4573cd
+    note: Full 8-stage Secure Boot enforce matrix PASS on 7.4.0-j873s-audio-usb+ (31bdeb4573cd)
+      + Aura v1.0.0b23-130-g41789925 (SecureBoot=1, SetupMode=0, lockdown=integrity,
+      uefi_secure_boot=enforcing, aurora.vendorfw bound, 36/36 DMA IOMMU, signed addon
+      verified, unsigned/stranger addons rejected, 7/7 runtime refusals + signed dummy.ko
+      PASS, e2/e3/e4/e5 self-reverted, e5c-tamperctl PASS, final-prod restored). Production
+      Stage 1/release keys remain tracked in aurora-platform#57.
+    state: working
+  sep:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: apple_sep ready in 416 ms (12 endpoints), /dev/hwrng TRNG reads, xART writes
+      enabled, trusted_key source applesep registered.
+    state: working
+  smc:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: macsmc_hwmon (234 temps, 1 fan 999 RPM, 3 power), macsmc_soc_die, rtc0/rtc1
+      wakealarm.
+    state: working
+  sme:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'With id_aa64pfr1.sme=2: SME2 detected (SVL 64 bytes), userspace SMSTART/RDSVL/FMOPA/SMSTOP
+      16/16 exact PASS.'
+    state: working
+  speakers:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/linux/pull/8596
+    kernel: 31bdeb4573cd
+    note: speakerguardd v2 (sgv2.voicing.j873) protected quiet/med/loud ladder + post-s2idle
+      re-qualification (Amp Fault 0) + live ear-check PASS (linux#8596).
+    state: working
+  stub-272:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: OS fw 27.2, Stage 1 1.0.0b23, Stage 2 1.0.0b23-130-g41789925.
+    state: working
+  tb-p2p:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'thunderbolt0 UP to peer Linux MacBook Air: 5/5 ICMP (0.24 ms), 15.85 Gbps
+      TCP.'
+    state: working
+  usb:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/linux/pull/7835
+    kernel: 31bdeb4573cd
+    note: Front VL822 USB-C hub (linux#7835) and rear USB-C/USB4 controllers verified.
+    state: working
+  usb-pd:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 3x rear sn201202x USB-C ports (port0..2) sourcing VBUS/VCONN and USB Power
+      Delivery.
+    state: working
+  usb4-pcie:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'USB4 40 Gbps (20 Gb/s x2) ASM2464PD -> Samsung 980 PRO 2TB (PCIe Gen4 x4):
+      2.6 GB/s read, bit-exact SHA-256 across s2idle.'
+    state: working
+  video:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'AVD hw 40020 via GStreamer v4l2codecs (640x480, 15 frames, 0 faults): H.264
+      46.63 dB, HEVC 45.39 dB, VP9 50.01 dB PSNR.'
+    state: working
+  video-enc:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: 'AVE fw 26B123 (/dev/video16): h264_v4l2m2m and hevc_v4l2m2m encode 640x480
+      NV12 cleanly (0 faults).'
+    state: working
+  wake-on-lan:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: Magic packet over RTL8127A (r8169) woke s2idle in 7 s (38 s before 45 s
+      RTC fallback), PCIe PME IRQ 141 incremented 1->2.
+    state: working
+  wifi:
+    aura: 1.0.0b23-130-g41789925
+    by: sithglan
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873s/20261227-j873s-validation.md
+    kernel: 31bdeb4573cd
+    note: wlp1s0f0 (Apple N1 apple_centauri_t6050) scans 2.4 GHz and 5 GHz SSIDs cleanly.
+    state: working

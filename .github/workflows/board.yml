@@ -20,7 +20,7 @@ jobs:
   render:
     # Many agents write status/*.yml at once; rendering here instead of in every writer keeps their
     # pushes conflict-free. The bot commit only touches generated pages.
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.repository == 'aurora-silicon/hardware-validation'
     needs: check
     runs-on: ubuntu-latest
     steps:
