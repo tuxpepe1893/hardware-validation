@@ -123,6 +123,16 @@ features:
       GL 4.6 + GLES 3.2 accelerated, Vulkan 1.4.363 Borealis enumerates rayQuery/meshShader;
       glmark2 800x600 score 5746.'
     state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-power-gpu-stub.md#ray-query-and-mesh-shaders
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: 'Stub 27.2. Mesa 27.0.0-devel git-6e98bc6c87 (Borealis), G16S B1: ray query
+      matches a CPU calculation for 1.3M rays, task+mesh shader output exact for 1.3M
+      pixels, 0 wrong. Ray tracing pipeline exposed but not tested; no CTS.'
+    state: working
   headphones:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
@@ -171,6 +181,17 @@ features:
       at scale 1.7, full panel); desktop safe area below camera housing not visually
       verified.
     state: partial
+  nvme:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-nvme.md
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: 'Stub 27.2. APPLE SSD AP2048Z fw 241.60.3, Btrfs over dm-crypt: 256 MiB
+      direct write/read SHA-256 match; 4 GiB sequential dd (3 runs) write 2.6-2.9
+      GB/s, read 4.7-4.9 GB/s; TRIM reaches the SSD through dm-crypt; no errors logged.
+      Flush across sleep not tested.'
+    state: partial
   nvram:
     aura: 1.0.0b17
     by: e-fu
@@ -190,6 +211,17 @@ features:
     note: stub 26.6.2. apple_t6040_pmu registered; perf stat counted cycles/instructions/branches/branch-misses
       on P (cpu0) and E (cpu1) cores for the same workload (user-space only, perf_event_paranoid=2).
     state: working
+  power-profiles:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-power-gpu-stub.md#power-profiles
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: 'Stub 27.2. apple-clpc low-power/balanced/performance switch with matching
+      readback. 14-thread load: power-saver 2616 MHz P cores, 16 W system; balanced
+      and performance 4512 MHz, 28-29 W. Restored to balanced. Battery and GPU load
+      not tested.'
+    state: working
   refresh:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector
@@ -208,6 +240,16 @@ features:
     kernel: 84734bd09c79
     note: stub 26.6.2. v4l2convert (apple-scaler) 1920x1080 NV12 -> 1280x720, output
       frame verified correct (dimensions 1280x720, image content correct).
+    state: working
+  sdcard:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-sdcard.md
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: Stub 27.2. GL9755, 239 GiB SDXC exFAT at SDR104; 256 MiB direct write/read
+      SHA-256 match (31.4/46.3 MB/s); one remove/reinsert re-enumerated at SDR104
+      on the first try, no errors logged. I/O after reinsert and after sleep not tested.
     state: working
   sensors-aop:
     aura: 1.0.0b20-gfaaeed17
@@ -258,6 +300,15 @@ features:
     note: 'Receipt 2026-12-11: speakerguardd v2 AID34 gate row (speakerguardd#386):
       420 s protected-playback ladder plus supervisor kill failover PASS, 0 amp/TDM/DART
       errors.'
+    state: working
+  stub-272:
+    aura: 1.0.0b23.2
+    by: ulaas
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-power-gpu-stub.md#stub
+    kernel: 1ce5def3908e21552866975449f133e45f7e7183
+    note: OS FW 27.2, iBoot2 mBoot-20457.41.3. System FW reads unknown, iBoot1 mBoot-20457.61.4
+      (27.3 per adt-collection#20).
     state: working
   touchid-internal:
     aura: 1.0.0b20-gfaaeed17

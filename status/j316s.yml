@@ -50,37 +50,35 @@ features:
       failed units. Headless, two DCP property errors.
     state: working
   boot-attestation:
-    date: '2026-12-25'
-    evidence: evidence/j316s/20261225-boot-attestation.md
-    note: '2026-12-25: saved-default (7.3.0-89 + b23.1) M1 3/3 PASS (1.173s/0.902s)
-      AND paired enforcing Secure Boot (v1.0.0b23-15-gc106f72f, SecureBoot=1, lockdown=integrity,
-      28 DMA IOMMU) M1 3/3 cold-start SEP ACCEPT (1.101s/0.890s) + e5c-tamperctl dtb
-      REJECT against golden enforcing CoRIM + advisory REJECT + strict 4/4 aaBlob
-      REJECT preserved; stays partial pending M1 verifier policy, enforcing default,
-      /dev/tpm0, and Apple dcrt'
+    aura: 1.0.0b23.1-1-g839d6986
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261225-boot-attestation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 97e6863748ac
+    note: 25 December evidence. Saved advisory Fedora -89 and paired enforcing trial
+      c106f72f passed 3/3 M1 signatures. Tampered DTB and advisory policy rejected
+      against enforcing reference. Strict 4/4 aaBlob rejected. Verifier policy, enforcing
+      default, TPM and dcrt still open.
     state: partial
   boot-kbd-internal:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/164
-    kernel: 07adaadd88ab
-    note: 'Saved Fedora. Linux registered the SPI keyboard twice. Only input5 survived,
-      with one matching journal path and an event node. U-Boot 5c0d5fe1a222 predates
-      the spikbd stdin marker. Repeat on a build containing #140 and pair the marker
-      with Linux registration on that boot.'
-    state: partial
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md
+    kernel: 97e6863748ac
+    note: 'Saved Fedora -89, firmware 27.2. U-Boot d1c688d19b53 selected SPI 622 us
+      before main_loop. One live Linux keyboard matched the journal on the same boot.
+      Initialization only. Menu navigation remains in #164.'
+    state: working
   boot-kbd-usb:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-saved-boot-keyboards.md
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-spi.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/164
-    kernel: 07adaadd88ab
-    note: Saved Fedora. No live wired USB keyboard and no usb_kbd mark. U-Boot 5c0d5fe1a222
-      predates the marker. Attach a wired keyboard before boot and collect same-boot
-      U-Boot and Linux evidence directly and via a dock.
+    kernel: 97e6863748ac
+    note: Saved Fedora -89, U-Boot d1c688d19b53. No wired keyboard or usb_kbd marker.
+      Attach before boot and repeat directly and via dock.
     state: untested
   cam-privacy-led:
     aura: dev-8785b07e4bf4
@@ -140,14 +138,13 @@ features:
       PASS.
     state: working
   deep-sleep:
-    aura: 1.0.0b23
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md
-    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
-    note: 27.2 on Fedora -79. One rtc1 mem wake, boot object and success counters
-      0 to 1, failures 0. Same boot, identical GL and Vulkan readback, Wi-Fi and enrolled
-      matching usable.
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md
+    kernel: de3d42b76e4f
+    note: Edge 4 on 26 December, headless 27.2. Two boots, 6/6 rtc1 deep exits, each
+      17 s, no refusals. Wi-Fi reached the gateway after every wake.
     state: working
   desktop-smooth:
     by: RyanTheTide
@@ -372,12 +369,13 @@ features:
       unit); non-panel features are validated normally.
     state: na
   s2idle:
-    aura: 1.0.0b23
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-b1-sweep-b06c27f1.md
-    kernel: b06c27f1b913
-    note: 2/2 rtc1 (apple-pmu-rtc) freeze wakes PASS (suspend_stats 0->1->2) with
-      post-wake camera capture.
+    aura: 1.0.0b23.1-1-g839d6986
+    by: RyanTheTide
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261226-edge4-sleep.md
+    kernel: de3d42b76e4f
+    note: Edge 4 on 26 December, headless 27.2. Two boots, 2/2 rtc1 freeze wakes in
+      21 s each with Wi-Fi and Vulkan render checks passing after resume.
     state: working
   scaler:
     aura: 1.0.0b23
@@ -434,15 +432,15 @@ features:
     note: apple-pmu-rtc (rtc1) and 14 hwmon devices active.
     state: working
   speakers:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-services.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/415
-    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
-    note: '27.2. Protected default after silent #461 test. Restored SGv2 0.75 host
-      had 32 MiB anonymous huge pages. Signed .3 preview paired SGv2 0.88 with ten
-      PipeWire upgrades. Startup under load and playback pending.'
+    kernel: 97e6863748ac
+    note: 27.2, saved Fedora -89, SGv2 0.95 active. One PipeWire host mapped the installed
+      filter, THP disabled and 0 KiB anonymous huge pages. Silent check only. Loaded
+      startup and protected playback pending.
     state: partial
   stub-272:
     aura: 1.0.0b23
@@ -473,15 +471,15 @@ features:
       Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 1.0.0b23
+    aura: 1.0.0b23.1-1-g839d6986
     by: RyanTheTide
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261221-fedora-79.md
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261227-fedora-services.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/291
-    kernel: 5d87fa79150ac61d161df0f5e2408d04d9a296c8
-    note: 27.2. Fedora -79 trial restored three identities, matching usable before
-      and after deep. Signed .3 preview selected all four fingerprint upgrades and
-      SEP 1-41. Actual upgrade, finger unlock and sudo pending.
+    kernel: 97e6863748ac
+    note: 27.2, saved Fedora -89, SEP 1-41. Enrolment restored and matching usable.
+      libfprint aurora11 and fprintd aurora3 still installed. Full package transition
+      and finger unlock and sudo pending.
     state: partial
   touchid-lid-disable:
     aura: 1.0.0b23

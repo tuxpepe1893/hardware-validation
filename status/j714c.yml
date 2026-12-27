@@ -1,23 +1,442 @@
 # Status for j714c. Edit with tools/hv set; history: git log -p status/j714c.yml
 features:
-  ext-display:
-    by: aciceri
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/linux/pull/2283#issuecomment-7738492644
-    issue: https://github.com/aurora-silicon/linux/issues/6443
-    kernel: cea2310813786d
-    note: 'linux#2283 MERGED into main (927cf089238e); row at head cea23108, Aura
-      Stage 2 1.0.0b20-gfaaeed17. One monitor via USB-C hub (DP Alt Mode): left rear
-      DP-5 PHY0, left front DP-2 PHY1, right DP-1 PHY2, all 2560x1440@60 on hotplug;
-      HDMI-A-1 2560x1440@60. Gap: hub attached to the right port at boot not detected
-      (#6443). No USB4 tunnel or multi-display test.'
-    state: partial
-  sdcard:
-    by: aciceri
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/pull/2291#issuecomment-7693509695
-    kernel: 9f83eaf8b1d7
-    note: 'linux#2291 head 4d1c2d37 on main dfbb925c (not in main yet). GL9755 17a0:9755
-      bound to sdhci-pci, SDHC insert after boot, 16 MiB read OK, no DART faults.
-      Card was read-only: writes and card-across-suspend untested.'
+  av1:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Decode identical to software
+      over 30 frames.
     state: working
+  battery:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Charging and discharging reported
+      correctly. Charge limit not tested.
+    state: partial
+  bluetooth:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Magic Trackpad, reconnects
+      after a restart. Audio and LE devices not recorded.
+    state: working
+  boot:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Default command line, 0 failed
+      units, boots to GNOME.
+    state: working
+  cam-privacy-led:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Green light seen during capture.
+    state: working
+  camera:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 60 frames of 1920x1080 at 30
+      fps. The owner calls the picture subpar but usable.
+    state: working
+  cpu-info:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 18 CPUs online, three clusters,
+      4380, 4380 and 4608 MHz (lscpu, not CPU-X).
+    state: working
+  cpufreq:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. All three clusters reach their
+      top speed, 4380, 4380 and 4608 MHz.
+    state: working
+  cpuidle:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. state1 95-97% of the time when
+      idle. Both states are named WFI.
+    state: working
+  crypto-aes:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. CTR, CBC and ECB self-tests
+      passed.
+    state: working
+  deep-sleep:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    issue: https://github.com/aurora-silicon/linux/issues/8644
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100. 7 of 7 resumed; 10 h 53 min on
+      battery used 3.5%, no early wake. With a monitor on HDMI it wakes by itself
+      after 20 s. The short wakes of the Fedora -94 report were not seen.
+    state: partial
+  display:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Brightness control works, 3024x1964.
+    state: working
+  display-audio:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    issue: https://github.com/aurora-silicon/linux/issues/8618
+    kernel: 1ce5def3908e
+    note: 'OS firmware 27.2, Arch kernel 7.3.0-1-100. HDMI picture works, no sound
+      device: display audio is not described in the device tree.'
+    state: broken
+  ext-display:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    issue: https://github.com/aurora-silicon/linux/issues/6443
+    kernel: ecd83d78d58a
+    note: 'OS firmware 27.2, Fedora 45 kernel 7.3.0-94. One 4K display works on all
+      three USB-C ports, hot-plugged and attached at boot on the right port (one boot).
+      #6443 not reproduced, but that report used a separate hub. HDMI works at 4K
+      240 Hz.'
+    state: partial
+  gpu:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. GL 4.6 and Vulkan 1.4.370,
+      40 of 40 cores. 1620 MHz (pstate 13) held at 100% load, no faults.
+    state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Ray query, ray tracing pipeline
+      and VK_EXT_mesh_shader are listed. No workload run.
+    state: partial
+  hdmi-hfr:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 3840x2160 at 240.02 Hz, active
+      mode read from the DRM device. VRR on in GNOME, as reported by the owner. 8K
+      not tested.
+    state: working
+  hdmi-out:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 3840x2160 at 240 Hz, plugged
+      in on the running system.
+    state: working
+  hdr:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. On in GNOME next to VRR; BT2020_RGB
+      and HDR_OUTPUT_METADATA set on eDP-1. mpv outputs PQ, but a 1600 nit square
+      looks no brighter than 203 nit white (by eye, GNOME 51 only, cause not established).
+    state: partial
+  headphones:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Playback heard by the owner.
+    state: working
+  input:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Keyboard and trackpad work.
+      Default scrolling is far too fast. Force Touch not checked separately.
+    state: partial
+  jpeg:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: 'OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Both engines: encode 40.6
+      dB, decode 75.1 dB against software.'
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Seen working by the owner.
+    state: working
+  magsafe:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 20 V, 4.69 A; 28 W into the
+      battery at 97%. LED amber while charging, green when full.
+    state: working
+  mics:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Recording works; the processed
+      microphone is the default source.
+    state: working
+  mte:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Tagged access works, mismatch
+      raises SEGV_MTESERR (synchronous mode).
+    state: working
+  nvme:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Write 7.8-8.6 GB/s, read 11.2-11.4
+      GB/s, data intact. TRIM and flush across sleep not tested.
+    state: working
+  perf-pmu:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. User cycles and instructions
+      counted on all three clusters.
+    state: working
+  power-profiles:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. All three profiles switch;
+      power-saver caps the clocks at 2964 and 2880 MHz.
+    state: working
+  prores:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. ffmpeg encode 48.6 dB, decode
+      70.1 dB against software.
+    state: working
+  reboot:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Restart and power off are clean.
+      Watchdog not tested.
+    state: partial
+  refresh:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100. 120 to 60 Hz and back in Plasma,
+      no kernel warnings. Other rates not tried.
+    state: working
+  s2idle:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100. 2 of 2 resumed (2 h and 2 min
+      50 s), chosen by the kernel because a USB disk was in use.
+    state: working
+  scaler:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Both engines match a software
+      scaler at 35.8 dB, downscale to 640x360.
+    state: working
+  sdcard:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: 'OS firmware 27.2, Fedora 45 kernel 7.3.0-94. SDXC card at SDR104: write
+      26.6 MB/s, read 90.6 MB/s, data intact. Card across sleep not tested. Earlier
+      read-only test by aciceri: linux#2291.'
+    state: working
+  sensors-aop:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. All six sensors give readings.
+    state: working
+  sep:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Touch ID works, apple-sep is
+      the active random source.
+    state: working
+  smc:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Temperatures, power rails,
+      AC state and lid switch work; both fans go from 0 to 7800 rpm under load. Power
+      button and RTC wake not tested.
+    state: partial
+  sme:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: 'OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Off by default: AT_HWCAP2
+      SME bit clear.'
+    state: partial
+  speakers:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Playback heard by the owner,
+      speakerguardd-v2 active.
+    state: working
+  touchid-internal:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Enrolled finger unlocks the
+      screen and works with sudo; a different finger is rejected.
+    state: working
+  usb:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. Hub, keyboard, audio and webcam
+      at 480 Mb/s on all three ports. USB 3, USB4 and Thunderbolt not tested.
+    state: partial
+  usb-pd:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 20 V, 4.5 A from a display
+      on all three ports; charging measured on the right one, the battery was full
+      on the others.
+    state: working
+  video:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. H.264, HEVC and VP9 decode
+      identical to software over 30 frames.
+    state: working
+  video-enc:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. H.264 48.5 dB and HEVC 54.1
+      dB PSNR. MCTF not tested.
+    state: working
+  vrr:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. eDP-1 vrr_capable 1 and VRR_ENABLED
+      1, 24-120 Hz in GNOME. Frame pacing not measured.
+    state: working
+  wifi:
+    aura: 1.0.0b23.2-1-g831207e2
+    by: tduarte
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261225-fedora45-94.md
+    kernel: ecd83d78d58a
+    note: OS firmware 27.2, Fedora 45 kernel 7.3.0-94. 5 GHz, 80 MHz, -32 dBm. 6 GHz
+      not tested.
+    state: working
+  wifi-6ghz:
+    aura: 1.0.0b23.2
+    by: yuyichao
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714c/20261226-arch-100.md
+    issue: https://github.com/aurora-silicon/alarm-aurora/issues/1070
+    kernel: 1ce5def3908e
+    note: OS firmware 27.2, Arch kernel 7.3.0-1-100, country set to US by hand. 160
+      MHz, WPA3, up to 1591 Mbit/s up and 648 down. Without a country the network
+      is not found.
+    state: partial

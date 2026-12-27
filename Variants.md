@@ -6,7 +6,7 @@ Every version of every Apple silicon Mac: 43 chip variants in 65 models, 101 ver
 
 ✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
 
-So far: 36 ✅, 16 ⚠️, 21 ❔, 28 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
+So far: 40 ✅, 16 ⚠️, 18 ❔, 27 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
 
 Search it: `tools/ledger find A3404`, `tools/ledger variants j700`, `tools/ledger filter --soc T6050 --never-run` ([how to](CONTRIBUTING.md#chips-variants-and-parts)). For scripts: [`data/ledger.json`](data/ledger.json).
 
@@ -69,7 +69,7 @@ T8112 · 5 nm, second generation · G14G GPU · 1 video encode and 1 ProRes engi
 | CPU cores | GPU cores | Mac | Memory | Bandwidth | Storage | Options | Start |
 |---|---|---|---|---|---|---|---|
 | 8 (4P+4E) | 8 | [MacBook Air (13-inch, M2, 2022)](Boards/j413.md#versions-of-this-mac) `j413` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (ours, kernel `b06c27f1b913`)](evidence/j413/20261218-b1-sweep-b06c27f1.md) |
-| 8 (4P+4E) | 10 | [MacBook Air (13-inch, M2, 2022)](Boards/j413.md#versions-of-this-mac) `j413` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ⬜ no start recorded |
+| 8 (4P+4E) | 10 | [MacBook Air (13-inch, M2, 2022)](Boards/j413.md#versions-of-this-mac) `j413` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (team, kernel `1ce5def3908e`)](evidence/j413/20261226-1ce5def3-hands-on.md) |
 | 8 (4P+4E) | 10 | [Mac mini (M2, 2023)](Boards/j473.md#versions-of-this-mac) `j473` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (kernel `8062547142f4`)](Boards/j473.md#validation) |
 | 8 (4P+4E) | 10 | [MacBook Air (15-inch, M2, 2023)](Boards/j415.md#versions-of-this-mac) `j415` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (outside tester, kernel `7.3.0.aurora`)](https://github.com/aurora-silicon/alarm-aurora/issues/970) |
 | 8 (4P+4E) | 10 | [MacBook Pro (13-inch, M2, 2022)](Boards/j493.md#versions-of-this-mac) `j493` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ⚠️ [ran, start only partly shown](Boards/j493.md#validation) |
@@ -187,7 +187,7 @@ T6040 · 3 nm, second generation · G16S GPU · 1 video encode and 1 ProRes engi
 | 12 (8P+4E) | 16 | [MacBook Pro (14-inch, M4 Pro)](Boards/j614s.md#versions-of-this-mac) `j614s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (outside tester, kernel `84734bd09c79`)](evidence/j614s) |
 | 12 (8P+4E) | 16 | [Mac mini (M4 Pro, 2024)](Boards/j773s.md#versions-of-this-mac) `j773s` | 24, 48, 64 GB | 273 GB/s | 512 GB, 1, 2, 4, 8 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (outside tester, kernel `940c982ce629`)](https://github.com/aurora-silicon/linux/issues/1479) |
 | 14 (10P+4E) | 20 | [MacBook Pro (16-inch, M4 Pro)](Boards/j616s.md#versions-of-this-mac) `j616s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `8062547142f4`)](Boards/j616s.md#validation) |
-| 14 (10P+4E) | 20 | [MacBook Pro (14-inch, M4 Pro)](Boards/j614s.md#versions-of-this-mac) `j614s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ❔ the model has started, this version wasn't recorded |
+| 14 (10P+4E) | 20 | [MacBook Pro (14-inch, M4 Pro)](Boards/j614s.md#versions-of-this-mac) `j614s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (outside tester, kernel `1ce5def3908e`)](evidence/j614s/20261225-power-gpu-stub.md) |
 | 14 (10P+4E) | 20 | [Mac mini (M4 Pro, 2024)](Boards/j773s.md#versions-of-this-mac) `j773s` | 24, 48, 64 GB | 273 GB/s | 512 GB, 1, 2, 4, 8 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (outside tester)](https://github.com/aurora-silicon/aura/pull/795) |
 
 ### M4 Max
@@ -213,7 +213,7 @@ T8142 · 3 nm, third generation · G17G GPU · 1 video encode and 1 ProRes engin
 |---|---|---|---|---|---|---|---|
 | 10 (4 super + 6 efficiency) | 8 | [MacBook Air (13-inch, M5, 2026)](Boards/j813.md#versions-of-this-mac) `j813` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (outside tester, kernel `9017509234a5`)](evidence/j813/20261216-rtb1-90175092-suite.log) |
 | 10 (4 super + 6 efficiency) | 10 | [MacBook Air (13-inch, M5, 2026)](Boards/j813.md#versions-of-this-mac) `j813` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (outside tester, kernel `ea9febb17d1c`)](evidence/j813/20261225-ea9febb1-validation-sweep.md) |
-| 10 (4 super + 6 efficiency) | 10 | [MacBook Air (15-inch, M5)](Boards/j815.md#versions-of-this-mac) `j815` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (kernel `5c54ae5ad223`)](Boards/j815.md#validation) |
+| 10 (4 super + 6 efficiency) | 10 | [MacBook Air (15-inch, M5)](Boards/j815.md#versions-of-this-mac) `j815` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB |  | ✅ [started (kernel `2da6454c36e9`)](Boards/j815.md#validation) |
 | 10 (4 super + 6 efficiency) | 10 | [MacBook Pro (14-inch, M5, 2025)](Boards/j704.md#versions-of-this-mac) `j704` | 16, 24, 32 GB | 153 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `1675a62307d2`)](Boards/j704.md#validation) |
 
 ### M5 Pro
@@ -237,12 +237,12 @@ T6050 · 3 nm, third generation · G17C GPU · 2 video encode and 2 ProRes engin
 
 | CPU cores | GPU cores | Mac | Memory | Bandwidth | Storage | Options | Start |
 |---|---|---|---|---|---|---|---|
-| 18 (6 super + 12 performance) | 32 | [MacBook Pro (14-inch, M5 Max, 2026)](Boards/j714c.md#versions-of-this-mac) `j714c` | 36 GB | 460 GB/s | 2, 4, 8 TB | nano-texture glass | ❔ the model has started, this version wasn't recorded |
+| 18 (6 super + 12 performance) | 32 | [MacBook Pro (14-inch, M5 Max, 2026)](Boards/j714c.md#versions-of-this-mac) `j714c` | 36 GB | 460 GB/s | 2, 4, 8 TB | nano-texture glass | ✅ [started (outside tester, kernel `1ce5def3908e`)](evidence/j714c/20261226-arch-100.md) |
 | 18 (6 super + 12 performance) | 32 | [MacBook Pro (16-inch, M5 Max, 2026)](Boards/j716c.md#versions-of-this-mac) `j716c` | 36 GB | 460 GB/s | 2, 4, 8 TB | nano-texture glass | ⬜ no start recorded |
 | 18 (6 super + 12 performance) | 32 | [Mac Studio (M5 Max, 2026)](Boards/j775c.md#versions-of-this-mac) `j775c` | 36 GB | 460 GB/s | 512 GB, 1, 2, 4, 8 TB |  | ❔ the model has started, this version wasn't recorded |
 | 18 (6 super + 12 performance) | 32 | [MacBook Pro (14-inch PROLED XDR, M5 Max, 2026)](Boards/k114c.md#versions-of-this-mac) `k114c` | 36 GB | 460 GB/s | 2, 4, 8, 16 TB | nano-texture glass | ❔ the model has started, this version wasn't recorded |
 | 18 (6 super + 12 performance) | 32 | [MacBook Pro (16-inch PROLED XDR, M5 Max, 2026)](Boards/k116c.md#versions-of-this-mac) `k116c` | 36 GB | 460 GB/s | 2, 4, 8, 16 TB | nano-texture glass | ❔ the model has started, this version wasn't recorded |
-| 18 (6 super + 12 performance) | 40 | [MacBook Pro (14-inch, M5 Max, 2026)](Boards/j714c.md#versions-of-this-mac) `j714c` | 48, 64, 128 GB | 614 GB/s | 2, 4, 8 TB | nano-texture glass | ❔ the model has started, this version wasn't recorded |
+| 18 (6 super + 12 performance) | 40 | [MacBook Pro (14-inch, M5 Max, 2026)](Boards/j714c.md#versions-of-this-mac) `j714c` | 48, 64, 128 GB | 614 GB/s | 2, 4, 8 TB | nano-texture glass | ✅ [started (outside tester, kernel `ecd83d78d58a`)](evidence/j714c/20261225-fedora45-94.md) |
 | 18 (6 super + 12 performance) | 40 | [MacBook Pro (16-inch, M5 Max, 2026)](Boards/j716c.md#versions-of-this-mac) `j716c` | 48, 64, 128 GB | 614 GB/s | 2, 4, 8 TB | nano-texture glass | ⚠️ [ran, start only partly shown (outside tester)](https://github.com/aurora-silicon/linux/pull/5126) |
 | 18 (6 super + 12 performance) | 40 | [Mac Studio (M5 Max, 2026)](Boards/j775c.md#versions-of-this-mac) `j775c` | 48, 64, 128 GB | 614 GB/s | 512 GB, 1, 2, 4, 8 TB |  | ✅ [started (outside tester)](https://github.com/aurora-silicon/mesa/pull/1279) |
 | 18 (6 super + 12 performance) | 40 | [MacBook Pro (14-inch PROLED XDR, M5 Max, 2026)](Boards/k114c.md#versions-of-this-mac) `k114c` | 48, 64, 128 GB | 614 GB/s | 2, 4, 8, 16 TB | nano-texture glass | ❔ the model has started, this version wasn't recorded |

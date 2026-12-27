@@ -9,6 +9,7 @@ starts:
   - {board: j316c, version: m1-max-10c32g, state: working, who: outside tester, kernel: '1675a623', src: evidence/j316c/20261206-board-rows.log, note: '32 GPU cores, evidence/j316c/20261220-drm-aurora-9e644d8c.md'}
   - {board: j375c, version: null, state: partial, who: outside tester, kernel: 6d1a710c2060, src: 'https://github.com/aurora-silicon/linux/pull/4305#issuecomment-7550632719', note: runs without a monitor}
   - {board: j413, version: m2-8c8g, state: working, who: ours, kernel: b06c27f1b913, src: evidence/j413/20261218-b1-sweep-b06c27f1.md, note: 8 GPU cores in the core mask}
+  - {board: j413, version: m2-8c10g, state: working, who: team, kernel: 1ce5def3908e, src: evidence/j413/20261226-1ce5def3-hands-on.md, note: '10 GPU cores in the core mask (0x3ff, G14G B0 @ 1398 MHz)'}
   - {board: j415, version: m2-8c10g, state: working, who: outside tester, kernel: 7.3.0.aurora1-89, src: 'https://github.com/aurora-silicon/alarm-aurora/issues/970', note: installed with Beta 3}
   - {board: j414s, version: m2-pro-10c16g, state: partial, who: team, src: evidence/j414s/20261207-linux-3384-rtkit-oslog.md, note: '10 CPUs in its device tree, adt-collection live/27.2/t6020-j414s.txt'}
   - {board: j414c, version: null, state: partial, who: outside tester, src: evidence/j414c/20261207-linux-4888-912462bb-deep-sleep.md}
@@ -23,6 +24,7 @@ starts:
   - {board: j713, version: m4-10c8g, state: working, who: ours, kernel: b06c27f1b913, src: evidence/j713/20261218-b1-sweep-b06c27f1.md, note: the kernel reports 8 GPU cores}
   - {board: j614s, version: m4-pro-12c16g, state: working, who: outside tester, kernel: 84734bd09c79, src: evidence/j614s, note: 12 CPU and 16 GPU cores}
   - {board: j614s, version: null, state: working, who: outside tester, kernel: 844781f1, src: 'https://github.com/aurora-silicon/aurora-installer/issues/286'}
+  - {board: j614s, version: m4-pro-14c20g, state: working, who: outside tester, kernel: 1ce5def3908e, src: evidence/j614s/20261225-power-gpu-stub.md, note: '14 CPU cores; GPU core count not read'}
   - {board: j773s, version: m4-pro-12c16g, state: working, who: outside tester, kernel: 940c982ce629, src: 'https://github.com/aurora-silicon/linux/issues/1479', note: 1 Gb Ethernet}
   - {board: j773s, version: m4-pro-14c20g, state: working, who: outside tester, src: 'https://github.com/aurora-silicon/aura/pull/795'}
   - {board: j614c, version: m4-max-16c40g, state: working, who: outside tester, kernel: acc5677327eb, src: evidence/j614c/20261215-board-rows.md}
@@ -35,6 +37,8 @@ starts:
   - {board: k114s, version: m5-pro-15c16g, state: working, who: outside tester, kernel: a98b1c0a849e, src: 'https://github.com/aurora-silicon/linux/pull/6848', note: 15 CPU cores; the report doesn't mention the GPU}
   - {board: j714s, version: m5-pro-18c20g, state: working, who: team, kernel: 9017509234a5, src: evidence/j714s/rtb1-90175092.txt, note: '18 CPU cores; 20 GPU cores, mesa#1427'}
   - {board: j714s, version: m5-pro-15c16g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/6848', note: 15 CPU cores; ran and slept}
+  - {board: j714c, version: m5-max-18c40g, state: working, who: outside tester, kernel: ecd83d78d58a, src: evidence/j714c/20261225-fedora45-94.md, note: 40 of 40 GPU cores}
+  - {board: j714c, version: m5-max-18c32g, state: working, who: outside tester, kernel: 1ce5def3908e, src: evidence/j714c/20261226-arch-100.md, note: 32 of 40 GPU cores}
   - {board: j714c, version: null, state: partial, who: outside tester, src: evidence/j714c/20261211-headphone-and-sd-reader.md}
   - {board: j716c, version: m5-max-18c40g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5126', note: 40 of 40 GPU cores}
   - {board: j873s, version: m5-pro-18c20g, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/5733', note: 18 CPU cores}

@@ -12,15 +12,13 @@ features:
       and deep sleep.'
     state: working
   av1:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). avd (501080000.avd, /dev/video10) via GStreamer v4l2slav1dec
-      decodes 15/15 640x480 AV1 frames bit-exact vs ffmpeg software decode (max_diff=0,
-      31 IRQs).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. AVD via v4l2slav1dec: 15/15 frames identical
+      to ffmpeg software decode, AVD interrupts advanced.'
     state: working
   battery:
     aura: 1.0.0b23-9-g1a73c44b
@@ -34,93 +32,136 @@ features:
       (amber LED) before the limit.'
     state: working
   bluetooth:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
-    kernel: ad0d84f4f9dd
-    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). Factory address, powered, 10 s scan found 13 devices;
-      stays up through hibernation and deep sleep. No device paired.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. Controller powered; a 10 s scan ran, 7 entries
+      in the device list. No device paired. Not retested: hibernation and deep sleep
+      (21 Dec, test kernel).'
     state: working
   boot:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: Cold boot from macOS 27.2.1 (stub 27.2) into Aurora 45 / niri 26.04 Wayland
-      desktop; systemctl --failed empty (system and user).
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Two reboots reached the GNOME desktop after
+      the disk passphrase, no failed units.
+    state: working
+  boot-kbd-internal:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Built-in keyboard stopped U-Boot autoboot (screen
+      stayed black), typed boot continued, and it moved the GRUB menu.
+    state: working
+  cam-privacy-led:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Green light seen by the owner while the Camera
+      app used the camera.
     state: working
   camera:
-    aura: 1.0.0b23
-    by: EvgeniiDev
-    date: '2026-12-20'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261220-camera-pr7008-pr7056.md
-    issue: https://github.com/aurora-silicon/linux/issues/7057
-    kernel: 38465f177e24
-    note: 'Works on J815 starting with linux PR #7008 (meta_exposure + fps60: 60.14
-      fps, live gain/exposure) and PR #7056 (clean IMX958 16:9/4:3 crops + 1280x960
-      preset9). Marked partial until merged and H17 AlgoCtrl crash under slow-consumer
-      buffer starvation (#7057) is addressed; aurora-camera-denoise masked (no H17
-      ANE model yet).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    issue: https://github.com/aurora-silicon/linux/issues/8358
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. Moving hands leave repeated copies; in a lit
+      room (kernel 7.3.0-96) also with aurora-camera-denoise stopped. Camera app recording
+      failed on the fresh image (noopenh264), works after updating. linux#7057 not
+      retested; earlier notes tied this row to linux PRs #7008 and #7056.'
+    state: partial
+  center-stage:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Auto-framing followed the owner (off by default,
+      slow to start in a dim room). No Desk View camera. apple-isp lists 11 NV12 modes,
+      including 1920x1080 and 1552x1552; only 1280x720 was captured.
     state: partial
   cpu-info:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). lscpu + apple-cpufreq (schedutil): 4 P-cores (policy0,
-      300-4464 MHz) + 6 E-cores (policy1, 300-2964 MHz), 10/10 online.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. Apple M5, 10/10 CPUs online: CPUs 0,7-9 up
+      to 4464 MHz, CPUs 1-6 up to 2964 MHz. From lscpu and cpufreq sysfs, not CPU-X.'
     state: working
   cpufreq:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: apple-cpufreq, schedutil; policy0 max 4464 MHz, policy1 max 2964 MHz; current
-      frequency scales (1608/972 MHz idle, 2508 MHz in performance).
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. schedutil; 300-4464 MHz (policy0) and 300-2964
+      MHz (policy1); both read their maximum with all cores loaded.
     state: working
   cpuidle:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: 'apple_idle driver: cpu0 state0/state1 WFI, latency 1 us each; usage/time
-      counters advance (no deeper state exposed).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. WFI only; usage and time counters advance, no
+      deeper state exposed.
     state: working
   crypto-aes:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). apple_aes hardware AES drivers (ctr/cbc/ecb-aes-apple-sio,
-      priority 150) all selftest: passed in /proc/crypto.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. ctr, cbc and ecb-aes-apple-sio registered with
+      selftest: passed.'
     state: working
   deep-sleep:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: 'mem_sleep = s2idle [deep]; systemctl suspend entered deep sleep (PM: suspend
-      entry (deep)); 20-min sleep and short sleep both resumed by key, Wi-Fi re-associated;
-      post-wake screen-off idle 0.700 W vs 0.650 W.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. A timed 30 s deep sleep woke cleanly, but after
+      a charger dark wake the re-suspend is refused (gpu didn't stop), 2 of 2.
+    state: partial
+  desktop-smooth:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. GNOME Wayland, 60 Hz panel: window drag 59.80
+      Hz, pointer 59.71 Hz, 2 gaps over 25 ms in each 10 s run. Partial only because
+      KDE Wayland was not tested (not installed).'
+    state: partial
+  device-security:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. GNOME Settings lists the checks, with no overall
+      rating and UEFI secure boot disabled. The No Events box is too short.
     state: working
   display:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: eDP-1 2880x1864@60; brightnessctl 55/250/500 readback and DPMS off/on via
-      niri worked; SMC total power follows brightness (0.676 W off to 9.63 W at 500/500).
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. Internal panel at 60 Hz in normal use; brightness
+      keys work. Not retested: DPMS off/on (17 Dec).'
     state: working
   display-audio:
     aura: 1.0.0b23-9-g1a73c44b
@@ -134,15 +175,14 @@ features:
       back after hibernation and deep sleep.'
     state: working
   ext-display:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
-    kernel: ad0d84f4f9dd
-    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). USB-C to HDMI adapter: owner confirmed the picture;
-      DP-2 on an active CRTC, KWin desktop extended at 1920x1080@60 (38 modes); reconnects
-      after hibernation and deep sleep.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. HDMI monitor via USB-C dock, hot-plugged: DP-2
+      at 1920x1080 120 Hz while charging on the same port. Audio not played. Not retested:
+      reconnect after sleep and hibernation (21 Dec, test kernel).'
     state: working
   gpu:
     aura: 1.0.0b23-9-g1a73c44b
@@ -155,35 +195,40 @@ features:
       12 / 1578 MHz under load; headless vkmark 21276 baseline, 20629 after hibernation,
       14769 after deep sleep.'
     state: working
+  headphones:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Plug and unplug detected; 440 Hz test tone heard.
+      Headset mic and high-impedance output not tested.
+    state: working
   input:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: Apple MTP keyboard, Apple MTP multi-touch Force Click, Apple MTP multi-touch
-      in /proc/bus/input/devices; internal keyboard and trackpad used for login and
-      desktop.
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Keyboard including function and media keys;
+      trackpad click, two-finger scroll, three and four finger swipes, force click.
     state: working
   jpeg:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
-    kernel: ad0d84f4f9dd
-    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). Both engines: encode 720p/1080p 4/4 (worst luma 42.6
-      dB); hardware decode vs software decoder Y 77.1 dB, max diff 1.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. 1280x720 hardware encode, luma PSNR 42.9 dB;
+      hardware decode vs ffmpeg 74.8 dB. Not retested: 1080p (21 Dec, test kernel).'
     state: working
   kbd-backlight:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). /sys/class/leds/kbd_backlight/brightness write 0 ->
-      64 -> 0 verified (max 255).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Confirmed working by the owner at the Mac.
     state: working
   magsafe:
     aura: 1.0.0b23-9-g1a73c44b
@@ -195,16 +240,24 @@ features:
       user4k=on pcie_aspm=off). MagSafe supply online; owner saw the LED amber while
       charging and green once charging stopped at the charge limit.'
     state: working
-  mics:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). AppleJ815Mic (HQAI, card 0) 48 kHz 3-channel capture
-      via PipeWire verified (94208 frames, RMS 8.5, 166484/282624 non-zero samples).'
+  mic-lid-disconnect:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. Lid closed about 9 s during a recording: processed
+      and raw mic both exactly zero, speech back after opening.'
     state: working
+  mics:
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Processed mic missing on first boot (no seat
+      user), present after a reboot. Speech about -35 dBFS at 100% input volume.
+    state: partial
   mte:
     aura: 1.0.0b23-9-g1a73c44b
     by: m0d16l14n1
@@ -227,24 +280,23 @@ features:
       0x04, firmware 41010160, 0 RF interfaces, parked off.'
     state: working
   notch:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). apple-dcp 286e00000.dcp detects 64 px notch (shown,
-      2880x1864).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. Top bar sits beside the camera housing with
+      date and time split around it; nothing hidden.
     state: working
   nvme:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). APPLE SSD AP0512Z (465.9 GiB, 32.85 C), TRIM advertised
-      (4K/2T), 256 MiB O_DIRECT read 10.3 GB/s; survives s2idle, deep sleep, and hibernation.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. 256 MiB files: 4.2 GB/s write, 5.5 GB/s read
+      (btrfs direct I/O), same data after deep sleep; TRIM enabled. Not retested:
+      hibernation (21 Dec, test kernel).'
     state: working
   nvram:
     aura: 1.0.0b23-9-g1a73c44b
@@ -277,15 +329,14 @@ features:
       W).'
     state: working
   prores:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
-    kernel: ad0d84f4f9dd
-    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). Encode 10x 1080p NV16, ffmpeg decodes them (worst
-      luma 66.4 dB); hardware decode of a 1080p 422 HQ frame vs software Y 66.7 dB,
-      max diff 1.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. 1080p NV16 encode (Proxy), 10 frames, PSNR
+      40.7 dB; hardware decode vs ffmpeg 62.2 dB. Not retested: 422 HQ decode (21
+      Dec, test kernel).'
     state: working
   reboot:
     aura: 1.0.0b23-9-g1a73c44b
@@ -308,15 +359,13 @@ features:
       fail=0) with speakerguardd-v2 active, 0 oops, 0 failed units.'
     state: working
   scaler:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). apple-scaler (305000000.scaler, MSR23, /dev/video17)
-      via GStreamer v4l2convert scales 15/15 640x480 NV12 frames to 320x240 NV12 (1705845/1728000
-      non-zero bytes).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: Stub 27.2, stock Fedora 45. v4l2convert, 30 NV12 frames 640x480 to 320x240,
+      luma PSNR 39.3 dB vs ffmpeg's scaler.
     state: working
   sensors-aop:
     aura: 1.0.0b23-9-g1a73c44b
@@ -415,34 +464,31 @@ features:
       A).'
     state: working
   video:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr7248-dt-parity-and-device-validation.md
-    kernel: 90c4a208ce5f
-    note: 'Stub 27.2; dev stack (linux #7248 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). avd (501080000.avd, /dev/video10) via GStreamer v4l2codecs
-      decodes 640x480 streams bit-exact vs ffmpeg software decode (max_diff=0): H.264
-      v4l2slh264dec (30/30, 30 IRQs), HEVC v4l2slh265dec (30/30, 30 IRQs), VP9 v4l2slvp9dec
-      (30/30, 60 IRQs).'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. AVD via v4l2codecs: H.264, HEVC and VP9, 30
+      frames each at 640x480, identical to ffmpeg software decode.'
     state: working
   video-enc:
-    aura: 1.0.0b23-9-g1a73c44b
-    by: m0d16l14n1
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261221-pr4187-hibernation-validation.md
-    kernel: ad0d84f4f9dd
-    note: 'Stub 27.2; dev stack (linux #4187 head on Arch Linux ARM, cmdline adds
-      user4k=on pcie_aspm=off). AVE: H.264 Baseline, H.264 and HEVC with B-frames
-      encodes pass; MCTF pre-filter not exercised.'
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. AVE H.264 and HEVC, 30 frames 640x480, PSNR
+      51.8 and 57.2 dB. Not retested: B-frames (passed 21 Dec, test kernel); MCTF
+      not exercised.'
     state: working
   wifi:
-    aura: 1.0.0b20
-    by: EvgeniiDev
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
-    kernel: 5c54ae5ad223
-    note: wlp1s0f0 on the 5 GHz AP 5 GHz ch36 160 MHz (936 Mb/s rx), power save on;
-      nmcli radio off, then on 360 s later, re-associated automatically; whole session
-      over Wi-Fi.
+    aura: 1.0.0b23.2
+    by: mrrfv
+    date: '2026-12-25'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261225-stock-fedora45-7.3.0-92.md
+    kernel: 2da6454c36e9
+    note: 'Stub 27.2, stock Fedora 45. Associated at 5180 MHz, carried the SSH test
+      session, reconnected by itself after reboot and deep sleep. Not retested: radio
+      off/on (17 Dec).'
     state: working

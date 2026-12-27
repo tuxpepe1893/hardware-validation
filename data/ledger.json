@@ -1570,7 +1570,11 @@
      "bandwidth_gbs": [100],
      "source": "https://support.apple.com/en-us/111867",
      "start": {
-      "state": "untested"
+      "state": "working",
+      "who": "team",
+      "kernel": "1ce5def3908e",
+      "src": "evidence/j413/20261226-1ce5def3-hands-on.md",
+      "note": "10 GPU cores in the core mask (0x3ff, G14G B0 @ 1398 MHz)"
      }
     }
    ],
@@ -1614,6 +1618,15 @@
         "read": "December 2026"
        }
       ]
+     },
+     "ssd-ap2048z": {
+      "seen": [
+       {
+        "who": "team",
+        "read": "December 2026",
+        "src": "evidence/j413/20261226-1ce5def3-hands-on.md"
+       }
+      ]
      }
     },
     "nand_flash": {
@@ -1638,6 +1651,15 @@
         "who": "teardown",
         "note": "iFixit, one 256 GB storage chip",
         "src": "https://www.ifixit.com/Guide/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816"
+       }
+      ]
+     },
+     "memory-micron": {
+      "seen": [
+       {
+        "who": "team",
+        "read": "December 2026",
+        "src": "evidence/j413/20261226-1ce5def3-hands-on.md"
        }
       ]
      }
@@ -5249,7 +5271,11 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/121553",
      "start": {
-      "state": "unknown"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "1ce5def3908e",
+      "src": "evidence/j614s/20261225-power-gpu-stub.md",
+      "note": "14 CPU cores; GPU core count not read"
      }
     }
    ],
@@ -6206,7 +6232,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j815.md#validation",
-      "kernel": "5c54ae5ad223"
+      "kernel": "2da6454c36e9"
      }
     }
    ],
@@ -6557,7 +6583,11 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/126318",
      "start": {
-      "state": "unknown"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "1ce5def3908e",
+      "src": "evidence/j714c/20261226-arch-100.md",
+      "note": "32 of 40 GPU cores"
      }
     },
     {
@@ -6576,13 +6606,26 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/126318",
      "start": {
-      "state": "unknown"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "ecd83d78d58a",
+      "src": "evidence/j714c/20261225-fedora45-94.md",
+      "note": "40 of 40 GPU cores"
      }
     }
    ],
    "parts": {
     "nvram_flash": {},
-    "internal_storage": {},
+    "internal_storage": {
+     "ssd-ap2048z": {
+      "seen": [
+       {
+        "who": "outside tester",
+        "src": "evidence/j714c/20261225-fedora45-94.md"
+       }
+      ]
+     }
+    },
     "memory_maker": {},
     "panel_controller": {
      "dp855": {

@@ -28,7 +28,9 @@ seen:
   - {board: j413, part: imx558-1922_02, who: ours, read: December 2026}
   - {board: j413, part: vd6286, who: ours, read: December 2026}
   - {board: j413, part: ssd-ap0256z, who: ours, read: December 2026}
+  - {board: j413, part: ssd-ap2048z, who: team, read: December 2026, src: evidence/j413/20261226-1ce5def3-hands-on.md}
   - {board: j413, part: memory-hynix, who: ours, read: November 2026}
+  - {board: j413, part: memory-micron, who: team, read: December 2026, src: evidence/j413/20261226-1ce5def3-hands-on.md}
   - {board: j413, part: imx558-1922_02, who: outside tester, src: 'https://github.com/aurora-silicon/linux/issues/6700'}
   - {board: j473, part: nor-c22b27, who: ours, read: December 2026}
   - {board: j473, part: bcm4388, who: ours, read: December 2026}
@@ -213,3 +215,4 @@ seen:
   - {board: j316s, part: bcm5976, who: teardown, note: 'TechInsights, 16 GB, four 256 GB chips', src: 'https://www.techinsights.com/blog/teardown-apple-macbook-pro-16'}
   - {board: j873g, part: rtl8127a, who: outside tester, src: evidence/j873g/20261209-board-rows.log}
   - {board: j775d, part: rtl8127a, who: outside tester, src: evidence/j775d/20261207-wol.log}
+  - {board: j714c, part: ssd-ap2048z, who: outside tester, src: evidence/j714c/20261225-fedora45-94.md}

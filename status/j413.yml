@@ -55,50 +55,52 @@ features:
       across 1,128 kernel journal lines, apfs.ko signed load/unload OK.'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3bbacbfedd649cb46b80b64d42d68e9bc59b05a8/evidence/j413/20261217-rtb2-paired-b22-6536-touchid.md
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-boot-attestation-1ce5def3.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1
-    note: 'Kernel-only linux#6536 fbdfe8e19eb1 on saved Stage 2 dev-8785b07e4bf4 PASSES
-      (29/29 /dev/sep-attest checks, 4/4 ECDSA ACCEPT, 2026-12-16). Paired Aura v1.0.0b22
-      Stage 2 SEP attach + #6536 handoff (diagnostic, 2026-12-17) reproduces the J713
-      Touch ID failure: master LOAD_CATACOMB 0x6, enrolment refused; saved boots before
-      and after restore Touch ID. Pair held until fixed. x509 dcrt chain not run (no
-      Apple BAA on Linux).'
+    kernel: 1ce5def3908e
+    note: '27.2 stub, 7.3.0-12-aurora (1ce5def3908e) + aura 1.0.0b23.2: read-only
+      live /dev/sep-attest challenges (32B 1.957 s, 16B 1.969 s) PASS (chip 0x8112,
+      AONSecurity 0x2f, nonce+TBPM+self-SPKI ECDSA+locked slot_flags=0x6 AURMBL01
+      match, independent dtb/u-boot SHA-384 witnesses match) alongside working Touch
+      ID (aurora-sep status 23/23 PASS, superseding 2026-12-17 b22 break). Remains
+      partial until default enforcing boot, Apple dcrt chain, and release CoRIM land
+      (aurora-platform#57).'
     state: partial
   boot-kbd-internal:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
-    issue: https://github.com/aurora-silicon/u-boot/pull/105
-    kernel: 735485e60c8c
-    note: '27.2 stub. U-Boot #105 Stage 2 one-shot confirmed mtpkbd ready, Linux adopted
-      4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still
-      pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet;
-      open issue above still applies. Hands-free re-row is with MAC-J413.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub (U-Boot 2026.07-ge42101402032). Physical built-in keyboard arrow
+      keys and Enter verified in GRUB menu; Linux adopted 4 retained MTP buffers cleanly.
+    state: working
   boot-kbd-usb:
-    by: RyanTheTide
-    date: '2026-12-21'
-    note: No USB keyboard attached to J413 (only the USB tether to J713). Needs a
-      hands-on USB keyboard at the boot menu; see u-boot#118.
-    state: untested
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-boot-kbd-usb-uboot172.md
+    issue: https://github.com/aurora-silicon/u-boot/issues/172
+    kernel: 1ce5def3908e
+    note: '27.2 stub, uboot-aurora 2026.07.aurora16-3 (ge42101402032): HP KU-0316
+      (03f0:0024, USB Boot Keyboard) behind Genesys Logic 05e3:0610 hub gives no input
+      in GRUB. Stock apple_typec_late_init() clears preboot=usb start once mtpkbd
+      succeeds (bootstage lacks usb_start/usb_kbd); even a 0a7f04607de trial keeping
+      preboot=usb start ran usb_start for 1.59 s without registering usb_kbd (u-boot#172).
+      Linux enumerates cleanly.'
+    state: broken
   cam-privacy-led:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-camled-5295-07adaadd.md
-    issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab (boot d95d7714, fw 27.2, merged #5295): isp@22a000000
-      wires apple,camera-indicator + apple,camera-privacy-led + dcp surface 3; capture_privacy
-      strict/auto + video0/capture_privacy_indicator=kernel; auto 45/45 frames (30.04
-      fps, uncovered=0); camera=on opt-in lights green dot (1444,25 14x14) before
-      capture and clears on stop (uncovered=0, lowering back refused -EPERM); physical
-      green LED still awaits eyes-on.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub. Eyes-on verified physical green camera privacy LED during live
+      capture on 7.3.0-12-aurora.
+    state: working
   camera:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -192,38 +194,38 @@ features:
       07adaadd sweep shows no TB device.'
     state: untested
   ext-display:
-    aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
-    issue: https://github.com/aurora-silicon/linux/issues/4682
-    kernel: f5f6446c0265
-    note: 'On the 27.2 stub, the MSI displayed 2560×1440 at 280 Hz with overexposed
-      HDR. Linux #4716 merged as 3791f823a0ef. J713 and J616s confirmed corrected
-      Type-C HDR. J413 still needs a visual check on the fixed kernel with the external
-      display attached. 12-15 BOARD-SYNC: No external display on 07adaadd; needs the
-      MSI on USB-C (hands).'
-    state: partial
+    aura: 1.0.0b23.2
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-ext-display.md
+    kernel: 1ce5def3908e
+    note: External HDMI monitor over USB-C (card1-DP-2) lit at 1920x1080@120 Hz (sRGB)
+      alongside eDP-1 on 7.3.0-12-aurora (includes linux#4716); hands-on visual check
+      confirmed clean exposure (no overexposed HDR), DPMS off/on recovered cleanly,
+      and DP audio enumerated.
+    state: working
   gpu:
-    aura: 1.0.0b23
-    date: '2026-12-21'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261221-compute-light.md
-    issue: https://github.com/aurora-silicon/linux/issues/7187
-    kernel: 5bfad0dfa605894827e469b224fe379cecf05493
-    note: 27.2. Same 5bfad0df kernel and Mesa 64e8a270. Kit compute.light faster at
-      d1/d4, slower at d16/d64 across four orders. GL and Vulkan readbacks clean.
-      Wider synchronization failures remain open.
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub, Mesa 27.0.0~devel (6e98bc6c87, Borealis). Includes linux#7187
+      fix (closed on e5559ffbc415). 10 active G14G B0 cores (0x3ff @ 1398 MHz), OpenGL
+      4.6 + Vulkan 1.4.370 vkcube --c 60 PASS, 0 GPU faults.
+    state: working
   hdcp:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-hdcp-07adaadd.md
-    issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
-      + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 271c00000.dcp binds SEP
-      ch 7 with DP ep 0x27 and HDCP ep 0x2b started, Content Protection + HDCP Content
-      Type exposed on DP-1..2 (eDP-1 absent; disconnected, no HDCP 2.2 sink cabled).'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-hdcp-1ce5def3.md
+    kernel: 1ce5def3908e
+    note: '27.2 stub, 7.3.0-12-aurora (1ce5def3908e): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y;
+      DP-1/DP-2 expose Content Protection + HDCP Content Type. Active DP-2 (1920x1200@100
+      via Fresco Logic 1d5c:7102 USB-C->HDMI repeater): 6/6 Type 0 Enabled (4.931
+      s initial, 5.836 s DPMS off/on re-auth, s2idle rtc1 auto-reauth 5.434 s + fresh
+      4.830 s, deep rtc1 auto-reauth 5.685 s + fresh 4.829 s); Type 1 spec-correctly
+      refused (-EPERM) for HDCP 1.x downstream sink; clean restore, 0 errors.'
+    state: working
   headphones:
     aura: dev-048369eb64c8
     by: MAC-J413
@@ -243,15 +245,14 @@ features:
       12-15 BOARD-SYNC: needs a high-impedance headphone on the jack (hands, MORNING.md).'
     state: untested
   input:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/3
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: Apple MTP keyboard, multi-touch, Force Click
-      and SMC power/lid inputs bound. Physical key/haptic coverage still open in hardware-validation#3.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub. Hands-on verified built-in MTP keyboard typing, multi-touch trackpad
+      scrolling, and haptic Force Click (hid-apple-mtp-haptic) in Sway Wayland.
+    state: working
   jpeg:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -369,18 +370,17 @@ features:
       dB) on rtb-1 b06c27f1.
     state: working
   secure-boot:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1
-    note: Saved default 07adaadd88ab read-only has SecureBoot disabled, lockdown [none],
-      SELinux Enforcing. 2026-12-16 linux#6536 fbdfe8e19eb1 one-shot kernel-only PASS
-      (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT on saved Stage 2 dev-8785b07e4bf4).
-      Paired Aura v1.0.0b22 Stage 2 handoff_active=1, enforcing Stage 1/2 + UEFI SB
-      + release keys tracked in aurora-platform#57.
-    state: partial
+    aura: 1.0.0b23.3
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-272-secure-boot-enforce.md
+    kernel: 1ce5def3908e
+    note: Full 8-stage Secure Boot enforce matrix PASS on 7.3.0-12-aurora (1ce5def3908e)
+      + Aura v1.0.0b23.3 (SecureBoot=1, SetupMode=0, lockdown=integrity, uefi_secure_boot=enforcing,
+      aurora.vendorfw bound, signed addon verified, unsigned/stranger addons rejected,
+      7/7 runtime refusals + signed dummy.ko PASS, e2/e3/e4/e5 self-reverted, e5c-tamperctl
+      PASS, final-prod restored). Production Stage 1/release keys remain tracked in
+      aurora-platform#57.
+    state: working
   sensors-aop:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -405,14 +405,15 @@ features:
     note: apple-pmu-rtc on rtc1 (epoch=1797589284), 12 hwmon devices present.
     state: working
   speakers:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/415
-    kernel: 07adaadd88ab
-    note: 27.2, saved SGV2 0.75. 3 speaker xruns in 5 silent starts. 0 s audible.
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub, speakerguardd-v2 1.0.0~alpha.2-33. 5/5 separate cold silent starts
+      with 0 xruns/errors plus hands-on audible 440Hz L / 660Hz R stereo playback
+      confirmed clean (0 frames over capacity).
+    state: working
   stub-272:
     aura: 1.0.0b23
     date: '2026-12-18'
@@ -434,12 +435,17 @@ features:
       default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
     state: working
   tb-p2p:
-    by: RyanTheTide
-    date: '2026-12-21'
-    note: 'No direct Thunderbolt/USB4 peer cabled to J413: the live J713 <-> J413
-      tether is USB only (no XDomain, checked 2026-12-17). Needs hands: a TB4/USB4
-      cable from J413 to a peer Mac (J473 or J616s run thunderbolt-net today).'
-    state: untested
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-tb-p2p-1ce5def3.md
+    kernel: 1ce5def3908e
+    note: '27.2 stub, 7.3.0-12-aurora (1ce5def3908e): direct USB4/TB4 cable to peer
+      Linux Mac (air5) on 381ac0000.cio (2x10 Gb/s = 20 Gb/s). thunderbolt0 bidirectional
+      10/10 IPv4+IPv6 ping 0% loss (0.26-0.27 ms avg), TCP throughput 16.72 Gbps TX
+      / 18.75 Gbps RX, and clean post-deep-sleep (rtc1) auto-recovery (5/5 IPv4 0.188
+      ms, 5/5 IPv6 0.241 ms, 0 errors).'
+    state: working
   touchid-external:
     by: RyanTheTide
     date: '2026-12-21'
@@ -448,16 +454,15 @@ features:
       (fedora-aurora#828).'
     state: untested
   touchid-internal:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/3
-    kernel: 735485e60c8c
-    note: '/dev/sep-bio* present and fprintd enumerates /net/reactivated/Fprint/Device/0
-      on 735485e60c8c; physical finger match pending (hands). 12-15 BOARD-SYNC: fprintd
-      Device/0 present on 07adaadd; a finger verify needs hands.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: sithglan
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261226-1ce5def3-hands-on.md
+    kernel: 1ce5def3908e
+    note: 27.2 stub. Hands-on fprintd-enroll (enroll-completed), aurora-touchid-rearm
+      on first password since boot, and fprintd-verify (verify-match, SEP TemplatesUpdated
+      persisted); aurora-sep status PASS (0 errors).
+    state: working
   touchid-lid-disable:
     aura: 1.0.0b23
     date: '2026-12-18'
