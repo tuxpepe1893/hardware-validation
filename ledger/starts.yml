@@ -11,7 +11,7 @@ starts:
   - {board: j413, version: m2-8c8g, state: working, who: ours, kernel: b06c27f1b913, src: evidence/j413/20261218-b1-sweep-b06c27f1.md, note: 8 GPU cores in the core mask}
   - {board: j413, version: m2-8c10g, state: working, who: team, kernel: 1ce5def3908e, src: evidence/j413/20261226-1ce5def3-hands-on.md, note: '10 GPU cores in the core mask (0x3ff, G14G B0 @ 1398 MHz)'}
   - {board: j415, version: m2-8c10g, state: working, who: outside tester, kernel: 7.3.0.aurora1-89, src: 'https://github.com/aurora-silicon/alarm-aurora/issues/970', note: installed with Beta 3}
-  - {board: j414s, version: m2-pro-10c16g, state: partial, who: team, src: evidence/j414s/20261207-linux-3384-rtkit-oslog.md, note: '10 CPUs in its device tree, adt-collection live/27.2/t6020-j414s.txt'}
+  - {board: j414s, version: m2-pro-10c16g, state: working, who: outside tester, kernel: de3d42b76e4f, src: evidence/j414s/20261226-omarchy-beta4-7.4.0-aurora22.md, note: '10 CPU / 16 GPU cores (G14S B1), Omarchy Beta 4 (7.4.0-aurora22, aura 1.0.0b23.2-1, OS fw 27.2), 0 failed units, 2-min deep sleep verified'}
   - {board: j414c, version: null, state: partial, who: outside tester, src: evidence/j414c/20261207-linux-4888-912462bb-deep-sleep.md}
   - {board: j416c, version: m2-max-12c30g, state: working, who: outside tester, kernel: c0a478db512b, src: 'https://github.com/aurora-silicon/linux/pull/4177', note: 30 GPU cores}
   - {board: j475c, version: null, state: partial, who: outside tester, src: 'https://github.com/aurora-silicon/linux/pull/6686', note: sensors read while running}

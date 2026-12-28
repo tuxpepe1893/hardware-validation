@@ -1,22 +1,25 @@
 # Status for j614s. Edit with tools/hv set; history: git log -p status/j614s.yml
 features:
   av1:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode
-    kernel: 84734bd09c79
-    note: stub 26.6.2. AV1 1080p HW decode bit-exact vs software (GStreamer v4l2slav1dec,
-      PSNR inf) and VA-API AV1 via avd.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. AV1 1080p 60 frames via v4l2slav1dec byte-identical to
+      ffmpeg software decode.
     state: working
   battery:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
-    kernel: 84734bd09c79
-    note: stub 26.6.2. macsmc-battery telemetry live and AC online; end threshold
-      80 stopped charging at 97% (Not charging), restore 100 resumed Charging.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#battery-and-charge-limit
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. macsmc-battery telemetry live (health Good, 311 cycles,
+      61.75 of 71.24 Wh). On the USB-C charger at 98.6 %: charge_behaviour inhibit-charge
+      stopped charging (0 A) and auto resumed it; end threshold 90 stopped it and
+      100 resumed it. The start threshold is read-only and follows the end threshold.
+      force-discharge not tried.'
     state: working
   bench-cpu:
     aura: 1.0.0b23.2
@@ -199,6 +202,16 @@ features:
       sleep and lid close/open. Force Touch: click sound plus a second click on a
       harder press; multi-finger gestures work (observed by the tester, nothing measured).'
     state: working
+  jpeg:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#jpeg
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Both JPEG encoders (NV12 in, 30 frames of 1080p, Y PSNR
+      43 dB) and both decoders (77 dB against ffmpeg decode) work. Feed NV12 directly:
+      via videoconvert from I420 the encoder produced a grey-only JPEG.'
+    state: working
   kbd-backlight:
     aura: 1.0.0b23.2
     by: halfdane
@@ -219,6 +232,18 @@ features:
       replug -> online 1; LED green at 100% (user observed); amber charging LED not
       observed.'
     state: partial
+  mic-lid-disconnect:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#microphone-and-the-lid
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. Real lid close for 14 s with a monitor attached (no suspend):
+      Internal Mic Jack off/on logged; the raw mic array stream (dont-reconnect) went
+      to exact digital silence while closed and resumed on the same stream at once
+      on opening; the processed sgv2.mic.j614 node leaves the graph on close and a
+      new stream works after.'
+    state: working
   mics:
     aura: 1.0.0b23.2
     by: halfdane
@@ -254,15 +279,17 @@ features:
       TRIM through dm-crypt): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261225-nvme.md'
     state: working
   nvram:
-    aura: 1.0.0b17
-    by: e-fu
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/issues/3315#issuecomment-7294745545
-    kernel: 844781f1
-    note: 'Receipt 2026-11-30: boot NOR NVRAM writes admitted, panel brightness persisted
-      across reboot. Startup-disk switch (aurora-bless) and reboot to macOS/recovery
-      not exercised.'
-    state: partial
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#boot-nvram-and-boot-volume
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. aurora-bless listed the volumes (Macintosh HD, Aurora
+      NixOS) and read the boot target; set-boot-macos --next made the next boot macOS
+      only, and after one restart from the macOS login screen Aurora booted by default;
+      stage firmware unchanged. NVRAM writes also seen via aurora-panel-nits (backlight-nits).
+      Recovery not tried.
+    state: working
   perf-pmu:
     aura: 1.0.0b23.2
     by: halfdane
@@ -283,6 +310,16 @@ features:
       readback. 14-thread load: power-saver 2616 MHz P cores, 16 W system; balanced
       and performance 4512 MHz, 28-29 W. Restored to balanced. Battery and GPU load
       not tested.'
+    state: working
+  prores:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#prores
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. v4l2proresenc wrote a valid 30-frame 1080p QuickTime file
+      (Y PSNR about 75 dB), v4l2proresdec decoded an ffmpeg prores_ks clip (46 dB
+      against ffmpeg decode after the 10-bit to I420 conversion).
     state: working
   reboot:
     aura: 1.0.0b23.2
@@ -316,13 +353,13 @@ features:
       wake source (1 of 4). Display, SD card and USB4 partner after resume not tested.'
     state: partial
   scaler:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#scaler
-    kernel: 84734bd09c79
-    note: stub 26.6.2. v4l2convert (apple-scaler) 1920x1080 NV12 -> 1280x720, output
-      frame verified correct (dimensions 1280x720, image content correct).
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#scaler
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. v4l2convert 1080p NV12 -> 720p NV12, 30 frames, 46.5 dB
+      PSNR against ffmpeg bicubic scale.
     state: working
   sdcard:
     aura: 1.0.0b23.2
@@ -413,26 +450,40 @@ features:
       not show whether sudo used it, lock screen not tried, no new enrolment on this
       kernel.
     state: partial
+  usb-pd:
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#usb-c-power-delivery
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. 65 W Lenovo charger negotiated 20 V / 3.25 A with a 65
+      W SMC input limit on all three USB-C ports (55 W through a dock); MagSafe 70
+      W gave 67.8 W. Battery read Charging at about 2.2 A / 29 W into the battery
+      from the left top port. Power out: a USB-C trackpad got 5 V as source on two
+      ports and enumerated; current not measured.'
+    state: working
   video:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode
-    kernel: 84734bd09c79
-    note: stub 26.6.2. AVD 1080p HW decode via GStreamer V4L2 stateless (v4l2slh264dec/h265dec/vp9dec)
-      bit-exact vs ffmpeg software decode (PSNR inf) for H.264, HEVC, VP9; VA-API
-      (libva v4l2-request) HEVC/VP9 via avd. H.264 VA-API refusal was a Baseline-profile
-      test clip, which ffmpeg does not accelerate via VA-API by design.
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode
+    kernel: 1ce5def3908e
+    note: Stub 27.2, NixOS. AVD stateless decode via GStreamer v4l2slh264dec/h265dec/vp9dec
+      of 1080p 60-frame clips is byte-identical to ffmpeg software decode for H.264,
+      HEVC and VP9. VA-API wrappers installed, not used.
     state: working
   video-enc:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode
-    kernel: 84734bd09c79
-    note: stub 26.6.2. AVE v4l2h264enc/v4l2h265enc produced valid 1080p streams (120/120
-      frames, visually correct vs source); MCTF pre-filter not exercised.
-    state: partial
+    aura: 1.0.0b23.2
+    by: halfdane
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-encode
+    kernel: 1ce5def3908e
+    note: 'Stub 27.2, NixOS. v4l2h264enc and v4l2h265enc produced valid 30-frame 1080p
+      streams (Y PSNR 39-58 dB depending on bitrate); with videoconvert in front the
+      H.264 encoder negotiates P010 and fails, NV12 forced works. MCTF device works
+      on its own: noisy clip through scaler -> AL8V -> MCTF -> scaler gives frames
+      1-29 about 1.9 dB closer to the clean source; encoder using it inline not tried.'
+    state: working
   wifi:
     aura: 1.0.0b23.2
     by: halfdane

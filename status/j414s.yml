@@ -1,5 +1,17 @@
 # Status for j414s. Edit with tools/hv set; history: git log -p status/j414s.yml
 features:
+  ane:
+    aura: 1.0.0b23.2-1
+    by: JJRPF
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-beta4-7.4.0-aurora22.md
+    kernel: de3d42b76e4f
+    note: Omarchy Beta 4 (7.4.0-aurora22), OS fw 27.2. 284000000.ane binds cleanly
+      (ane_t6021 + IOMMU + power domains) with zero kernel errors, but T602x currently
+      only has H14 request_firmware() (13.5 selene) and no 27.2 preload path wired
+      yet (no /dev/accel/accel0; omarchy-ane-firmware-fetch refuses on stub 27.2;
+      omarchy-ane-smoke fails 0/20).
+    state: partial
   battery:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -139,12 +151,13 @@ features:
   deep-sleep:
     aura: 1.0.0b23.2
     by: bttglc
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-deep-sleep.md
-    kernel: 1ce5def3908e
-    note: Aurora NixOS, OS fw 27.2. Four deep sleeps of 4 to 49 minutes in normal
-      use all woke on the same boot; boot object resumes 0 to 3 in one boot, GPU back
-      in 3.2 ms. Sleep power and external displays not tested.
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: Aurora NixOS test build (main + open changes), OS fw 27.2. 11 deep sleeps
+      of 20 s to 21 min in two starts, 0 failed; USB 3 stick back at 5 Gbit/s on all
+      three ports. A night of 12.6 h on 7.3.0-1ce5def took 3.6% of the battery. External
+      displays not tested.
     state: working
   desktop-smooth:
     aura: 1.0.0b23.2
@@ -202,15 +215,35 @@ features:
       holds DRM master.
     state: partial
   hdr:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. KDE HDR toggle works on eDP-1 (HDR and Wide Color
-      Gamut enabled, Allow EDR unsupported); mini-LED dimming and luminance were not
-      metered.
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: Aurora NixOS test build (main + open changes), OS fw 27.2. KWin offers HDR
+      on the built-in panel with the default command line (linux#8786, merged). By
+      eye, ten PQ bars from 1 to 1600 nits can all be told apart. Luminance and local
+      dimming not measured.
     state: partial
+  headphones:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: 'Aurora NixOS test build (main + open changes), OS fw 27.2. Wired headphones:
+      sound switches to the Headphones output by itself, left and right heard on the
+      correct side, back to the speakers after unplugging. cs42l84 rev 36.'
+    state: working
+  headphones-hiz:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: Headphones used here read Jack Impedance 63 ohm, below the 150 ohm where
+      the 3 V RMS mode starts; needs headphones above 150 ohm.
+    state: untested
   input:
     aura: 1.0.0b23.1-1-g839d6986
     by: bayasdev
@@ -246,6 +279,16 @@ features:
     kernel: 461837dc6091
     note: Fedora 45 -86, OS fw 27.2. Owner confirmed MagSafe 3 charging and charge
       LED working.
+    state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: 'Aurora NixOS test build (main + open changes), OS fw 27.2. Real lid close
+      with sleep held off: the sgv2.mic.j414 source goes away and is back in the first
+      reading after opening; a recording after opening has speech (peak -25.6 dB).'
     state: working
   mics:
     aura: 1.0.0b23.1-1-g839d6986
@@ -374,15 +417,16 @@ features:
       scaled 12 distinct 640x480 NV12 frames to 320x240 BGRA (SHA-256 verified).'
     state: working
   sensors-aop:
-    aura: 1.0.0b23.1-1-g839d6986
-    by: bayasdev
-    date: '2026-12-22'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md
-    kernel: 461837dc6091
-    note: Fedora 45 -86, OS fw 27.2. Six AOP IIO devices registered; ALS (lux + color
-      temp), ALS temp, and lid angle returned live values, while accel, devmotion6,
-      and gyro returned ENODATA on direct sysfs reads.
-    state: partial
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: Aurora NixOS test build (main + open changes), OS fw 27.2. Accelerometer,
+      gyro, lid angle, ambient light and colour temperature all return live values,
+      0 failed reads (accel, gyro and devmotion6 were ENODATA before linux#8649).
+      The orientation scale reads 0 without linux#8748 (open).
+    state: working
   sep:
     aura: 1.0.0b23.1
     by: JJRPF
@@ -444,6 +488,16 @@ features:
     kernel: 461837dc6091
     note: Fedora 45 -86, OS fw 27.2. Built-in Touch ID (fprintd, libfprint-1.94.100,
       /dev/sep-bio) worked for enrolment, unlock, sudo, and Polkit.
+    state: working
+  touchid-lid-disable:
+    aura: 1.0.0b23.2
+    by: bttglc
+    date: '2026-12-27'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md
+    kernel: 4cee64dedb0d
+    note: 'Aurora NixOS test build (main + open changes), OS fw 27.2. Real lid close
+      with sleep held off: fprintd lists 0 readers with the lid closed and 1 in the
+      first reading after opening.'
     state: working
   usb:
     aura: 1.0.0b23.1-1-g839d6986

@@ -7101,14 +7101,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 41,
+    "working": 45,
     "partial": 8,
     "broken": 2,
-    "untested": 18,
+    "untested": 14,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 41
+    "stale_working": 45
    },
    "features": {
     "boot": {
@@ -7169,12 +7169,12 @@
     "hdr": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#hdr",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md",
-     "kernel": "461837dc6091",
-     "aura": "1.0.0b23.1-1-g839d6986",
-     "note": "Fedora 45 -86, OS fw 27.2. KDE HDR toggle works on eDP-1 (HDR and Wide Color Gamut enabled, Allow EDR unsupported); mini-LED dimming and luminance were not metered.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
+     "aura": "1.0.0b23.2",
+     "note": "Aurora NixOS test build (main + open changes), OS fw 27.2. KWin offers HDR on the built-in panel with the default command line (linux#8786, merged). By eye, ten PQ bars from 1 to 1600 nits can all be told apart. Luminance and local dimming not measured.",
      "matches_pin": false
     },
     "notch": {
@@ -7232,6 +7232,28 @@
      "note": "Fedora 45 -86, OS fw 27.2. Manual aurora-speaker-upgrade switched AID14 to speakerguardd-v2 (macOS 26B123 tuning, 6 tas2764 amps); 5/5 silent pilots passed with 0 xruns and +0.018/-0.102 dB voicing parity; owner heard playback with external/BT audio excluded.",
      "matches_pin": false
     },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#headphones",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
+     "aura": "1.0.0b23.2",
+     "note": "Aurora NixOS test build (main + open changes), OS fw 27.2. Wired headphones: sound switches to the Headphones output by itself, left and right heard on the correct side, back to the speakers after unplugging. cs42l84 rev 36.",
+     "matches_pin": false
+    },
+    "headphones-hiz": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#headphones-hiz",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
+     "aura": "1.0.0b23.2",
+     "note": "Headphones used here read Jack Impedance 63 ohm, below the 150 ohm where the 3 V RMS mode starts; needs headphones above 150 ohm.",
+     "matches_pin": false
+    },
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#mics",
@@ -7241,6 +7263,17 @@
      "kernel": "461837dc6091",
      "aura": "1.0.0b23.1-1-g839d6986",
      "note": "Fedora 45 -86, OS fw 27.2. speakerguardd-v2 provisioned 3-mic array sgv2.mic.j414 (48 kHz, blob v2, health 0) as default PipeWire source with raw array internal; owner confirmed live capture.",
+     "matches_pin": false
+    },
+    "mic-lid-disconnect": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#mic-lid-disconnect",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
+     "aura": "1.0.0b23.2",
+     "note": "Aurora NixOS test build (main + open changes), OS fw 27.2. Real lid close with sleep held off: the sgv2.mic.j414 source goes away and is back in the first reading after opening; a recording after opening has speech (peak -25.6 dB).",
      "matches_pin": false
     },
     "camera": {
@@ -7318,6 +7351,17 @@
      "kernel": "461837dc6091",
      "aura": "1.0.0b23.1-1-g839d6986",
      "note": "Fedora 45 -86, OS fw 27.2. Built-in Touch ID (fprintd, libfprint-1.94.100, /dev/sep-bio) worked for enrolment, unlock, sudo, and Polkit.",
+     "matches_pin": false
+    },
+    "touchid-lid-disable": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#touchid-lid-disable",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
+     "aura": "1.0.0b23.2",
+     "note": "Aurora NixOS test build (main + open changes), OS fw 27.2. Real lid close with sleep held off: fprintd lists 0 readers with the lid closed and 1 in the first reading after opening.",
      "matches_pin": false
     },
     "sep": {
@@ -7445,12 +7489,12 @@
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#deep-sleep",
-     "date": "2026-12-25",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-deep-sleep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261225-nixos-deep-sleep.md",
-     "kernel": "1ce5def3908e",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
      "aura": "1.0.0b23.2",
-     "note": "Aurora NixOS, OS fw 27.2. Four deep sleeps of 4 to 49 minutes in normal use all woke on the same boot; boot object resumes 0 to 3 in one boot, GPU back in 3.2 ms. Sleep power and external displays not tested.",
+     "note": "Aurora NixOS test build (main + open changes), OS fw 27.2. 11 deep sleeps of 20 s to 21 min in two starts, 0 failed; USB 3 stick back at 5 Gbit/s on all three ports. A night of 12.6 h on 7.3.0-1ce5def took 3.6% of the battery. External displays not tested.",
      "matches_pin": false
     },
     "reboot": {
@@ -7484,6 +7528,17 @@
      "kernel": "7d329139b7c4",
      "aura": "1.0.0b23.2",
      "note": "Aurora NixOS, OS fw 27.2. APPLE SSD AP0512Z (fw 591.40.3, Btrfs over LUKS, flush_interval=0, fua=0): fio nocow 3,376 MB/s seqread, 2,930 MB/s seqwrite, 210k 4K randread IOPS (284k 4-job); online TRIM confirmed (+5.0 GiB drive discards after deleting 4 GiB file); 12/12 deep sleeps with zero storage errors.",
+     "matches_pin": false
+    },
+    "ane": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#ane",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-beta4-7.4.0-aurora22.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261226-omarchy-beta4-7.4.0-aurora22.md",
+     "kernel": "de3d42b76e4f",
+     "aura": "1.0.0b23.2-1",
+     "note": "Omarchy Beta 4 (7.4.0-aurora22), OS fw 27.2. 284000000.ane binds cleanly (ane_t6021 + IOMMU + power domains) with zero kernel errors, but T602x currently only has H14 request_firmware() (13.5 selene) and no 27.2 preload path wired yet (no /dev/accel/accel0; omarchy-ane-firmware-fetch refuses on stub 27.2; omarchy-ane-smoke fails 0/20).",
      "matches_pin": false
     },
     "video": {
@@ -7577,14 +7632,14 @@
      "matches_pin": false
     },
     "sensors-aop": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md#sensors-aop",
-     "date": "2026-12-22",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261222-fedora45-86.md",
-     "kernel": "461837dc6091",
-     "aura": "1.0.0b23.1-1-g839d6986",
-     "note": "Fedora 45 -86, OS fw 27.2. Six AOP IIO devices registered; ALS (lux + color temp), ALS temp, and lid angle returned live values, while accel, devmotion6, and gyro returned ENODATA on direct sysfs reads.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j414s/20261227-nixos-7.4.0-4cee64d.md",
+     "kernel": "4cee64dedb0d",
+     "aura": "1.0.0b23.2",
+     "note": "Aurora NixOS test build (main + open changes), OS fw 27.2. Accelerometer, gyro, lid angle, ambient light and colour temperature all return live values, 0 failed reads (accel, gyro and devmotion6 were ENODATA before linux#8649). The orientation scale reads 0 without linux#8748 (open).",
      "matches_pin": false
     },
     "kbd-backlight": {
@@ -8906,14 +8961,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 54,
-    "partial": 6,
+    "working": 55,
+    "partial": 5,
     "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 64,
     "working_on_pin": 0,
-    "stale_working": 54
+    "stale_working": 55
    },
    "features": {
     "boot": {
@@ -9566,15 +9621,14 @@
      "matches_pin": false
     },
     "desktop-smooth": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#desktop-smooth",
-     "date": "2026-12-24",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/7914",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md",
-     "kernel": "dae46dda",
-     "aura": "dev-8785b07e4bf4",
-     "note": "7.4.0-aurora9 (dae46dda, boot 733aa17d, matched DTB 57842faa397e0a10, DT dcp@28ec00000 [1,1,0,0]) + GNOME 51.2: overview 56.25-60.01 Hz, app_open 60.0 Hz (0 >1.5p), animation 59.71-60.0 Hz (0-2 >1.5p), pointer 59.86 Hz (1000 req, 1 >1.5p), glmark2 [build] 9092 FPS; hardware cursor planes 0 (0/496 samples, withheld by #7339 until fw27.2 opaque-X A352 0x4f is enabled on M1-M4 panels, tracked in linux#7914).",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261228-linux-7.4-fc696427-desktop-smooth.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261228-linux-7.4-fc696427-desktop-smooth.md",
+     "kernel": "fc696427efbc",
+     "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), merged main fc696427efbc (linux#8075 closing #7914, boot 1dacfdd0) + exact-head 499bbe57ff265c deep-sleep boot 56837b97: opaque X 0x4f set on boot & re-applied on deep-sleep resume (0 refusals), 1-plane/2-plane HW cursor id=41 + DPMS PASS_WITH_CURSOR (0xa16ef3c3/0x552b0d7a); post-sleep GNOME Wayland desktop-smooth v2: app_open 60.0 Hz (0 >1.5p), animation 60.0 Hz (0 >1.5p), GTK 60.0 Hz (0 >1.5p), pointer 59.86 Hz (1 >1.5p), hardware cursor planes 1, cursor active during motion 174/174, 0 splats, 0 failed units.",
      "matches_pin": false
     }
    }
@@ -15575,14 +15629,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 31,
-    "partial": 10,
+    "working": 37,
+    "partial": 8,
     "broken": 1,
-    "untested": 33,
+    "untested": 29,
     "na": 0,
     "applicable": 75,
     "working_on_pin": 0,
-    "stale_working": 31
+    "stale_working": 37
    },
    "features": {
     "boot": {
@@ -15717,6 +15771,17 @@
      "note": "Stub 27.2, NixOS. Default source sgv2.mic.j614 records: room -60.9 dBFS rms, voice -26 to -34 dBFS rms over 7 s. Low-power mic not checked.",
      "matches_pin": false
     },
+    "mic-lid-disconnect": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#mic-lid-disconnect",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#microphone-and-the-lid",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#microphone-and-the-lid",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. Real lid close for 14 s with a monitor attached (no suspend): Internal Mic Jack off/on logged; the raw mic array stream (dont-reconnect) went to exact digital silence while closed and resumed on the same stream at once on opening; the processed sgv2.mic.j614 node leaves the graph on close and a new stream works after.",
+     "matches_pin": false
+    },
     "camera": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#camera",
@@ -15798,12 +15863,12 @@
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#battery",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "stub 26.6.2. macsmc-battery telemetry live and AC online; end threshold 80 stopped charging at 97% (Not charging), restore 100 resumed Charging.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#battery-and-charge-limit",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#battery-and-charge-limit",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. macsmc-battery telemetry live (health Good, 311 cycles, 61.75 of 71.24 Wh). On the USB-C charger at 98.6 %: charge_behaviour inhibit-charge stopped charging (0 A) and auto resumed it; end threshold 90 stopped it and 100 resumed it. The start threshold is read-only and follows the end threshold. force-discharge not tried.",
      "matches_pin": false
     },
     "magsafe": {
@@ -15815,6 +15880,17 @@
      "kernel": "84734bd09c79",
      "aura": "1.0.0b20-gfaaeed17",
      "note": "stub 26.6.2. MagSafe 3: unplug -> macsmc-ac online 0 / battery Discharging, replug -> online 1; LED green at 100% (user observed); amber charging LED not observed.",
+     "matches_pin": false
+    },
+    "usb-pd": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#usb-pd",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#usb-c-power-delivery",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#usb-c-power-delivery",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. 65 W Lenovo charger negotiated 20 V / 3.25 A with a 65 W SMC input limit on all three USB-C ports (55 W through a dock); MagSafe 70 W gave 67.8 W. Battery read Charging at about 2.2 A / 29 W into the battery from the left top port. Power out: a USB-C trackpad got 5 V as source on two ports and enumerated; current not measured.",
      "matches_pin": false
     },
     "power-profiles": {
@@ -15908,14 +15984,14 @@
      "matches_pin": false
     },
     "nvram": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#nvram",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/3315#issuecomment-7294745545",
-     "url": "https://github.com/aurora-silicon/linux/issues/3315#issuecomment-7294745545",
-     "kernel": "844781f1",
-     "aura": "1.0.0b17",
-     "note": "Receipt 2026-11-30: boot NOR NVRAM writes admitted, panel brightness persisted across reboot. Startup-disk switch (aurora-bless) and reboot to macOS/recovery not exercised.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#boot-nvram-and-boot-volume",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#boot-nvram-and-boot-volume",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. aurora-bless listed the volumes (Macintosh HD, Aurora NixOS) and read the boot target; set-boot-macos --next made the next boot macOS only, and after one restart from the macOS login screen Aurora booted by default; stage firmware unchanged. NVRAM writes also seen via aurora-panel-nits (backlight-nits). Recovery not tried.",
      "matches_pin": false
     },
     "nvme": {
@@ -15932,45 +16008,67 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#video",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "stub 26.6.2. AVD 1080p HW decode via GStreamer V4L2 stateless (v4l2slh264dec/h265dec/vp9dec) bit-exact vs ffmpeg software decode (PSNR inf) for H.264, HEVC, VP9; VA-API (libva v4l2-request) HEVC/VP9 via avd. H.264 VA-API refusal was a Baseline-profile test clip, which ffmpeg does not accelerate via VA-API by design.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. AVD stateless decode via GStreamer v4l2slh264dec/h265dec/vp9dec of 1080p 60-frame clips is byte-identical to ffmpeg software decode for H.264, HEVC and VP9. VA-API wrappers installed, not used.",
      "matches_pin": false
     },
     "av1": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#av1",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "stub 26.6.2. AV1 1080p HW decode bit-exact vs software (GStreamer v4l2slav1dec, PSNR inf) and VA-API AV1 via avd.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-decode-and-av1-decode",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. AV1 1080p 60 frames via v4l2slav1dec byte-identical to ffmpeg software decode.",
      "matches_pin": false
     },
     "video-enc": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#video-enc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "stub 26.6.2. AVE v4l2h264enc/v4l2h265enc produced valid 1080p streams (120/120 frames, visually correct vs source); MCTF pre-filter not exercised.",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-encode",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#video-encode",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. v4l2h264enc and v4l2h265enc produced valid 30-frame 1080p streams (Y PSNR 39-58 dB depending on bitrate); with videoconvert in front the H.264 encoder negotiates P010 and fails, NV12 forced works. MCTF device works on its own: noisy clip through scaler -> AL8V -> MCTF -> scaler gives frames 1-29 about 1.9 dB closer to the clean source; encoder using it inline not tried.",
+     "matches_pin": false
+    },
+    "jpeg": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#jpeg",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#jpeg",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#jpeg",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. Both JPEG encoders (NV12 in, 30 frames of 1080p, Y PSNR 43 dB) and both decoders (77 dB against ffmpeg decode) work. Feed NV12 directly: via videoconvert from I420 the encoder produced a grey-only JPEG.",
+     "matches_pin": false
+    },
+    "prores": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#prores",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#prores",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#prores",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. v4l2proresenc wrote a valid 30-frame 1080p QuickTime file (Y PSNR about 75 dB), v4l2proresdec decoded an ffmpeg prores_ks clip (46 dB against ffmpeg decode after the 10-bit to I420 conversion).",
      "matches_pin": false
     },
     "scaler": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#scaler",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#scaler",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#scaler",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "stub 26.6.2. v4l2convert (apple-scaler) 1920x1080 NV12 -> 1280x720, output frame verified correct (dimensions 1280x720, image content correct).",
+     "date": "2026-12-27",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#scaler",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#scaler",
+     "kernel": "1ce5def3908e",
+     "aura": "1.0.0b23.2",
+     "note": "Stub 27.2, NixOS. v4l2convert 1080p NV12 -> 720p NV12, 30 frames, 46.5 dB PSNR against ffmpeg bicubic scale.",
      "matches_pin": false
     },
     "sdcard": {

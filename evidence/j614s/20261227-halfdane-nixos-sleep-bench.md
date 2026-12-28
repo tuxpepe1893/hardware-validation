@@ -333,7 +333,8 @@ The older receipt on this board (kernel `84734bd09c79`) had SME and SME2 enabled
 Opt-in: after adding `id_aa64pfr1.sme=2` to the kernel command line and rebooting, the same kernel reports `SYS_ID_AA64PFR1_EL1[27:24]: already set to 2`, `CPU features: detected: SME2` and `SME: minimum / maximum / default available vector length 64 bytes per vector`.
 `/proc/cpuinfo` then lists `sme`, `sme2` and the sub-features `smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 smei16i32 smebi32i32`, and `AT_HWCAP2` is `0x1a03fba6181` with SME and SME2 set.
 A small C program executing `smstart`, `rdsvl`, `zero {za}` and `smstop` exited 0 and reported a streaming vector length of 64 bytes (512 bits).
-No SIGILL or crash was logged in the first minutes of that boot, which only had the desktop session running.
+No SIGILL or crash was logged in that boot.
+A YouTube video played with sound in both Firefox and Chrome with SME exposed, with no crash.
 linux#6775 (merged) removes the implicit mask, but this kernel build still has it.
 
 ### Hardware AES engine
@@ -379,6 +380,158 @@ The low-power microphone was not looked at.
 A 3 s 440 Hz tone (amplitude 0.15, volume 0.5) was played to the `MacBook Pro Speakers` sink (`sgv2.voicing.j614`).
 The kernel logged `Speaker protection granted` at the start and `withdrawn: released by the owner` 8 s later, and `speakerguardd` logged `protection granted` with `report=ok`.
 No error was logged.
+
+## USB-C power delivery
+
+Chargers: the MagSafe 3 charger (70 W) and a Lenovo USB-C charger (65 W).
+The power supplies and Type-C ports map to the physical ports like this:
+
+| Physical port | `power_supply` | Type-C port |
+| --- | --- | --- |
+| MagSafe 3 | `tps6598x-source-psy-1-08` | port0 |
+| right side | `tps6598x-source-psy-2-0c` | port1 |
+| left side, top | `tps6598x-source-psy-1-0c` | port2 |
+| left side, lower | `tps6598x-source-psy-1-0a` | port3 |
+
+### Negotiated contracts and the SMC limit
+
+A sampler logged the supplies and ports every second while the charger was moved between ports.
+
+| Source | Contract | `macsmc-ac` input power limit |
+| --- | --- | --- |
+| MagSafe 70 W | 20 V, 3.39 A | 67.8 W |
+| Lenovo 65 W, right port, direct | 20 V, 3.25 A | 65.0 W |
+| Lenovo 65 W, left lower port, direct | 20 V, 3.25 A | 65.0 W |
+| Lenovo 65 W, left top port, direct | 20 V, 3.25 A | 65.0 W |
+| Lenovo 65 W through a USB-C dock (both left ports) | 20 V, 2.75 A | 55.0 W |
+
+With MagSafe and a USB-C charger plugged in together, both supplies show online and the SMC limit follows MagSafe (67.8 W).
+Every unplug gave `Discharging` with the Mac staying up, and every plug-in renegotiated within 1 to 2 s.
+`macsmc-ac` showed `online=1 limit=0` for one second at the start of one negotiation.
+
+### Charging
+
+At 95 % by energy the battery stayed `Not charging` with 0 A on the USB-C charger (the SMC reports `capacity=100` there and does not start recharging).
+After a load drained it to an SMC capacity of 99 % (94.03 % by energy) and the charger was plugged into the left top port, the battery read `Charging`:
+
+| Reading | Value |
+| --- | --- |
+| battery current and voltage | 2.19 to 2.24 A at 13.09 to 13.10 V (about 29 W into the battery) |
+| `macsmc-ac` power in | 39.8 to 42.5 W (the rest is the system load) |
+| contract | 20 V, 3.25 A, limit 65.0 W |
+| energy | 94.03 % to 94.16 % in 12 s, time to full about 19 to 21 minutes |
+
+### Power out
+
+A USB-C Magic Trackpad (USB 2 device) on the left lower and left top ports: the Mac took the source role at the default 5 V level and the device enumerated and worked.
+On the right port the Mac advertised 3.0 A (`power_operation_mode` `3.0A`), the left ports advertised the default level.
+Current delivered to the device was not measured.
+
+## Media engines
+
+Test material: a 1920x1080 30 fps `testsrc2` clip generated locally with ffmpeg (60 frames, 2 s) and encoded with `libx264`, `libx265`, `libvpx-vp9` and `libsvtav1` for the decoders; 30 frames of the same raw clip for the encoders.
+Pipelines are GStreamer `gst-launch-1.0` with the V4L2 elements from the system plugin directory, run from a `nix-shell` with the stock GStreamer plugins, because the system GStreamer here has no core elements (`filesrc` is missing).
+The V4L2 stateless decoders register on the `avd-proc` device.
+No kernel error was logged during any of these runs.
+
+### Video decode and AV1 decode
+
+Hardware decode to I420 compared byte for byte with ffmpeg software decode (`cmp`):
+
+| Codec | Element | Frames | Result |
+| --- | --- | --- | --- |
+| H.264 High | `v4l2slh264dec` | 60 | identical |
+| HEVC | `v4l2slh265dec` | 60 | identical |
+| VP9 | `v4l2slvp9dec` | 60 | identical |
+| AV1 | `v4l2slav1dec` | 60 | identical |
+
+Each 187 MB decode took 0.13 to 0.17 s including writing the file.
+The VA-API wrappers (`vah264dec`, `vavp9dec`, `vaav1dec`, `vah264enc` and others from `libva-v4l2request`) are installed and were not used.
+
+### Video encode
+
+Y-plane PSNR against the source, measured per frame on decoded output (every 7th pixel), 30 frames each:
+
+| Encoder | Settings | Size | Y PSNR min / mean |
+| --- | --- | --- | --- |
+| `v4l2h264enc` (Baseline) | default | 484 KB | 37.9 / 39.5 dB |
+| `v4l2h264enc` | `video_bitrate=20000000` | 1.54 MB | 43.2 / 48.9 dB |
+| `v4l2h265enc` | default | 548 KB | 40.8 / 41.7 dB |
+| `v4l2h265enc` | `video_bitrate=20000000` | 2.15 MB | 53.4 / 57.8 dB |
+
+All streams decode with ffmpeg to 30 frames.
+With `videoconvert` in front, `v4l2h264enc` negotiates P010 and fails with `Tried to capture in P010, but device returned format NV12`; with `video/x-raw,format=NV12` forced it works (the HEVC encoder worked both ways).
+
+MCTF pre-filter (`Apple AVE MCTF`, `/dev/video19`): it works on Apple lossless `AL8V` frames (1920x1080 only) and has the controls `mctf_level` (-1 to 31) and `mctf_strength` (0 to 24).
+Chain with `v4l2-ctl` streaming: 30 noisy 1080p NV12 frames (ffmpeg `noise` filter on the test clip) -> scaler to `AL8V` -> MCTF with `mctf_level=8,mctf_strength=16` -> scaler back to NV12.
+The scaler round trip NV12 -> `AL8V` -> NV12 is byte-identical to the input.
+With the MCTF in the chain the first frame comes out unchanged and frames 1 to 29 get closer to the clean clip: Y PSNR against the clean source 39.1 to 39.3 dB against 37.3 dB for the noisy input.
+The encoder using the filter inline was not tried.
+
+### Scaler
+
+`v4l2convert`, 1080p NV12 to 720p NV12, 30 frames: output size matches 30 frames of 1280x720, and its PSNR against ffmpeg's bicubic scale is 46.5 dB.
+
+### JPEG
+
+The Mac has two JPEG encoders and two JPEG decoders.
+Encode from a native NV12 source, 30 frames of 1080p each, both encoder devices: 77.6 KB per frame, `yuvj420p`, Y PSNR 43.2 / 43.3 dB (min / mean).
+Decode of one ffmpeg JPEG, both decoder devices: output is not byte-identical to ffmpeg's decode, PSNR against it is 77.0 dB.
+When the source is converted with `videoconvert` from I420, `v4l2jpegenc` negotiated a grey-only JPEG, and with NV12 forced `videoconvert` also applied a range conversion (the Y PSNR against the limited-range source dropped to 23 dB), so feed it NV12 directly.
+
+### ProRes
+
+Encode with `v4l2proresenc` into a QuickTime file: ffprobe reports `prores` profile `Proxy`, 30 frames, 16.2 MB, Y PSNR about 75 dB against the source.
+Decode with `v4l2proresdec` of an ffmpeg `prores_ks` profile 3 clip (30 frames): output size equal to ffmpeg's decode, PSNR 46.1 dB against it after the 10-bit to I420 conversion.
+
+## Battery and charge limit
+
+`macsmc-battery` telemetry is live: health `Good`, 311 cycles, full capacity 61.75 Wh of 71.24 Wh design (86.7 %), voltage 13.09 V while charging.
+The tests ran on the Lenovo 65 W USB-C charger (the dock was still attached) with the battery at 98.6 % by energy, as `root` through sysfs:
+
+| Step | Status | Battery current |
+| --- | --- | --- |
+| start | `Charging` | 0.66 A |
+| `charge_behaviour` = `inhibit-charge` | `Not charging` | 0 A |
+| `charge_behaviour` = `auto` | `Charging` | 0.62 A |
+| `charge_control_end_threshold` = 90 (below the level) | `Not charging` | 0 A |
+| `charge_control_end_threshold` = 100 | `Charging` | 0.70 A |
+
+`charge_control_start_threshold` is a read-only file: writing to it fails with `Permission denied` even as root, and its value follows the end threshold (85 after setting 90, 100 after setting 100).
+The `charge_behaviour` file also lists `force-discharge` and `auto-discharge`; they were not tried.
+Earlier, at 95 % by energy with the SMC reporting 100 %, the battery stayed `Not charging` on the charger until it fell to an SMC capacity of 99 % (see USB-C power delivery).
+
+## Microphone and the lid
+
+The lid was closed with the monitor attached (KDE did not sleep: `Lid action was suppressed because an external monitor is present`) while two streams recorded with `node.dont-reconnect=true` (so PipeWire could not move them to another source): the processed `MacBook Pro Microphone` (`sgv2.mic.j614`) and the raw array (`sgv2.mic.raw.j614`).
+The person counted aloud until the lid closed, and no Bluetooth headset was in use.
+Lid closed at 13:08:10 and opened at 13:08:24.
+The log has `speakerguardd-session: mic: Internal Mic Jack off: the microphone is off` at the close and `Internal Mic Jack on: the microphone is on` at the open.
+The internal display DCP logged `enable_backlight: 0` and `disabling M3` at the close and `power off -> on` at the open.
+
+| Stream | Lid open | Lid closed (14 s) | After opening |
+| --- | --- | --- | --- |
+| raw array | room noise, about -58 to -82 dBFS | exact digital silence: 100 % zero samples, -90.3 dBFS | the same stream resumed at once, -64 to -74 dBFS |
+| processed `sgv2.mic.j614` | speech about -26 to -46 dBFS | the stream ended at the close (the node leaves the PipeWire graph) | a new stream recorded the room at -66.8 dBFS later |
+
+About 40 s after the lid opened the raw stream's noise floor fell to about -90 dBFS with 40 to 60 % zero samples while the lid was open and the person had stopped talking; not looked into.
+A first recording without `dont-reconnect` kept receiving speech while the lid was closed because the stream moved to another source, and is not used.
+
+## Boot NVRAM and boot volume
+
+`aurora-bless` (needs root) read and wrote the boot variables:
+
+| Command | Result |
+| --- | --- |
+| `--list-volumes` | `1) Macintosh HD` and `*2) Aurora NixOS` (the default is marked) |
+| `--get-boot` | `Aurora NixOS` |
+| `--set-boot-macos --next -y` | `Will set volume Macintosh HD as the boot target for next boot only` |
+| `--get-boot --next` | `Macintosh HD` |
+
+After `systemctl reboot` at 13:12:37 the Mac booted macOS once (the person stopped at the macOS login screen and restarted from the Apple menu with no keys held), and the Aurora boot at 13:13:52 came up by default without the boot picker.
+The stage firmware was unchanged by the macOS visit: stage 1 `1.0.0b23`, stage 2 `1.0.0b23.2`, os-fw 27.2.
+The NVRAM write path was also seen at work earlier: `aurora-panel-nits` logged `stored 91 nits in NVRAM backlight-nits` while the display was dimmed.
+Rebooting into recovery was not tried.
 
 ## Input (observation by the person at the machine)
 

@@ -50,6 +50,16 @@ parts:
     erase_block_bytes: 4096
     driver: read and write
     driver_where: 'drivers/spi/spi-apple-qspi-policy.h; drivers/mtd/spi-nor (Macs with spi-apple)'
+  nor-macronix-8m:
+    kind: nvram_flash
+    maker: Macronix
+    name: 'SPI NOR flash (SFDP rev 1.6, 1-byte manufacturer id only)'
+    jedec_id: c2
+    size_bytes: 8388608
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: 'drivers/mtd/spi-nor (Macs with spi-apple)'
+    note: 'spi-nor sysfs exposes manufacturer=macronix and jedec_id=c2 with SFDP rev 1.6 (8 MiB, 4 KiB erase block); full 3-byte JEDEC id not read'
   nor-ef6514:
     kind: nvram_flash
     maker: Winbond

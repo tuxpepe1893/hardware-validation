@@ -123,18 +123,18 @@ features:
     kernel: de3d42b7
     state: working
   desktop-smooth:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-24'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261223-linux-7.4-aurora9-mics-opencl.md
-    issue: https://github.com/aurora-silicon/linux/issues/7914
-    kernel: dae46dda
-    note: '7.4.0-aurora9 (dae46dda, boot 733aa17d, matched DTB 57842faa397e0a10, DT
-      dcp@28ec00000 [1,1,0,0]) + GNOME 51.2: overview 56.25-60.01 Hz, app_open 60.0
-      Hz (0 >1.5p), animation 59.71-60.0 Hz (0-2 >1.5p), pointer 59.86 Hz (1000 req,
-      1 >1.5p), glmark2 [build] 9092 FPS; hardware cursor planes 0 (0/496 samples,
-      withheld by #7339 until fw27.2 opaque-X A352 0x4f is enabled on M1-M4 panels,
-      tracked in linux#7914).'
-    state: partial
+    aura: 1.0.0b23.2
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261228-linux-7.4-fc696427-desktop-smooth.md
+    kernel: fc696427efbc
+    note: 'FW 27.2 (mBoot-20457.41.3), merged main fc696427efbc (linux#8075 closing
+      #7914, boot 1dacfdd0) + exact-head 499bbe57ff265c deep-sleep boot 56837b97:
+      opaque X 0x4f set on boot & re-applied on deep-sleep resume (0 refusals), 1-plane/2-plane
+      HW cursor id=41 + DPMS PASS_WITH_CURSOR (0xa16ef3c3/0x552b0d7a); post-sleep
+      GNOME Wayland desktop-smooth v2: app_open 60.0 Hz (0 >1.5p), animation 60.0
+      Hz (0 >1.5p), GTK 60.0 Hz (0 >1.5p), pointer 59.86 Hz (1 >1.5p), hardware cursor
+      planes 1, cursor active during motion 174/174, 0 splats, 0 failed units.'
+    state: working
   device-security:
     aura: 1.0.0b23.3
     date: '2026-12-25'
