@@ -186,7 +186,7 @@ T6040 · 3 nm, second generation · G16S GPU · 1 video encode and 1 ProRes engi
 |---|---|---|---|---|---|---|---|
 | 12 (8P+4E) | 16 | [MacBook Pro (14-inch, M4 Pro)](Boards/j614s.md#versions-of-this-mac) `j614s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (outside tester, kernel `84734bd09c79`)](evidence/j614s) |
 | 12 (8P+4E) | 16 | [Mac mini (M4 Pro, 2024)](Boards/j773s.md#versions-of-this-mac) `j773s` | 24, 48, 64 GB | 273 GB/s | 512 GB, 1, 2, 4, 8 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (outside tester, kernel `940c982ce629`)](https://github.com/aurora-silicon/linux/issues/1479) |
-| 14 (10P+4E) | 20 | [MacBook Pro (16-inch, M4 Pro)](Boards/j616s.md#versions-of-this-mac) `j616s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `8062547142f4`)](Boards/j616s.md#validation) |
+| 14 (10P+4E) | 20 | [MacBook Pro (16-inch, M4 Pro)](Boards/j616s.md#versions-of-this-mac) `j616s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `ec75a78e4884`)](Boards/j616s.md#validation) |
 | 14 (10P+4E) | 20 | [MacBook Pro (14-inch, M4 Pro)](Boards/j614s.md#versions-of-this-mac) `j614s` | 24, 48 GB | 273 GB/s | 512 GB, 1, 2, 4 TB | nano-texture glass | ✅ [started (outside tester, kernel `1ce5def3908e`)](evidence/j614s/20261225-power-gpu-stub.md) |
 | 14 (10P+4E) | 20 | [Mac mini (M4 Pro, 2024)](Boards/j773s.md#versions-of-this-mac) `j773s` | 24, 48, 64 GB | 273 GB/s | 512 GB, 1, 2, 4, 8 TB | Ethernet 1 Gb or 10 Gb | ✅ [started (outside tester)](https://github.com/aurora-silicon/aura/pull/795) |
 
