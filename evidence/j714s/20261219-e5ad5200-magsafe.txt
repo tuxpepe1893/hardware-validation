@@ -1,0 +1,43 @@
+j714s magsafe — 2026-12-19 (power + charging)
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0; Aura stage2 1.0.0b21.3; OS FW 27.2; adapter: Apple 96W, MagSafe 3 cable
+== macsmc-ac
+  online: 0
+  type: Mains
+  power_now: 537
+  input_power_limit: 0
+== macsmc-battery
+  type: Battery
+  status: Discharging
+  voltage_now: 13099000
+  current_now: -448000
+  power_now: -5868000
+  capacity: 100
+== tps6598x-source-psy-1-08
+  online: 0
+  type: USB
+  usb_type: [C] PD
+  voltage_now: 0
+  current_now: 0
+  current_max: 0
+== typec
+port0: [sink] [device] 
+port1: source [sink] host [device] 
+port2: source [sink] host [device] 
+== smc log on attach
+Dec 19 01:17:56 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/aceElec.cpp:1162:         Elec: Elec Cause 0x0
+Dec 19 01:17:57 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/aceElec.cpp:1162:         Elec: Elec Cause 0x8000
+Dec 19 01:17:57 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/aceElec.cpp:1162:         Elec: Elec Cause 0x80
+Dec 19 01:17:58 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/aceCommon.cpp:4364: Notf: A3 uvdmDone
+Dec 19 01:19:06 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/aceElec.cpp:1162:         Elec: Elec Cause 0x0
+
+Observed: PD 20V x 4.69A (~94W) negotiated on port0 (sink-only = MagSafe), AC online, system powered.
+Audible hum in 3.5mm headphones while on AC (MagSafe and USB-C), none on battery -> PSU ground loop.
+
+=== charging test (battery drained by build load to SMC 93% / UPower 88%)
+01:39:36 ac=1 status=Charging cap=93 I=1243mA P=15W V=12843mV ac_in=23W pd=20Vx4690mA
+01:39:41 ac=1 status=Charging cap=93 I=1865mA P=24W V=12907mV ac_in=34W pd=20Vx4690mA
+01:39:46 ac=1 status=Charging cap=93 I=2152mA P=27W V=12950mV ac_in=35W pd=20Vx4690mA
+01:40:35 ac=1 status=Charging cap=93 I=2206mA P=28W ac_in=35W
+UPower: state charging, percentage: 88.1867%
+MagSafe LED (user): steady amber while charging
+Note: kernel capacity (SMC) 93% vs UPower/GNOME 88% (energy_now/energy_full) at the same moment

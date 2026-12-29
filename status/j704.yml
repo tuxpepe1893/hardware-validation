@@ -51,6 +51,19 @@ features:
       plasmalogin active and the KDE greeter visible, with no manual ESP edits. The
       old installer protocol linux entry was the 1-CPU path (#551).
     state: working
+  boot-attestation:
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261226-boot-attestation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 7.3.0-1-100-ARCH
+    note: Saved-default (7.3.0-1-100-ARCH + 1.0.0b23.2) zero-reboot live SEP attestation
+      collected — sealed AURMBL01 MBL parses clean (DTB+U-Boot witnesses MATCH,
+      secboot-policy == advisory policy string), sep_csr/sep_syskeys/sep_pnon all
+      OK, DAK anchored to live device; remains partial pending enforcing-boot attestation,
+      /dev/tpm0, release keys/CoRIM, and dcrt.
+    state: partial
   camera:
     aura: 1.0.0b23
     by: rjianwei
@@ -59,6 +72,16 @@ features:
     kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
     note: apple-isp 4a0000000.isp (/dev/video0) captured 5/5 1280x720 JPEG frames
       via PipeWire pipewiresrc in 1.08 s (mean luma 129.9)
+    state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b23.2
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-capture-privacy-overlay.md
+    kernel: 7.3.0-1-100-ARCH
+    note: kernel capture_privacy matrix on tty session; mode=1 camera=on -> eDP-1/
+      video0/pcmC0D0c =kernel; mic/camera/both indicator transitions verified
+      (style=auto dot), ratchets refuse downgrade; DPMS-off leg untested (no
+      compositor this boot)
     state: working
   center-stage:
     aura: 1.0.0b19
@@ -115,6 +138,15 @@ features:
     kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
     note: mem_sleep s2idle [deep]; 25 s unplugged lid-close cycle passed (suspend_stats
       success=1, fail=0); SEP/BT FLR/Wi-Fi/NVMe/GPU/DCP recovered with 0 faults
+    state: working
+  device-security:
+    aura: 1.0.0b23.2
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-device-security.md
+    kernel: 7.3.0-1-100-ARCH
+    note: fwupd 2.1.10-2.5 fwupdmgr security --force --json reported 17 HSI attrs incl.
+      Apple.Sep=found, Apple.Stage1Manifest=found, Iommu=enabled, BootserviceVars=locked;
+      BootChain/FullSecurity/Uefi.SecureBoot not-enabled = advisory default (expected)
     state: working
   display:
     aura: 1.0.0b23
@@ -201,14 +233,14 @@ features:
       no J704 tracker yet, so left untested
     state: untested
   hdmi-out:
-    aura: 1.0.0b23
-    by: rjianwei
-    date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
-    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
-    note: Native HDMI-A-1 (3aae00000.dcp) 3840x2160@60 (8-bit+dither, HDMI 2.0 18
-      Gbps link) + clamshell lid-close (DPMS deferred) and reopen; USB-C DP-2 4K60
-      10-bit also passed
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-hdmi-monitor.md
+    kernel: 7.3.0-1-100-ARCH
+    note: re-verified current build — HDMI-A-1 connected, 31 modes incl.
+      1080p@100 preferred on a 1080p monitor (EDID max TMDS 230 MHz); DP-1/2/3
+      idle. Earlier 4K60 + clamshell evidence stands
     state: working
   hdr:
     aura: 1.0.0b19
@@ -220,12 +252,14 @@ features:
       check against reference content yet
     state: partial
   headphones:
-    aura: 1.0.0b23
-    by: o1Vega
-    date: '2026-12-20'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
-    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
-    note: Stub 27.2. PipeWire auto-switch and 3.5 mm playback passed.
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-headphones-jack.md
+    kernel: 7.3.0-1-100-ARCH
+    note: re-verified on current build — TRRS plug sets Headphone/Headset Mic Jack
+      + Switch on, PipeWire auto-routes to HiFi__Headphones__sink, unplug returns
+      default to sgv2.voicing.j704; Jack Impedance reads 0 (see evidence)
     state: working
   input:
     aura: 1.0.0b19
@@ -254,13 +288,25 @@ features:
     note: brightness 0/128/255 written to /sys/class/leds/kbd_backlight (max 255)
     state: working
   magsafe:
-    aura: 1.0.0b23
-    by: o1Vega
-    date: '2026-12-20'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
-    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
-    note: Stub 27.2. Charging and amber LED passed. Green LED untested.
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-usb-pd-magsafe.md
+    kernel: 7.3.0-1-100-ARCH
+    note: MagSafe charging re-verified on current build — PD contract 20 V/3.26 A,
+      macsmc-ac online, battery charging; green LED still untested (needs full pack).
+      20 December (o1Vega), charging and amber LED passed, see
+      20261220-o1vega-87d21ba7.md
     state: partial
+  mic-lid-disconnect:
+    aura: 1.0.0b23.2
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-mic-lid-disconnect.md
+    kernel: 7.3.0-1-100-ARCH
+    note: real lid close under systemd-inhibit handle-lid-switch; Internal Mic Jack
+      on->off, sgv2.mic.j704 source removed, capture bit-exact silence (-99 dBFS)
+      for the ~25 s closed window, full recovery on reopen
+    state: working
   mics:
     aura: 1.0.0b23
     by: rjianwei
@@ -290,6 +336,15 @@ features:
       apple,stockholm-nci): NCI 1.0 controller, manufacturer 0x04, firmware 41010160,
       0 RF interfaces; parked off. No /sys/class/nfc/ exposed.'
     state: partial
+  nvram:
+    aura: 1.0.0b23.2
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-nvram-read.md
+    kernel: 7.3.0-1-100-ARCH
+    note: mtd3=nvram (1 MiB); aurora-nvram 0.2.5-aurora.1 read rc=0, 44 vars incl.
+      boot-volume/boot-command/boot-breadcrumbs; read-only pass (write path
+      covered on j274/j313/j813)
+    state: working
   notch:
     aura: 1.0.0b23
     by: tony-nexartis
@@ -380,6 +435,18 @@ features:
       MiB write read back with matching sha256, 0 mmc errors; non-default cmdline,
       stub 27.2
     state: working
+  secure-boot:
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261226-272-secure-boot-enforce.md
+    kernel: 7.3.0-1-100-ARCH
+    note: T8142/ALARM; enforce chain verified on a custom-built stage2
+      (Aura v1.0.0b23 + SECBOOT=enforce) — stock stage2 1.0.0b23.2 stays
+      advisory; trial UKIs needed the aurora-platform#215 cmdline
+      workaround; e5c re-signed control inconclusive (tamper corrupts
+      gzipped U-Boot); stage2-commit masked during trials
+    state: partial
   sensors-aop:
     aura: 1.0.0b23
     by: tony-nexartis
@@ -450,6 +517,15 @@ features:
     note: Enrolled Touch ID matched on unlock, lid-reopen, and post-deep-sleep with
       SAVE_LOCKOUT + TemplatesUpdated persisted (562-572 ms)
     state: working
+  touchid-lid-disable:
+    aura: 1.0.0b23.2
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-touchid-lid-disable.md
+    kernel: 7.3.0-1-100-ARCH
+    note: real lid close under systemd-inhibit handle-lid-switch; fprintd-list device
+      count 1->0 while closed (~30 s), back to 1 on reopen; libfprint lid-switch drop-in
+      active
+    state: working
   usb:
     aura: 1.0.0b19
     by: wyr1028
@@ -462,13 +538,16 @@ features:
       No host exists when nothing with a data role is attached'
     state: working
   usb-pd:
-    aura: 1.0.0b23
-    by: o1Vega
-    date: '2026-12-20'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md
-    kernel: 87d21ba70286a32ecef3ab0d64bebcfa9a997ac1
-    note: Stub 27.2. Direct charging on all 3 ports. HP TB3 dock passthrough failed.
-      Fast charge and power to devices untested.
+    aura: 1.0.0b23.2
+    by: Claudius762
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-usb-pd-magsafe.md
+    kernel: 7.3.0-1-100-ARCH
+    note: MagSafe charger negotiated 20 V/3.26 A (65.2 W) PD contract on one port,
+      other 3 tps6598x ports correctly offline; charging ~50 W into battery.
+      Fast-charge flag and power-to-devices still untested. 20 December (o1Vega),
+      direct charging on all 3 USB-C ports, HP TB3 dock passthrough failed, see
+      20261220-o1vega-87d21ba7.md
     state: partial
   usb4-pcie:
     by: EliasJernberg

@@ -6923,16 +6923,303 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 0,
+    "working": 26,
     "partial": 0,
     "broken": 0,
-    "untested": 61,
+    "untested": 35,
     "na": 0,
     "applicable": 61,
     "working_on_pin": 0,
-    "stale_working": 0
+    "stale_working": 26
    },
-   "features": {}
+   "features": {
+    "boot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#boot",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#boot-to-desktop-boot",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#boot-to-desktop-boot",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy (linux-aurora 7.3.0.aurora22-1). Boots cleanly to Hyprland Wayland desktop on default cmdline with 0 failed systemd units.",
+     "matches_pin": false
+    },
+    "display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#display",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#internal-display--backlight-display",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#internal-display--backlight-display",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. Internal eDP panel card*-eDP-1 connected at native 2880x1864@60 with apple-panel-bl backlight (0..500).",
+     "matches_pin": false
+    },
+    "gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#gpu",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20824132",
+     "url": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20824132",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy (Mesa d3ab9bb2a08). OpenGL ES 3.2 (Apple M2 G14G B0) and Borealis Vulkan 1.4.370 pass 3/3 runs with zero GPU faults.",
+     "matches_pin": false
+    },
+    "wifi": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#wifi",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#wi-fi-wifi",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#wi-fi-wifi",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. brcmfmac (BCM4387 14e4:4433, apple,snake) live on 5 GHz (5240 MHz, -53 dBm, 866.6 MBit/s RX / 650.0 MBit/s TX).",
+     "matches_pin": false
+    },
+    "bluetooth": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#bluetooth",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#bluetooth-bluetooth",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#bluetooth-bluetooth",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. hci_bcm4377 (BCM4387 14e4:5f71, hci0) powers on cleanly and starts LE discovery with 0 kernel errors.",
+     "matches_pin": false
+    },
+    "input": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#input",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#keyboard-trackpad--force-touch-input",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#keyboard-trackpad--force-touch-input",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. Built-in Apple MTP keyboard, multi-touch trackpad, Force Touch haptic (hid_magicmouse + hid_apple_mtp_haptic), and kbd_backlight active in Wayland.",
+     "matches_pin": false
+    },
+    "touchid-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#touchid-internal",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#secure-enclave-sep--built-in-touch-id-touchid-internal",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#secure-enclave-sep--built-in-touch-id-touchid-internal",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple_sep restored 1 enrolled Touch ID identity across reboot, passed unlock preflight, and verified live (match mode 0x88).",
+     "matches_pin": false
+    },
+    "sep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#sep",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#secure-enclave-sep--built-in-touch-id-touchid-internal",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#secure-enclave-sep--built-in-touch-id-touchid-internal",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple_sep 25e400000.sep ready in 3118 ms (12 endpoints, key store open, xART writes ENABLED); /dev/sep-{attest,bio,bio-rearm,key,pnon}, apple-sep TRNG 32 B /dev/hwrng read OK.",
+     "matches_pin": false
+    },
+    "smc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#smc",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. 14 hwmon devices (macsmc_hwmon, macsmc_soc_die, macsmc_battery, macsmc_ac, nvme, 6x tas2764, 3x tps6598x), Apple SMC power/lid events, macsmc-rtc (rtc0) and apple-pmu-rtc (rtc1); fanless Air, RTC wake not exercised.",
+     "matches_pin": false
+    },
+    "battery": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#battery",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. macsmc-battery Charging (22%, 11.32 V, 55.32/65.66 Wh, charge_control_end_threshold=100, charge_behaviour auto/inhibit/force/auto-discharge) and macsmc-ac online=1.",
+     "matches_pin": false
+    },
+    "power-profiles": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#power-profiles",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. power-profiles-daemon active with performance, balanced (active), and power-saver profiles (cpufreq driver).",
+     "matches_pin": false
+    },
+    "cpufreq": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#cpufreq",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#cpu-frequency-scaling-cpufreq",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#cpu-frequency-scaling-cpufreq",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-cpufreq (schedutil) on policy0 (600-2424 MHz) and policy4 (660-3504 MHz); both clusters idle down and reach full hardware max under pinned load.",
+     "matches_pin": false
+    },
+    "cpuidle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#cpuidle",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#cpu-idle-states-cpuidle",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#cpu-idle-states-cpuidle",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. All 8 cores enter deep CPU PD state cleanly (>95% residency across normal uptime).",
+     "matches_pin": false
+    },
+    "perf-pmu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#perf-pmu",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#cpu-performance-counters-perf-pmu",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#cpu-performance-counters-perf-pmu",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple_blizzard_pmu (type 10, cpu0-3) and apple_avalanche_pmu (type 11, cpu4-7) bound; perf_event_open HW cycles and instructions verified 8/8 cores (Blizzard IPC 0.67, Avalanche IPC 0.74).",
+     "matches_pin": false
+    },
+    "nvme": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#nvme",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#internal-nvme-storage-nvme",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#internal-nvme-storage-nvme",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. APPLE SSD AP0512Z (465.9G, 4K/2T discard) passed 4 MiB dd conv=fsync write + sha256sum read-back match on btrfs root; sleep flush not separately exercised.",
+     "matches_pin": false
+    },
+    "ane": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#ane",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#neural-engine-ane",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#neural-engine-ane",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. ane_t6021 (26a000000.ane, /dev/accel/accel0, ABI 2, h14_ane_fw_bia_j4xx.macho) passed 3/3 omarchy-ane-smoke add-fixture runs (60/60 bit-exact golden SHA-256, min 0.169 ms, median 0.199-0.327 ms, 0 errors) plus 15,000-call burst (median 0.097 ms).",
+     "matches_pin": false
+    },
+    "video": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#video",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20823216",
+     "url": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20823216",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy (avd-fw 0.2.aurora4-1, libva-v4l2_request-avd). AVD H.264 (720p & 4K), HEVC (720p) and VP9 (720p) match software decode frame checksums 3/3 runs.",
+     "matches_pin": false
+    },
+    "video-enc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#video-enc",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091",
+     "url": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-ave H.264 (41.28 dB), HEVC 8-bit (40.95 dB) and HEVC Main 10 P010 (51.80-53.31 dB) verified; MCTF pre-filter not separately exercised.",
+     "matches_pin": false
+    },
+    "jpeg": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#jpeg",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091",
+     "url": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-jpeg-enc and apple-jpeg-dec hardware roundtrip passes 3/3 runs (40.62 dB PSNR).",
+     "matches_pin": false
+    },
+    "prores": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#prores",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#hardware-prores-prores",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#hardware-prores-prores",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-prores-encode passes 3/3 runs (Discussion #105) and apple-prores-decode verified via V4L2 M2M to P216 at 68.99 dB PSNR (4,151 FPS).",
+     "matches_pin": false
+    },
+    "scaler": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#scaler",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091",
+     "url": "https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-scaler M2M 1280x720 to 640x360 passes 3/3 runs with zero errors.",
+     "matches_pin": false
+    },
+    "sensors-aop": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#sensors-aop",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#aop-sensors-sensors-aop",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#aop-sensors-sensors-aop",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. All 6 AOP IIO sensor devices live with physical readings (ALS lux/colortemp, ALS temp, lid angle, accel, devmotion6, gyro).",
+     "matches_pin": false
+    },
+    "kbd-backlight": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#kbd-backlight",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#keyboard-backlight-kbd-backlight",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#keyboard-backlight-kbd-backlight",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. /sys/class/leds/kbd_backlight (max_brightness 255) online with verified live write/read-back (0->1->0).",
+     "matches_pin": false
+    },
+    "crypto-aes": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#crypto-aes",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#hardware-aes-crypto-engine-crypto-aes",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#hardware-aes-crypto-engine-crypto-aes",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-sio-aes-crypto bound; ecb/cbc/ctr(aes) selftest passed in /proc/crypto.",
+     "matches_pin": false
+    },
+    "nfc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#nfc",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#nfc-nfc",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#nfc-nfc",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy. apple-stockholm 3-08 bound (NCI 1.0 controller, manufacturer 0x04, firmware 950102d2, 5 RF interfaces; parked off).",
+     "matches_pin": false
+    },
+    "cpu-info": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md#cpu-info",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#cpu-identification-cpu-info",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#cpu-identification-cpu-info",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Stub 13.5, system FW 27.3 beta, Omarchy (linux-aurora 7.3.0.aurora22-1). 4x Blizzard-M2 (0.60-2.424 GHz) + 4x Avalanche-M2 (0.66-3.504 GHz), all 8 cores online.",
+     "matches_pin": false
+    }
+   }
   },
   "j493": {
    "name": "MacBook Pro 13\" M2",
@@ -8974,11 +9261,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "stub-272": {
@@ -8994,11 +9282,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#display",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "notch": {
@@ -9050,11 +9339,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#gpu",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
@@ -9124,11 +9414,12 @@
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#camera",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "capture-privacy-overlay": {
@@ -9144,11 +9435,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#wifi",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "wifi-6ghz": {
@@ -9164,21 +9456,23 @@
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#bluetooth",
-     "date": "2026-12-25",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261225-linux-7.4-aurora21-b233-final.md",
-     "kernel": "80625471",
-     "aura": "1.0.0b23.3",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
+     "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "input": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#input",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "touchid-internal": {
@@ -9216,11 +9510,12 @@
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#sep",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "secure-boot": {
@@ -9256,21 +9551,23 @@
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#smc",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#battery",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "magsafe": {
@@ -9336,31 +9633,34 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#s2idle",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#deep-sleep",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "reboot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#reboot",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "nvram": {
@@ -9376,11 +9676,12 @@
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#nvme",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "ane": {
@@ -9396,11 +9697,12 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#video",
-     "date": "2026-12-26",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261226-linux-7.4-aurora22-b232-final.md",
-     "kernel": "de3d42b7",
+     "date": "2026-12-29",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261229-linux-7.4-aurora26-b232.md",
+     "kernel": "19fb5b8d3841",
      "aura": "1.0.0b23.2",
+     "note": "FW 27.2 (mBoot-20457.41.3), public signed 7.4.0-aurora26 (19fb5b8d3841, boot b63f1b79) + aura 1.0.0b23.2 + U-Boot ge42101402032: deep=5/5, s2idle=1/1, gpu_across_sleep=4/4 (Apple M3 G15G C0), video=2/2 H.264/HEVC 600/600 bit-exact, 15/15 USB Wi-Fi modules load/unload, SEP/camera/BT/NVMe/SMC/battery/input OK, apfs vermagic OK, 0 splats, 0 failed units.",
      "matches_pin": false
     },
     "av1": {
@@ -15629,14 +15931,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 37,
-    "partial": 8,
-    "broken": 1,
+    "working": 39,
+    "partial": 7,
+    "broken": 0,
     "untested": 29,
     "na": 0,
     "applicable": 75,
     "working_on_pin": 0,
-    "stale_working": 37
+    "stale_working": 39
    },
    "features": {
     "boot": {
@@ -15783,15 +16085,14 @@
      "matches_pin": false
     },
     "camera": {
-     "state": "broken",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#camera",
-     "date": "2026-12-27",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#camera",
-     "issue": "https://github.com/aurora-silicon/linux/issues/8785",
-     "url": "https://github.com/aurora-silicon/linux/issues/8785",
-     "kernel": "1ce5def3908e",
-     "aura": "1.0.0b23.2",
-     "note": "Stub 27.2, NixOS. No /dev/video0, no video source in PipeWire, apple-isp not bound and no isp node in the live device tree (only the ISP firmware reserved-memory regions); never worked on this install, works in macOS on this unit. Another J614s worked on the Fedora kernel 84734bd09c79 with aura 1.0.0b20 and stub 26.6.2.",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261228-omarchy-touchid-camera.md#camera",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261228-omarchy-touchid-camera.md#camera",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. apple-isp bound to 580000000.isp, /dev/video0 card MacBook Pro Camera (1920x1080 NV12, 30 fps). 5-frame v4l2-ctl stream-mmap capture gave live non-black frames; PipeWire source present; live image observed by owner. Owner reports image quality is not great; no denoise filter, Center Stage/modes not tested.",
      "matches_pin": false
     },
     "wifi": {
@@ -15828,14 +16129,14 @@
      "matches_pin": false
     },
     "touchid-internal": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#touchid-internal",
-     "date": "2026-12-27",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#touch-id",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#touch-id",
-     "kernel": "1ce5def3908e",
-     "aura": "1.0.0b23.2",
-     "note": "Stub 27.2, NixOS. Two fingers enrolled on the SEP sensor, fprintd-verify returned verify-match; pam_fprintd is in the sudo stack but the journal does not show whether sudo used it, lock screen not tried, no new enrolment on this kernel.",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261228-omarchy-touchid-camera.md#touch-id-built-in-sensor",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261228-omarchy-touchid-camera.md#touch-id-built-in-sensor",
+     "kernel": "06e433eff824",
+     "aura": "1.0.0b21-gb31fa7f6",
+     "note": "Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. right-index-finger enrolled on the SEP sensor on this kernel; fprintd-list shows it and /run/omarchy-mac/touchid is ready. Lock screen unlocked by finger through omarchy-lock-fingerprint (apple_sep match, scrd unlock policy satisfied). sudo -k true prompted for the finger, passed with no password (exit 0, journal apple_sep match). Not tested: polkit by finger, suspend/resume, enrolment across reboot.",
      "matches_pin": false
     },
     "sep": {
@@ -20029,14 +20330,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 41,
-    "partial": 13,
+    "working": 46,
+    "partial": 15,
     "broken": 0,
-    "untested": 22,
+    "untested": 15,
     "na": 0,
     "applicable": 76,
     "working_on_pin": 0,
-    "stale_working": 41
+    "stale_working": 46
    },
    "features": {
     "boot": {
@@ -20131,12 +20432,12 @@
     "hdmi-out": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#hdmi-out",
-     "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md",
-     "kernel": "b06c27f1b913f0993baccfb5a29d00a80d2e64f1",
-     "aura": "1.0.0b23",
-     "note": "Native HDMI-A-1 (3aae00000.dcp) 3840x2160@60 (8-bit+dither, HDMI 2.0 18 Gbps link) + clamshell lid-close (DPMS deferred) and reopen; USB-C DP-2 4K60 10-bit also passed",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-hdmi-monitor.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-hdmi-monitor.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "re-verified current build — HDMI-A-1 connected, 31 modes incl. 1080p@100 preferred on a 1080p monitor (EDID max TMDS 230 MHz); DP-1/2/3 idle. Earlier 4K60 + clamshell evidence stands",
      "matches_pin": false
     },
     "display-audio": {
@@ -20209,12 +20510,12 @@
     "headphones": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#headphones",
-     "date": "2026-12-20",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md",
-     "kernel": "87d21ba70286a32ecef3ab0d64bebcfa9a997ac1",
-     "aura": "1.0.0b23",
-     "note": "Stub 27.2. PipeWire auto-switch and 3.5 mm playback passed.",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-headphones-jack.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-headphones-jack.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "re-verified on current build — TRRS plug sets Headphone/Headset Mic Jack + Switch on, PipeWire auto-routes to HiFi__Headphones__sink, unplug returns default to sgv2.voicing.j704; Jack Impedance reads 0 (see evidence)",
      "matches_pin": false
     },
     "mics": {
@@ -20228,6 +20529,17 @@
      "note": "pw-record on sgv2.mic.j704 captured 1.94 s 48 kHz mono (peak 294/32767, rms 73.6)",
      "matches_pin": false
     },
+    "mic-lid-disconnect": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#mic-lid-disconnect",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-mic-lid-disconnect.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-mic-lid-disconnect.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "real lid close under systemd-inhibit handle-lid-switch; Internal Mic Jack on->off, sgv2.mic.j704 source removed, capture bit-exact silence (-99 dBFS) for the ~25 s closed window, full recovery on reopen",
+     "matches_pin": false
+    },
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#camera",
@@ -20237,6 +20549,17 @@
      "kernel": "b06c27f1b913f0993baccfb5a29d00a80d2e64f1",
      "aura": "1.0.0b23",
      "note": "apple-isp 4a0000000.isp (/dev/video0) captured 5/5 1280x720 JPEG frames via PipeWire pipewiresrc in 1.08 s (mean luma 129.9)",
+     "matches_pin": false
+    },
+    "capture-privacy-overlay": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#capture-privacy-overlay",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-capture-privacy-overlay.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-capture-privacy-overlay.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "kernel capture_privacy matrix on tty session; mode=1 camera=on -> eDP-1/ video0/pcmC0D0c =kernel; mic/camera/both indicator transitions verified (style=auto dot), ratchets refuse downgrade; DPMS-off leg untested (no compositor this boot)",
      "matches_pin": false
     },
     "center-stage": {
@@ -20305,6 +20628,17 @@
      "note": "Enrolled Touch ID matched on unlock, lid-reopen, and post-deep-sleep with SAVE_LOCKOUT + TemplatesUpdated persisted (562-572 ms)",
      "matches_pin": false
     },
+    "touchid-lid-disable": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#touchid-lid-disable",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-touchid-lid-disable.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-touchid-lid-disable.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "real lid close under systemd-inhibit handle-lid-switch; fprintd-list device count 1->0 while closed (~30 s), back to 1 on reopen; libfprint lid-switch drop-in active",
+     "matches_pin": false
+    },
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#sep",
@@ -20314,6 +20648,40 @@
      "kernel": "b06c27f1b913f0993baccfb5a29d00a80d2e64f1",
      "aura": "1.0.0b23",
      "note": "apple_sep 30a600000.sep ready with 12 endpoints; survived lid-reopen and deep sleep (the enclave is back from its sleep request)",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#secure-boot",
+     "date": "2026-12-26",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261226-272-secure-boot-enforce.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261226-272-secure-boot-enforce.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "T8142/ALARM; enforce chain verified on a custom-built stage2 (Aura v1.0.0b23 + SECBOOT=enforce) — stock stage2 1.0.0b23.2 stays advisory; trial UKIs needed the aurora-platform#215 cmdline workaround; e5c re-signed control inconclusive (tamper corrupts gzipped U-Boot); stage2-commit masked during trials",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#device-security",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-device-security.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "fwupd 2.1.10-2.5 fwupdmgr security --force --json reported 17 HSI attrs incl. Apple.Sep=found, Apple.Stage1Manifest=found, Iommu=enabled, BootserviceVars=locked; BootChain/FullSecurity/Uefi.SecureBoot not-enabled = advisory default (expected)",
+     "matches_pin": false
+    },
+    "boot-attestation": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#boot-attestation",
+     "date": "2026-12-26",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261226-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261226-boot-attestation.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "Saved-default (7.3.0-1-100-ARCH + 1.0.0b23.2) zero-reboot live SEP attestation collected — sealed AURMBL01 MBL parses clean (DTB+U-Boot witnesses MATCH, secboot-policy == advisory policy string), sep_csr/sep_syskeys/sep_pnon all OK, DAK anchored to live device; remains partial pending enforcing-boot attestation, /dev/tpm0, release keys/CoRIM, and dcrt.",
      "matches_pin": false
     },
     "smc": {
@@ -20341,23 +20709,23 @@
     "magsafe": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#magsafe",
-     "date": "2026-12-20",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md",
-     "kernel": "87d21ba70286a32ecef3ab0d64bebcfa9a997ac1",
-     "aura": "1.0.0b23",
-     "note": "Stub 27.2. Charging and amber LED passed. Green LED untested.",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-usb-pd-magsafe.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-usb-pd-magsafe.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "MagSafe charging re-verified on current build — PD contract 20 V/3.26 A, macsmc-ac online, battery charging; green LED still untested (needs full pack). 20 December (o1Vega), charging and amber LED passed, see 20261220-o1vega-87d21ba7.md",
      "matches_pin": false
     },
     "usb-pd": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#usb-pd",
-     "date": "2026-12-20",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261220-o1vega-87d21ba7.md",
-     "kernel": "87d21ba70286a32ecef3ab0d64bebcfa9a997ac1",
-     "aura": "1.0.0b23",
-     "note": "Stub 27.2. Direct charging on all 3 ports. HP TB3 dock passthrough failed. Fast charge and power to devices untested.",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-usb-pd-magsafe.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-usb-pd-magsafe.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "MagSafe charger negotiated 20 V/3.26 A (65.2 W) PD contract on one port, other 3 tps6598x ports correctly offline; charging ~50 W into battery. Fast-charge flag and power-to-devices still untested. 20 December (o1Vega), direct charging on all 3 USB-C ports, HP TB3 dock passthrough failed, see 20261220-o1vega-87d21ba7.md",
      "matches_pin": false
     },
     "power-profiles": {
@@ -20455,6 +20823,17 @@
      "url": "https://github.com/aurora-silicon/linux/discussions/142#discussioncomment-20289901",
      "kernel": "14e63160a54a",
      "note": "5 consecutive warm reboots back to the desktop (prs85 = prs84 + two debug patches); non-default cmdline, stub 27.2",
+     "matches_pin": false
+    },
+    "nvram": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#nvram",
+     "date": "2026-12-28",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-nvram-read.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261228-nvram-read.md",
+     "kernel": "7.3.0-1-100-ARCH",
+     "aura": "1.0.0b23.2",
+     "note": "mtd3=nvram (1 MiB); aurora-nvram 0.2.5-aurora.1 read rc=0, 44 vars incl. boot-volume/boot-command/boot-breadcrumbs; read-only pass (write path covered on j274/j313/j813)",
      "matches_pin": false
     },
     "nvme": {
@@ -20730,14 +21109,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 53,
-    "partial": 8,
+    "working": 58,
+    "partial": 7,
     "broken": 3,
-    "untested": 15,
+    "untested": 11,
     "na": 0,
     "applicable": 79,
     "working_on_pin": 0,
-    "stale_working": 53
+    "stale_working": 58
    },
    "features": {
     "boot": {
@@ -20868,6 +21247,28 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: VK_KHR_cooperative_matrix live-verified on G17S B1: cooperative_matrix.khr_a.subgroupscope.length 30/30 supported PASS + add.float16_float16 6/6 PASS (0 faults).",
+     "matches_pin": false
+    },
+    "speakers": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#speakers",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-speakers.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-speakers.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2: sink 'MacBook Pro Speakers' (sgv2.voicing.j714) via speakerguardd v2; left-only/right-only tones heard on correct sides at 15%; protection granted while playing, 0 frames over capacity. Sense binding not bound (no LSID companion).",
+     "matches_pin": false
+    },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#headphones",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-headphones.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-headphones.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2: 3.5mm headset detected (Headphone + Headset Mic jack); L/R correct, music clean on battery; replug auto-switches. First plug after boot: card profile stayed off ('Failed to set verb HiFi'); manual set-card-profile HiFi crashed wireplumber (SEGV in libspa-alsa, backtrace in evidence), worked after restart. Hum on AC only (PSU ground loop).",
      "matches_pin": false
     },
     "mics": {
@@ -21070,6 +21471,17 @@
      "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
      "note": "RTB-1 9017509234a5: macsmc-battery 100% (Full, 83 cycles), aurora-diag PASS.",
+     "matches_pin": false
+    },
+    "magsafe": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#magsafe",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-magsafe.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-magsafe.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2: Apple 96W on MagSafe 3: PD 20V x 4.69A on port0 (sink-only), AC online; charging from 93% ramps 1.2 -> 2.2A+, status Charging, steady amber LED.",
      "matches_pin": false
     },
     "usb-pd": {
@@ -21337,14 +21749,14 @@
      "matches_pin": false
     },
     "sdcard": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#sdcard",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
-     "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: sdhci-pci 0000:02:00.0 (Genesys Logic GL9755 [17a0:9755] rev 2, mmc0, ADMA 64-bit) bound cleanly; no SDXC card inserted for read/write test.",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-sdcard.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-sdcard.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2, Aura stage2 1.0.0b21.3: GL9755 [17a0:9755] sdhci-pci; two Samsung SDXC 119G cards detected as UHS-I SDR104, automount OK, hotplug x3 clean; O_DIRECT read ~83-93 MB/s, write ~20-27 MB/s (card-limited), read-back OK.",
      "matches_pin": false
     },
     "wake-on-lan": {
@@ -21372,12 +21784,23 @@
     "kbd-backlight": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#kbd-backlight",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
-     "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: /sys/class/leds/kbd_backlight (max=255) live write/readback verified (128 -> 64 -> 128).",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-kbd-backlight.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-kbd-backlight.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2: kbd_backlight (max 255) set via UPower 0 -> 255 -> 128 without root; sysfs tracked each step and the backlight visibly went off, full and back.",
+     "matches_pin": false
+    },
+    "cam-privacy-led": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#cam-privacy-led",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-cam-privacy-led.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-cam-privacy-led.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2: apple-isp /dev/video0 1080p NV12 streamed 5 s; green LED on while streaming, off after stop.",
      "matches_pin": false
     },
     "crypto-aes": {

@@ -1,0 +1,28 @@
+                Stack trace of thread 5685:
+                #0  0x0000ffff35c976a4 n/a (libspa-alsa.so + 0xc76a4)
+                #1  0x0000ffff35c73658 n/a (libspa-alsa.so + 0xa3658)
+                #2  0x0000ffff35be462c n/a (libspa-alsa.so + 0x1462c)
+                #3  0x0000ffff36e13e88 n/a (libpipewire-module-client-device.so + 0x3e88)
+                #4  0x0000ffff4eb184e0 n/a (libpipewire-module-protocol-native.so + 0x84e0)
+                #5  0x0000ffff4eb18d7c n/a (libpipewire-module-protocol-native.so + 0x8d7c)
+                #6  0x0000ffff4f555a48 n/a (libspa-support.so + 0x5a48)
+                #7  0x0000ffff501d6a24 n/a (libpipewire-0.3.so.0 + 0xa6a24)
+                #8  0x0000ffff4ffa8978 n/a (libc.so.6 + 0x88978)
+                #9  0x0000ffff5000e75c n/a (libc.so.6 + 0xee75c)
+                
+                Stack trace of thread 5647:
+                #0  0x0000ffff4d1940ec n/a (liblua.so.5.5 + 0x140ec)
+                #1  0x0000ffff4d195a70 n/a (liblua.so.5.5 + 0x15a70)
+                #2  0x0000ffff4d195c94 n/a (liblua.so.5.5 + 0x15c94)
+                #3  0x0000ffff4d196754 n/a (liblua.so.5.5 + 0x16754)
+                #4  0x0000ffff4d18adcc lua_gc (liblua.so.5.5 + 0xadcc)
+                #5  0x0000ffff4d214dec n/a (libwireplumber-module-lua-scripting.so + 0x24dec)
+                #6  0x0000ffff503ea2e0 g_closure_invoke (libgobject-2.0.so.0 + 0x1a2e0)
+                #7  0x0000ffff5049525c n/a (libwireplumber-0.5.so.0 + 0x3525c)
+                #8  0x0000ffff50493258 n/a (libwireplumber-0.5.so.0 + 0x33258)
+                #9  0x0000ffff50297320 n/a (libglib-2.0.so.0 + 0x67320)
+                #10 0x0000ffff5029b100 n/a (libglib-2.0.so.0 + 0x6b100)
+                #11 0x0000ffff5029c00c g_main_loop_run (libglib-2.0.so.0 + 0x6c00c)
+        Signal: 11 (SEGV) si_code: SEGV_MAPERR
+     Timestamp: Sat 2026-12-19 01:10:45 EET (14s ago)
+    Executable: /usr/bin/wireplumber

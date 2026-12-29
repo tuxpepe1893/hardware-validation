@@ -1,0 +1,34 @@
+j714s speakers validation — 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+packages: aurora-audio 4.1.aurora2-31;pipewire 1:1.6.11-2.7;wireplumber 0.5.21-1;bankstown 1.1.0-1;lsp-plugins-lv2 1.2.37-1.1;alsa-ucm-conf-aurora 10.aurora2-15;
+
+=== aplay -l
+card 1: AppleJ714 [MacBook Pro J714], device 0: Primary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: AppleJ714 [MacBook Pro J714], device 1: Secondary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+=== sink
+  * media.class = "Audio/Sink"
+  * node.description = "MacBook Pro Speakers"
+  * node.name = "sgv2.voicing.j714"
+
+=== test
+Stereo 440 Hz tone, -26 dBFS, 1.5 s, left-only then right-only, sink 'MacBook Pro Speakers' (sgv2.voicing.j714) at 15% volume, via pw-play.
+Result (listener): audible, left-only tone from left speaker, right-only tone from right speaker; channel mapping correct; no crackle reported.
+
+=== speakerguardd (this boot, during playback)
+Dec 19 01:09:56 alarm speakerguardd[5571]: nothing plays: protection released, granted again when a stream starts
+Dec 19 01:09:56 alarm speakerguardd-session[5751]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=ok
+Dec 19 01:09:56 alarm speakerguardd[5571]: protection ready: every check holds; the protect stage idles until a stream starts
+Dec 19 01:09:58 alarm speakerguardd-session[5751]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+Dec 19 01:09:58 alarm speakerguardd[5571]: engine sense binding: not bound: the unit has no LSID companion
+Dec 19 01:09:58 alarm speakerguardd[5571]: protection granted
+Dec 19 01:09:58 alarm speakerguardd-session[5751]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+Dec 19 01:09:58 alarm speakerguardd[5571]: wake: the first 2385 frames (49.7 ms) held until the amps played; 0 frames over capacity since start
+Dec 19 01:10:04 alarm speakerguardd-session[5751]: speakerguardd-session: granted=1 links=1 carrier=1 play=0 report=ok
+Dec 19 01:10:04 alarm speakerguardd[5571]: nothing plays: protection released, granted again when a stream starts
+Dec 19 01:10:04 alarm speakerguardd-session[5751]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=ok
+Dec 19 01:10:05 alarm speakerguardd[5571]: protection ready: every check holds; the protect stage idles until a stream starts

@@ -1,0 +1,47 @@
+j714s sdcard validation — 2026-12-19
+kernel: linux-aurora 7.3.0.aurora1-73 = aurora-silicon/linux e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+aura: package 1.0.0b21.r20261217-2; /chosen aura-stage1 1.0.0b23, aura-stage2 1.0.0b21.3; OS FW 27.2; u-boot 2026.07-aurora-src.20261217203151-g2b7cca5bb0c8
+model: Apple MacBook Pro (14-inch, M5 Pro, 2026)
+cmdline: root=UUID=<redacted> rw rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+
+=== uname -a
+Linux alarm 7.3.0-1-73-ARCH #1 SMP PREEMPT_DYNAMIC Thu, 17 Dec 2026 05:57:11 +0000 aarch64 GNU/Linux
+
+=== lspci -nnk -s 02:00.0
+02:00.0 SD Host controller [0805]: Genesys Logic, Inc GL9755 SD Host Controller [17a0:9755] (rev 02)
+	Subsystem: Genesys Logic, Inc GL9755 SD Host Controller [17a0:9755]
+	Kernel driver in use: sdhci-pci
+	Kernel modules: sdhci_pci
+
+=== kernel log (mmc/sdhci/exfat, this boot)
+[   20.694692] alarm kernel: sdhci-pci 0000:02:00.0: SDHCI controller found [17a0:9755] (rev 2)
+[   20.694873] alarm kernel: sdhci-pci 0000:02:00.0: enabling device (0000 -> 0002)
+[   20.720009] alarm kernel: mmc0: SDHCI controller on PCI [0000:02:00.0] using ADMA 64-bit
+[   23.706203] alarm kernel: mmc0: new UHS-I speed SDR104 SDXC card at address 0001
+[   23.734065] alarm kernel: mmcblk0: mmc0:0001 ED4QT 119 GiB
+[   23.736012] alarm kernel:  mmcblk0: p1
+[   28.923037] alarm kernel: exFAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+
+=== card
+name: ED4QT
+type: SD
+manfid: 0x00001b
+oemid: 0x534d
+date: 11/2018
+ssr: 00000000080000000400c0000f053c00  (C10, U3)
+NAME          SIZE FSTYPE  TRAN
+mmcblk0     119.3G iso9660 mmc
+└─mmcblk0p1 119.2G exfat   mmc
+
+=== throughput (O_DIRECT, 4M blocks)
+read 200MiB existing file: 209715200 bytes (210 MB, 200 MiB) copied, 2.51334 s, 83.4 MB/s
+write 256MiB (oflag=direct,fsync): 268435456 bytes (268 MB, 256 MiB) copied, 13.5521 s, 19.8 MB/s
+read back 256MiB: 268435456 bytes (268 MB, 256 MiB) copied, 3.38899 s, 79.2 MB/s
+
+=== earlier in session (previous boot, same kernel)
+- Card A ED4QT (2018, C10/U3): SDR104, automount OK, read 92.7 MB/s on 3 files
+- Card B ED2S5 (2021, C10/U3/V30, 100% full): SDR104, automount OK, read 9-14 MB/s
+- Re-inserted card A after card B: 92.7 MB/s again -> card B slowness is the card, not the host
+- Hot remove/insert x3 clean. One-time during swap:
+  "mmc0: tuning failed at 205 MHz SSC, running SDR104 at 200 MHz without SSC" — no throughput impact observed
+- exFAT "not properly unmounted" on card A was pre-existing dirty flag; cleared with fsck.exfat, clean on remount

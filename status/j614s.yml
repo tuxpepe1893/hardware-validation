@@ -74,17 +74,17 @@ features:
       guarantee.
     state: working
   camera:
-    aura: 1.0.0b23.2
-    by: halfdane
-    date: '2026-12-27'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#camera
-    issue: https://github.com/aurora-silicon/linux/issues/8785
-    kernel: 1ce5def3908e
-    note: Stub 27.2, NixOS. No /dev/video0, no video source in PipeWire, apple-isp
-      not bound and no isp node in the live device tree (only the ISP firmware reserved-memory
-      regions); never worked on this install, works in macOS on this unit. Another
-      J614s worked on the Fedora kernel 84734bd09c79 with aura 1.0.0b20 and stub 26.6.2.
-    state: broken
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261228-omarchy-touchid-camera.md#camera
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. apple-isp bound to 580000000.isp,
+      /dev/video0 card MacBook Pro Camera (1920x1080 NV12, 30 fps). 5-frame v4l2-ctl
+      stream-mmap capture gave live non-black frames; PipeWire source present; live
+      image observed by owner. Owner reports image quality is not great; no denoise
+      filter, Center Stage/modes not tested.
+    state: working
   cpu-info:
     aura: 1.0.0b23.2
     by: halfdane
@@ -440,16 +440,18 @@ features:
       (27.3 per adt-collection#20).
     state: working
   touchid-internal:
-    aura: 1.0.0b23.2
-    by: halfdane
-    date: '2026-12-27'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#touch-id
-    kernel: 1ce5def3908e
-    note: Stub 27.2, NixOS. Two fingers enrolled on the SEP sensor, fprintd-verify
-      returned verify-match; pam_fprintd is in the sudo stack but the journal does
-      not show whether sudo used it, lock screen not tried, no new enrolment on this
-      kernel.
-    state: partial
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261228-omarchy-touchid-camera.md#touch-id-built-in-sensor
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. right-index-finger enrolled
+      on the SEP sensor on this kernel; fprintd-list shows it and /run/omarchy-mac/touchid
+      is ready. Lock screen unlocked by finger through omarchy-lock-fingerprint (apple_sep
+      match, scrd unlock policy satisfied). sudo -k true prompted for the finger,
+      passed with no password (exit 0, journal apple_sep match). Not tested: polkit
+      by finger, suspend/resume, enrolment across reboot.'
+    state: working
   usb-pd:
     aura: 1.0.0b23.2
     by: halfdane

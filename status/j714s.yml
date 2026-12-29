@@ -65,6 +65,15 @@ features:
       11-suite PASS (41 pass / 0 warn / 0 fail / 4 skip), execmem-confine 1768 mappings
       0 violations, 0 failed units, 0 Oops/WARN/BUG, 0 DCP probe crashes.'
     state: working
+  cam-privacy-led:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-cam-privacy-led.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: apple-isp /dev/video0 1080p NV12 streamed 5 s;
+      green LED on while streaming, off after stop.'
+    state: working
   camera:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -251,6 +260,18 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: internal XDR mini-LED panel exposes HDR via
       dcp (apple-dcp fw 27.2.0, aurora-diag eDP-1 WORKS).'
     state: working
+  headphones:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-headphones.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: 3.5mm headset detected (Headphone + Headset Mic
+      jack); L/R correct, music clean on battery; replug auto-switches. First plug
+      after boot: card profile stayed off (''Failed to set verb HiFi''); manual set-card-profile
+      HiFi crashed wireplumber (SEGV in libspa-alsa, backtrace in evidence), worked
+      after restart. Hum on AC only (PSU ground loop).'
+    state: working
   input:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -272,13 +293,24 @@ features:
       errors.'
     state: working
   kbd-backlight:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: /sys/class/leds/kbd_backlight (max=255) live
-      write/readback verified (128 -> 64 -> 128).'
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-kbd-backlight.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: kbd_backlight (max 255) set via UPower 0 -> 255
+      -> 128 without root; sysfs tracked each step and the backlight visibly went
+      off, full and back.'
+    state: working
+  magsafe:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-magsafe.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: Apple 96W on MagSafe 3: PD 20V x 4.69A on port0
+      (sink-only), AC online; charging from 93% ramps 1.2 -> 2.2A+, status Charging,
+      steady amber LED.'
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b21.3
@@ -418,15 +450,16 @@ features:
       M2M convert PASS (v4l2convert 640x480 NV12 -> 320x240 NV12), 0 kernel errors.'
     state: working
   sdcard:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: sdhci-pci 0000:02:00.0 (Genesys Logic GL9755
-      [17a0:9755] rev 2, mmc0, ADMA 64-bit) bound cleanly; no SDXC card inserted for
-      read/write test.'
-    state: partial
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-sdcard.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2, Aura stage2 1.0.0b21.3: GL9755 [17a0:9755] sdhci-pci;
+      two Samsung SDXC 119G cards detected as UHS-I SDR104, automount OK, hotplug
+      x3 clean; O_DIRECT read ~83-93 MB/s, write ~20-27 MB/s (card-limited), read-back
+      OK.'
+    state: working
   secure-boot:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -473,6 +506,17 @@ features:
       by default on Apple SoCs without SVE (AT_HWCAP2 SME bit unset, prctl(PR_SME_GET_VL)=-1
       on default cmdline).'
     state: partial
+  speakers:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-speakers.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: sink ''MacBook Pro Speakers'' (sgv2.voicing.j714)
+      via speakerguardd v2; left-only/right-only tones heard on correct sides at 15%;
+      protection granted while playing, 0 frames over capacity. Sense binding not
+      bound (no LSID companion).'
+    state: working
   stub-272:
     by: moritzvonhase
     date: '2026-12-05'

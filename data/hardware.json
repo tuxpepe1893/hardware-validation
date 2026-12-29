@@ -715,7 +715,7 @@
    "chip_name": "M2",
    "gpu_gen": "G14G",
    "validation": {
-    "working": 0,
+    "working": 26,
     "applicable": 61,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j415.md"
    }
@@ -2232,7 +2232,7 @@
    "chip_name": "M4 Pro",
    "gpu_gen": "G16S",
    "validation": {
-    "working": 37,
+    "working": 39,
     "applicable": 75,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md"
    }
@@ -2651,7 +2651,7 @@
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
-    "working": 41,
+    "working": 46,
     "applicable": 76,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md"
    }
@@ -2708,7 +2708,7 @@
    "chip_name": "M5 Pro",
    "gpu_gen": "G17S",
    "validation": {
-    "working": 53,
+    "working": 58,
     "applicable": 79,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md"
    }

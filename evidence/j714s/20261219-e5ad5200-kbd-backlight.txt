@@ -1,0 +1,7 @@
+j714s kbd-backlight — 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+LED: /sys/class/leds/kbd_backlight max_brightness=255
+Driver path: /sys/devices/platform/led-controller
+Test via UPower KbdBacklight.SetBrightness (no root): 0 (3 s) -> 255 (3 s) -> 128
+sysfs followed each step: 0, 255, 128
+Visual (user): off, then bright, then back to previous level: confirmed

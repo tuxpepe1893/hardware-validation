@@ -1,0 +1,10 @@
+j714s cam-privacy-led — 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+camera: /dev/video0 apple-isp, Width/Height : 1920/1080, NV12
+test: v4l2-ctl --stream-mmap to /dev/null for 5 s (01:38:16-01:38:21), no frames saved
+kernel log on stream start:
+Dec 19 01:38:17 alarm kernel: apple-isp 580000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x74, setfile apple/isp_2224_01XX.dat
+Dec 19 01:38:17 alarm kernel: apple-isp 580000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+Dec 19 01:38:17 alarm kernel: apple-isp 580000000.isp: ch 0: factory distortion data cached (ver 0xc306, 4376 bytes)
+after stop: fuser /dev/video0 -> no holders
+visual (user): green privacy LED lit while streaming, off after stop

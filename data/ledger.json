@@ -1958,8 +1958,30 @@
     }
    ],
    "parts": {
-    "nvram_flash": {},
-    "internal_storage": {},
+    "nvram_flash": {
+     "nor-macronix-8m": {
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261228-omarchy-platform-sensors-cpu.md"
+       }
+      ]
+     }
+    },
+    "internal_storage": {
+     "ssd-ap0512z": {
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261228-omarchy-platform-sensors-cpu.md"
+       }
+      ]
+     }
+    },
     "memory_maker": {},
     "panel_controller": {
      "dp855": {
@@ -1969,6 +1991,18 @@
     "touch_id_sensor": {
      "touch-id-13138": {
       "count": 1
+     }
+    },
+    "wifi_bluetooth": {
+     "bcm4387": {
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261228-omarchy-platform-sensors-cpu.md"
+       }
+      ]
      }
     },
     "speaker_amplifier": {
@@ -3208,7 +3242,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j615.md#validation",
-      "kernel": "de3d42b7"
+      "kernel": "19fb5b8d3841"
      }
     }
    ],

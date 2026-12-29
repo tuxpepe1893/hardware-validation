@@ -1,0 +1,38 @@
+j714s headphones validation — 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+packages: aurora-audio 4.1.aurora2-31;pipewire 1:1.6.11-2.7;wireplumber 0.5.21-1;alsa-ucm-conf-aurora 10.aurora2-15;
+
+=== ALSA jack controls (card 1 AppleJ714)
+numid=1,iface=CARD,name='Headphone Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+numid=2,iface=CARD,name='Headset Mic Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+
+=== result
+- 3.5mm headset (with mic) detected by kernel: Headphone Jack=on, Headset Mic Jack=on
+- Playback via sink audio_effect.j714-headphones ("External Headphones"):
+  left-only / right-only 440 Hz tones at 10% and 25% heard on correct sides (listener confirmed)
+- Background noise heard in both silence-playback and tone tests while on AC; gone on battery
+  -> charger ground loop, not a driver issue
+- Music playback by the user: sound quality "excellent" (subjective listening, on battery)
+- Re-plug (unplug 3 s, plug): profile stays HiFi, wireplumber auto-creates sink and switches default, no crash
+
+=== issue seen on FIRST plug after boot (not reproduced on re-plug)
+- card alsa_card.platform-sound Active Profile was "off" although [Out] Headphones port was "available"
+- wireplumber: "spa.alsa: Failed to set verb HiFi"
+- manual `pactl set-card-profile alsa_card.platform-sound HiFi` -> wireplumber SIGSEGV (core dumped, auto-restarted);
+  after restart headphones worked. Backtrace: see 20261219-e5ad5200-wireplumber-segv.txt
+
+=== journal (wireplumber/jack, this boot)
+Dec 19 00:46:03 alarm (coredump-worker)[5873]: Process 1813 (gnome-shell) of user 60578 dumped core.
+Dec 19 01:09:28 alarm wireplumber[5647]: spa.alsa: Failed to set verb HiFi
+Dec 19 01:10:45 alarm (coredump-worker)[25715]: Process 5647 (wireplumber) of user 1000 dumped core.
+Dec 19 01:10:45 alarm systemd[4045]: wireplumber.service: Main process exited, code=dumped, status=11/SEGV
+Dec 19 01:10:45 alarm systemd[4045]: wireplumber.service: Failed with result 'core-dump'.
+Dec 19 01:10:46 alarm wireplumber[25795]: s-default-nodes: jack plugged: default.configured.audio.source = alsa_input.platform-sound.HiFi__Headset__source
+Dec 19 01:10:47 alarm wireplumber[25795]: s-default-nodes: jack plugged: default.configured.audio.sink = audio_effect.j714-headphones
+Dec 19 01:12:46 alarm wireplumber[25795]: spa.alsa: 0xaaab208c2a68: poll fd error/hangup (card removed?), removing poll sources
+Dec 19 01:14:04 alarm wireplumber[25795]: s-default-nodes: jack plugged: default.configured.audio.source = alsa_input.platform-sound.HiFi__Headset__source
+Dec 19 01:14:04 alarm wireplumber[25795]: s-default-nodes: jack plugged: default.configured.audio.sink = audio_effect.j714-headphones

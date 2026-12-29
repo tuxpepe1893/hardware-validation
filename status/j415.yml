@@ -1,0 +1,254 @@
+# Status for j415. Edit with tools/hv set; history: git log -p status/j415.yml
+features:
+  ane:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#neural-engine-ane
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. ane_t6021 (26a000000.ane, /dev/accel/accel0,
+      ABI 2, h14_ane_fw_bia_j4xx.macho) passed 3/3 omarchy-ane-smoke add-fixture runs
+      (60/60 bit-exact golden SHA-256, min 0.169 ms, median 0.199-0.327 ms, 0 errors)
+      plus 15,000-call burst (median 0.097 ms).
+    state: working
+  battery:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. macsmc-battery Charging (22%, 11.32
+      V, 55.32/65.66 Wh, charge_control_end_threshold=100, charge_behaviour auto/inhibit/force/auto-discharge)
+      and macsmc-ac online=1.
+    state: working
+  bluetooth:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#bluetooth-bluetooth
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. hci_bcm4377 (BCM4387 14e4:5f71,
+      hci0) powers on cleanly and starts LE discovery with 0 kernel errors.
+    state: working
+  boot:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#boot-to-desktop-boot
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy (linux-aurora 7.3.0.aurora22-1).
+      Boots cleanly to Hyprland Wayland desktop on default cmdline with 0 failed systemd
+      units.
+    state: working
+  cpu-info:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#cpu-identification-cpu-info
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy (linux-aurora 7.3.0.aurora22-1).
+      4x Blizzard-M2 (0.60-2.424 GHz) + 4x Avalanche-M2 (0.66-3.504 GHz), all 8 cores
+      online.
+    state: working
+  cpufreq:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#cpu-frequency-scaling-cpufreq
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple-cpufreq (schedutil) on policy0
+      (600-2424 MHz) and policy4 (660-3504 MHz); both clusters idle down and reach
+      full hardware max under pinned load.
+    state: working
+  cpuidle:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#cpu-idle-states-cpuidle
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. All 8 cores enter deep CPU PD state
+      cleanly (>95% residency across normal uptime).
+    state: working
+  crypto-aes:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#hardware-aes-crypto-engine-crypto-aes
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple-sio-aes-crypto bound; ecb/cbc/ctr(aes)
+      selftest passed in /proc/crypto.
+    state: working
+  display:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#internal-display--backlight-display
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. Internal eDP panel card*-eDP-1
+      connected at native 2880x1864@60 with apple-panel-bl backlight (0..500).
+    state: working
+  gpu:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20824132
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy (Mesa d3ab9bb2a08). OpenGL ES 3.2
+      (Apple M2 G14G B0) and Borealis Vulkan 1.4.370 pass 3/3 runs with zero GPU faults.
+    state: working
+  input:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#keyboard-trackpad--force-touch-input
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. Built-in Apple MTP keyboard, multi-touch
+      trackpad, Force Touch haptic (hid_magicmouse + hid_apple_mtp_haptic), and kbd_backlight
+      active in Wayland.
+    state: working
+  jpeg:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple-jpeg-enc and apple-jpeg-dec
+      hardware roundtrip passes 3/3 runs (40.62 dB PSNR).
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#keyboard-backlight-kbd-backlight
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. /sys/class/leds/kbd_backlight (max_brightness
+      255) online with verified live write/read-back (0->1->0).
+    state: working
+  nfc:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#nfc-nfc
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple-stockholm 3-08 bound (NCI
+      1.0 controller, manufacturer 0x04, firmware 950102d2, 5 RF interfaces; parked
+      off).
+    state: working
+  nvme:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-ane-bt-nvme-kbd.md#internal-nvme-storage-nvme
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. APPLE SSD AP0512Z (465.9G, 4K/2T
+      discard) passed 4 MiB dd conv=fsync write + sha256sum read-back match on btrfs
+      root; sleep flush not separately exercised.
+    state: working
+  perf-pmu:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#cpu-performance-counters-perf-pmu
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple_blizzard_pmu (type 10, cpu0-3)
+      and apple_avalanche_pmu (type 11, cpu4-7) bound; perf_event_open HW cycles and
+      instructions verified 8/8 cores (Blizzard IPC 0.67, Avalanche IPC 0.74).
+    state: working
+  power-profiles:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. power-profiles-daemon active with
+      performance, balanced (active), and power-saver profiles (cpufreq driver).
+    state: working
+  prores:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-media-gpu-cpu.md#hardware-prores-prores
+    kernel: 06e433eff824
+    note: 'Stub 13.5, system FW 27.3 beta, Omarchy. apple-prores-encode passes 3/3
+      runs (Discussion #105) and apple-prores-decode verified via V4L2 M2M to P216
+      at 68.99 dB PSNR (4,151 FPS).'
+    state: working
+  scaler:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple-scaler M2M 1280x720 to 640x360
+      passes 3/3 runs with zero errors.
+    state: working
+  sensors-aop:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#aop-sensors-sensors-aop
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. All 6 AOP IIO sensor devices live
+      with physical readings (ALS lux/colortemp, ALS temp, lid angle, accel, devmotion6,
+      gyro).
+    state: working
+  sep:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#secure-enclave-sep--built-in-touch-id-touchid-internal
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple_sep 25e400000.sep ready in
+      3118 ms (12 endpoints, key store open, xART writes ENABLED); /dev/sep-{attest,bio,bio-rearm,key,pnon},
+      apple-sep TRNG 32 B /dev/hwrng read OK.
+    state: working
+  smc:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#smc-smc-battery-battery-and-power-profiles-power-profiles
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. 14 hwmon devices (macsmc_hwmon,
+      macsmc_soc_die, macsmc_battery, macsmc_ac, nvme, 6x tas2764, 3x tps6598x), Apple
+      SMC power/lid events, macsmc-rtc (rtc0) and apple-pmu-rtc (rtc1); fanless Air,
+      RTC wake not exercised.
+    state: working
+  touchid-internal:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#secure-enclave-sep--built-in-touch-id-touchid-internal
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple_sep restored 1 enrolled Touch
+      ID identity across reboot, passed unlock preflight, and verified live (match
+      mode 0x88).
+    state: working
+  video:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20823216
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy (avd-fw 0.2.aurora4-1, libva-v4l2_request-avd).
+      AVD H.264 (720p & 4K), HEVC (720p) and VP9 (720p) match software decode frame
+      checksums 3/3 runs.
+    state: working
+  video-enc:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/linux/discussions/105#discussioncomment-20851091
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. apple-ave H.264 (41.28 dB), HEVC
+      8-bit (40.95 dB) and HEVC Main 10 P010 (51.80-53.31 dB) verified; MCTF pre-filter
+      not separately exercised.
+    state: working
+  wifi:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-28'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261228-omarchy-platform-sensors-cpu.md#wi-fi-wifi
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. brcmfmac (BCM4387 14e4:4433, apple,snake)
+      live on 5 GHz (5240 MHz, -53 dBm, 866.6 MBit/s RX / 650.0 MBit/s TX).
+    state: working
