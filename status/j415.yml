@@ -173,6 +173,15 @@ features:
       runs (Discussion #105) and apple-prores-decode verified via V4L2 M2M to P216
       at 68.99 dB PSNR (4,151 FPS).'
     state: working
+  s2idle:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md#sleep-s2idle--wake-s2idle
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. 3/3 clean rtcwake -d rtc1 -m freeze
+      s2idle suspend/wake cycles with 0 failed systemd units and no kernel errors.
+    state: working
   scaler:
     aura: 1.0.0b21-gb31fa7f6
     by: bgub
@@ -222,6 +231,16 @@ features:
     note: Stub 13.5, system FW 27.3 beta, Omarchy. apple_sep restored 1 enrolled Touch
       ID identity across reboot, passed unlock preflight, and verified live (match
       mode 0x88).
+    state: working
+  usb-pd:
+    aura: 1.0.0b21-gb31fa7f6
+    by: bgub
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md#usb-c-power-delivery-usb-pd
+    kernel: 06e433eff824
+    note: Stub 13.5, system FW 27.3 beta, Omarchy. All 3 cd321x controllers (0-0038,
+      0-003a, 0-003f) bound to tps6598x, port0..2 enumerated, active 20 V / 3.6 A
+      USB-PD contract charging battery at 41.5 W (53% -> 62%).
     state: working
   video:
     aura: 1.0.0b21-gb31fa7f6

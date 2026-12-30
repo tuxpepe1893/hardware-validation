@@ -1,5 +1,266 @@
 # Status for j716s. Edit with tools/hv set; history: git log -p status/j716s.yml
 features:
+  battery:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#battery-power-and-smc
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. macsmc-battery live: health 95.98 of 97.80 Wh (98.1%),
+      40 cycles, Full at 100%, 13.03 V, end threshold 100; macsmc-ac online 14.67
+      W. Battery was full, so charge/discharge and threshold changes were not exercised.'
+    state: working
+  bluetooth:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#wi-fi-and-bluetooth
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. hci0 UP RUNNING, Apple manufacturer 0x004c, HCI version
+      0x11 (17), powered on; 5 s scan discovered nearby devices (addresses/names omitted).
+      Pairing, audio and after-sleep not tested.
+    state: partial
+  boot:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#boot-to-desktop
+    kernel: de3d42b76e4f
+    note: NixOS 26.11, i3 on X11. Booted to desktop with 0 failed systemd units and
+      system state running. Active aurora services include speakerguardd-v2, aurora-kbd-light,
+      aurora-m5-sleep-policy, aurora-power-defaults and aurora-gpu-ready. Session
+      stable for 2 h 43 min, 0 oops/panic/BUG.
+    state: working
+  camera:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#camera
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. apple-isp /dev/video0 NV12 1920x1080, 30/25/24/20/15 fps;
+      v4l2-ctl stream-mmap captured 3 frames (9,331,200 bytes). Luma plane frames
+      1-2 mean 67.4/67.1, std 13.5, range 0-231 (frame 0 startup dark). Privacy LED,
+      Center Stage and Desk View not tested.
+    state: working
+  cpu-info:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#cpu
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. lscpu + cpufreq policies (CPU-X not packaged on aarch64):
+      Apple M5 Pro, 18 CPUs online (0-17), 3 apple-cpufreq policies at min 300 MHz:
+      policy0 0-5 max 4380 MHz, policy6 6-11 max 4380 MHz, policy12 12-17 max 4608
+      MHz; schedutil.'
+    state: working
+  cpufreq:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#cpu
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. 18 pinned busy loops: scaling_cur_freq reached policy0
+      4380 MHz, policy6 4380 MHz, policy12 4608 MHz at 1-3 s; after load and 3 s idle:
+      1344 MHz, 2964 MHz, 300 MHz.'
+    state: working
+  cpuidle:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#cpu
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. apple_idle driver, two WFI states enabled; cpu12 state1
+      usage 3,936,314 / time 8,583,090,369 us (state0 9,881 / 332,863 us) at capture;
+      cpu0 and cpu6 same pattern.
+    state: working
+  display:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#display-refresh-and-notch
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. eDP-1 connected/enabled/DPMS On at 3456x2160@120 with
+      notch hidden and 3456x2234@120 with notch shown. Backlight apple-panel-bl max
+      600: set 210 -> 300 (50%) -> 210 via brightnessctl, sysfs readback matched.
+      HDR not offered by the driver on this Mac/firmware.'
+    state: working
+  gpu:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#gpu
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. G17S B1, 20 of 20 cores enabled (2 clusters x 10, drm_aurora
+      tier=3 hal=300 fw 27.2.0). Mesa 27.0.0-devel git-6e98bc6c87: OpenGL 4.6 + GLES
+      3.2 accelerated, Vulkan 1.4.370 Borealis; vkcube 30 frames exited 0 on Apple
+      M5 Pro (G17S B1); rayQuery/meshShader exposed, no workload run. GPU clocks not
+      measured.'
+    state: working
+  input:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#input
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. Apple MTP keyboard, multi-touch and Force Click bound;
+      dockchannel-hid interfaces keyboard/stm/actuator/tp-accel/multi-touch ready;
+      internal keyboard and trackpad active for the 2 h 43 min session. Force Click
+      stages and multi-finger gestures not separately recorded.
+    state: working
+  mics:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#audio
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. Only HQ source sgv2.mic.j716 listed (1 ch 48 kHz). pw-record
+      captured 3.96 s / 189,952 frames: RMS -57.4 dBFS, peak -43.7 dBFS with the 440
+      Hz speaker tone playing during part of it. No spoken-word test made; low-power
+      source not exposed.'
+    state: partial
+  notch:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#display-refresh-and-notch
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. 74-pixel housing (notch_rows 74, safe_area 0 74 3456 2160,
+      cutout 1544 0 368 63). notch=hidden offers notch-free 3456x2160@120; notch=shown
+      offers full 3456x2234@120; both switched with xrandr, i3 desktop stays below
+      the housing; restored hidden.
+    state: working
+  nvme:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#sleep-s2idle
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. APPLE SSD AP1024Z root on dm-crypt aes-xts-plain64 btrfs;
+      fstrim -v / trimmed 223.2 GiB; 512 MiB random file write+fsync+direct read;
+      raw nvme0n1 O_DIRECT 1 GiB read 2.5 GB/s (dd QD1); discard 4K..2T; nvme_apple.flush_interval=0
+      on cmdline. A 128 MiB random file kept its SHA-256 across 8 s2idle cycles after
+      dropping the page cache.
+    state: working
+  nvram:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#boot-nvram
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. aurora-bless --list-volumes listed Macintosh HD and Aurora
+      NixOS; --get-boot returned Aurora NixOS. No boot target changed; set-boot to
+      macOS/recovery and reboot not tested.
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#performance-counters
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. apple_t6050_pmu registered (type 10), apple_mcc type 11;
+      perf_event_open PERF_COUNT_HW_CPU_CYCLES (user-space only) on pinned cpu0/cpu6/cpu12
+      counted 482,111,783 / 481,153,109 / 393,535,163 cycles for a 2,000,000-iteration
+      loop.
+    state: working
+  refresh:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#display-refresh-and-notch
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. Internal panel 3456x2160: xrandr switched 120.00 -> 60.00
+      -> 120.00 Hz; connector stayed connected/enabled/DPMS On, no DCP crash or oops.
+      Full 3456x2234@120 offered with notch=shown.'
+    state: working
+  s2idle:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#sleep-s2idle
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. mem_sleep=[s2idle] (no deep sleep). rtcwake -d rtc1 -m
+      freeze -s 8|10: 8 cycles, suspend_stats 0/0 -> 8/0; 6 slept to the alarm (8-9
+      s wall), first two of the first three cycles returned immediately (PM entry/exit
+      in same second, bluetoothd Controller resume wake event 0x0), not reproduced
+      in later 5/5. After cycles eDP-1 on, Wi-Fi ping 0% loss, vkcube 30 frames exit
+      0, 0 oops/failed units; 128 MiB file SHA-256 matched across cycles after dropping
+      page cache.'
+    state: partial
+  sensors-aop:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#aop-sensors
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. All 6 AOP IIO devices present: ALS 71.74 lux / 5677 K,
+      lid angle 122 deg, accel magnitude 9.68 m/s^2, gyro nonzero, als-temp 27.77
+      C, devmotion6 quaternion present.'
+    state: working
+  sep:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#secure-enclave
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. apple_sep ready in 827 ms with 12 endpoints (cntl sbio
+      scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open; xART 12 live
+      records, 170 slots, 0 malformed, writes ENABLED; trusted-key type registered;
+      Touch ID sensor bound to apple-mesa; /dev/hwrng read 16 bytes. No fingerprint
+      enrolled; Touch ID verify not tested.
+    state: working
+  smc:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#battery-power-and-smc
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. 15 hwmon devices, 268 macsmc_hwmon temp inputs, 4 thermal
+      zones (battery 31.7 C, soc-die 51.98 C), fan1/fan2 0 RPM idle (min 1350, max
+      5349/5777), AC adapter online, lid/power input device and rtc1 wakealarm present.
+      rtc1 alarm woke 6 of 8 s2idle cycles; lid-close suspend and power-button wake
+      not tested.
+    state: partial
+  sme:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#performance-counters
+    kernel: de3d42b76e4f
+    note: 'Stub 27.2, NixOS. Off by default on this kernel: no sme in /proc/cpuinfo;
+      kernel log forces SYS_ID_AA64SMFR0_EL1 feature bits to 0. SME was not enabled
+      or tested with an override.'
+    state: partial
+  speakers:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#audio
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. 1.0 s 440 Hz stereo 48 kHz tone played to sgv2.voicing.j716
+      at ~30%; speakerguardd-v2 logged protection granted, 24000 frames (500 ms) held
+      until amps played, then protection released. Audibility was not confirmed by
+      the tester.
+    state: partial
+  stub-272:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#stub-and-firmware
+    kernel: de3d42b76e4f
+    note: OS FW 27.2 stub (26B123), board_id 0x0C, chip_id 0x6050, device_class j716sap.
+      U-Boot 2026.07. iBoot/system firmware version not read.
+    state: working
+  usb-pd:
+    aura: 1.0.0b23.2
+    by: dejanr
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j716s/20261229-nixos-aurora-m5pro.md#battery-power-and-smc
+    kernel: de3d42b76e4f
+    note: Stub 27.2, NixOS. tps6598x-source-psy-1-08 online at 20 V / 4.69 A USB-PD
+      source; other three inputs offline; macsmc-ac 14.67 W with battery full. Connector
+      type not recorded; single-port only, charging, other ports and power-out not
+      tested.
+    state: partial
   wifi:
     by: jvdp11
     date: '2026-12-11'

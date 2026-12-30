@@ -85,6 +85,20 @@ features:
       image observed by owner. Owner reports image quality is not great; no denoise
       filter, Center Stage/modes not tested.
     state: working
+  center-stage:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-center-stage.md
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. Built public aurora-silicon/camera-denoise
+      07fa4a6 (0.1.0, OpenCV 5.1.0) with framing; 20/20 tests, user service active,
+      filter node publishes camera.framing.supported=true (zoom 1.0-3.0). Full-res
+      30/30 NV12 frames at 3040x2880 (4032x3024 request) and 1080p; auto-framing (framing=on,
+      zoom=0.0) visually confirmed with moving face; fixed zoom 2.0 accepted. Partial:
+      no /dev/video1 Desk View node on FW 26.6.2; T6040 Desk View fails OPCODE 0x0a42
+      (-62) on FW 27.2 (linux#4398). Missing isp_2224 setfile, image quality poor.'
+    state: partial
   cpu-info:
     aura: 1.0.0b23.2
     by: halfdane
@@ -114,6 +128,17 @@ features:
     note: 'stub 26.6.2. apple_idle (menu governor): two WFI states, both CPU clock-gated
       1 us; only clock-gated idle states.'
     state: partial
+  crypto-aes:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-magsafe-nfc-sep-aes.md#hardware-aes-apple-aes
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. apple-sio-aes-crypto 42900c000.crypto:
+      AES engine rev 5 ready (42-bit DMA, ECB/CBC/CTR, priority 150, realtime requests
+      pump). ctr/cbc/ecb-aes-apple-sio registered with selftest passed. CPU CE has
+      higher priority (300) for ordinary requests.'
+    state: working
   deep-sleep:
     aura: 1.0.0b23.2
     by: halfdane
@@ -138,6 +163,18 @@ features:
       a secondary display; backlight apple-panel-bl 116 -> 300 -> 116 of 600 through
       logind, readback matched and the tester saw the panel get brighter.
     state: working
+  display-audio:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-external-usb4-display.md#display-audio
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. USB-C DisplayPort (Dell
+      U3421WE, ALSA card 9 USBC) stereo 48 kHz PCM: 440 Hz tone via aplay and PipeWire
+      (rc=0) heard by owner. HDMI (card 8) PCM present. Owner switched playback across
+      internal speakers, Jabra Link 370, Dell USB-C DP and HDMI and heard all four;
+      no DCP audio errors.'
+    state: working
   ext-display:
     aura: 1.0.0b23.2
     by: halfdane
@@ -150,6 +187,17 @@ features:
       without a hang (linux#6159 is closed; that report was a race, so one pass is
       not proof). The same monitor through a USB-C dock (DP alt mode to HDMI) worked
       after one retry with DPTX link faults. Earlier USB-C DP alt receipt: https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150'
+    state: working
+  ext-display-max:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-external-usb4-display.md#multiple-external-displays
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2, Hyprland 0.57.2. Two external
+      displays active at once: Dell U3421WE on DP-1 (3440x1440@59.973) and RTK FHD
+      on HDMI-A-1 (1920x1080@60), plus eDP-1; all connected/enabled/DPMS on with active
+      workspaces. Apple''s maximum for M4 Pro (2 external).'
     state: working
   gpu:
     aura: 1.0.0b23.2
@@ -171,6 +219,32 @@ features:
       matches a CPU calculation for 1.3M rays, task+mesh shader output exact for 1.3M
       pixels, 0 wrong. Ray tracing pipeline exposed but not tested; no CTS.'
     state: working
+  hdcp:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-external-usb4-display.md#hdcp
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. DRM active auth on card1:
+      DP-1 (Dell U3421WE over USB-C DP) Type 0 Enabled in 1.405 s and Type 1 Enabled
+      in 0.953 s; HDMI-A-1 Type 0 Enabled on Dell U3421WE, Dell U2518D (6.319 s) and
+      RTK FHD (5.624 s), and Type 1 Enabled on Dell U3421WE over HDMI. Type 1 stayed
+      Desired on RTK FHD and Dell U2518D (sink Type 0-only). Properties restored to
+      0, DRM master dropped, 0 oops.'
+    state: working
+  hdmi-cec:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-external-usb4-display.md#hdmi-cec
+    kernel: 06e433eff824
+    note: '/dev/cec0 registers (apple-dcp 3a2e00000.dcp, card1 connector 92, CEC 2.0,
+      physical address 1.0.0.0), transmits GIVE_DEVICE_VENDOR_ID from unregistered
+      LA and --clear releases cleanly. No logical address allocated: polling LA 4/8/11/12/13
+      fails tx_status=0x00a0 and topology is empty on both an RTK FHD monitor and
+      a 2013 Sony TV with BRAVIA Sync enabled; live ACK/RX needs a responding CEC
+      sink.'
+    state: partial
   hdmi-out:
     aura: 1.0.0b23.2
     by: halfdane
@@ -182,6 +256,18 @@ features:
       at the monitor end, picture back each time. Logs audiosrv close failed -110
       on each unplug and DCP firmware EDT/pmu read messages on each mode switch, no
       hang. 4K/high refresh not testable on this display.'
+    state: working
+  hdr:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-vrr-hdr.md#hdr
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac, OS FW 26.6.2, Hyprland 0.57.2. EDID 10
+      bpc, BT2020, PQ, 1600 cd/m^2; runtime cm=hdr + bitdepth=10 gave XRGB2101010,
+      Colorspace BT2020_RGB and ST2084 HDR metadata. Fullscreen 10-bit mpv PQ 100/203/600/1600
+      power tracked PQ (11.9/12.4/13.9/17.0 W vs SDR white 11.5 W at backlight 108/600,
+      two runs), no DCP errors. Luminance/local dimming not measured.
     state: working
   headphones:
     aura: 1.0.0b20-gfaaeed17
@@ -223,15 +309,17 @@ features:
       desktop controls.'
     state: working
   magsafe:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#magsafe
-    kernel: 84734bd09c79
-    note: 'stub 26.6.2. MagSafe 3: unplug -> macsmc-ac online 0 / battery Discharging,
-      replug -> online 1; LED green at 100% (user observed); amber charging LED not
-      observed.'
-    state: partial
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-magsafe-nfc-sep-aes.md#magsafe-and-charging
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. MagSafe connected at 47 %
+      discharging; owner saw the LED orange while charging. macsmc-ac online 1 (67.4
+      W, limit 67.8 W); macsmc-battery Charging, 51 %, 4.758 A at 12.184 V, 58.0 W.
+      Battery rose from 47 % to 51 % after connecting. Green LED at full charge not
+      re-tested.
+    state: working
   mic-lid-disconnect:
     aura: 1.0.0b23.2
     by: halfdane
@@ -253,17 +341,32 @@ features:
     note: 'Stub 27.2, NixOS. Default source sgv2.mic.j614 records: room -60.9 dBFS
       rms, voice -26 to -34 dBFS rms over 7 s. Low-power mic not checked.'
     state: working
+  nfc:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-magsafe-nfc-sep-aes.md#nfc
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. apple-stockholm bound on
+      SPMI device 7-09 (NCI 1.0 controller, manufacturer 0x04, firmware 45010160,
+      0 RF interfaces; parked off). Controller enumerated and bound; no contactless
+      tag read.
+    state: working
   notch:
-    aura: 1.0.0b23.2
-    by: halfdane
-    date: '2026-12-27'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#internal-display
-    kernel: 1ce5def3908e
-    note: Stub 27.2, NixOS. Default mode is 3024x1890 so the desktop ends below the
-      notch; the 3024x1964 mode of the older receipt is not offered. Per the tester,
-      fullscreen and moved windows use the top of the desktop; the strip beside the
-      notch is not used.
-    state: partial
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-notch.md#notch
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. 74 px notch (apple,notch-height
+      0x4a; chosen asahi/aurora,show-notch 1; card1-eDP-1 notch=shown). eDP-1 full
+      panel 3024x1964@120 active; panel_geometry notch_rows=74, safe_area 0 74 3024
+      1890, cutout 1328 0 368 63. Omarchy Shell bar 48 logical px (64 physical, matching
+      63 px cutout) moves center widgets off the notch; tiled windows start 80 physical
+      px below the top, clearing the 74 px safe area; owner confirmed desktop fills
+      the full panel. Fullscreen apps can be covered at top center by the notch in
+      shown mode (seen in an earlier game run); hidden mode not switched.
+    state: working
   nvme:
     aura: 1.0.0b23.2
     by: halfdane
@@ -343,15 +446,19 @@ features:
       switch, no kernel error.'
     state: working
   s2idle:
-    aura: 1.0.0b23.2
-    by: halfdane
-    date: '2026-12-27'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261227-halfdane-nixos-sleep-bench.md#s2idle-results
-    kernel: 1ce5def3908e
-    note: 'Stub 27.2, NixOS. rtcwake -m freeze -s 20: 3 cycles slept the full 20.6-21.1
-      s, Wi-Fi and NVMe intact. One earlier cycle returned in under 1 s with no logged
-      wake source (1 of 4). Display, SD card and USB4 partner after resume not tested.'
-    state: partial
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-s2idle.md#s2idle-results
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. rtcwake -d rtc1 -m freeze
+      -s 20: 8/8 cycles slept 20.0-20.7 s, suspend_stats success 9->17 fail 0. eDP-1
+      + HDMI-A-1 (Dell U3421WE) connected/enabled/DPMS on after every resume; SATECHI
+      USB4 enclosure and NVMe 64 MiB direct-read SHA-256 identical; 64 GB SD card
+      32 MiB file SHA-256 intact after every resume (page cache dropped); Wi-Fi reassociated.
+      0 failed units, no mmc/NVMe/TB/USB4 errors. Earlier NixOS run on 1ce5def3908e
+      had 1/4 immediate wake, not reproduced here.'
+    state: working
   scaler:
     aura: 1.0.0b23.2
     by: halfdane
@@ -384,15 +491,17 @@ features:
       at 50 Hz, als-temp 22.2 C; devmotion6 quaternion present (scale reads 0).'
     state: working
   sep:
-    aura: 1.0.0b20-gfaaeed17
-    by: obonhector
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#secure-enclave
-    kernel: 84734bd09c79
-    note: stub 26.6.2. apple-sep is current hwrng; 64 KiB /dev/hwrng read at 12.1
-      kB/s, entropy 7.9972 bits/byte, 256 distinct bytes, zlib ratio 1.0004; mailbox
-      exercised via Touch ID enrol/match; secure storage not tested.
-    state: partial
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-magsafe-nfc-sep-aes.md#secure-enclave
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac. OS FW 26.6.2. apple_sep ready in 3163 ms
+      with 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac),
+      key store open; xART 12 live records, 0 malformed, writes enabled; identity
+      keybag provisioned; hwrng apple-sep. Touch ID enrol/verify works and a 32-byte
+      SEP-backed trusted key was created, read back and unlinked.
+    state: working
   smc:
     aura: 1.0.0b23.2
     by: halfdane
@@ -439,6 +548,19 @@ features:
     note: OS FW 27.2, iBoot2 mBoot-20457.41.3. System FW reads unknown, iBoot1 mBoot-20457.61.4
       (27.3 per adt-collection#20).
     state: working
+  tb-p2p:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-tb-p2p-macos.md
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. Direct Thunderbolt cable
+      to stock MacBook Pro 14-inch M5 Pro (Mac17,9, j714s) on macOS with firewall
+      active and unmodified. thunderbolt0 at 20 Gb/s (2 lanes x 10 Gb/s each way);
+      IPv4+IPv6 link-local ping 5/5 both ways; stock nc/Python TCP (4 GiB) 2.84 Gbit/s
+      macOS->Linux and 6.92 Gbit/s Linux->macOS. Peer macOS not running Aurora; its
+      j714s row not tested.
+    state: working
   touchid-internal:
     aura: 1.0.0b21-gb31fa7f6
     by: CodeGosu
@@ -452,6 +574,28 @@ features:
       passed with no password (exit 0, journal apple_sep match). Not tested: polkit
       by finger, suspend/resume, enrolment across reboot.'
     state: working
+  touchid-lid-disable:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-touchid-lid.md
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. Real lid close with external
+      display on DP-1 and handle-lid-switch:sleep block inhibitor (no suspend): fprintd
+      Manager.GetDevices 1 -> 0 while closed (~43 s) -> 1 on open; fprintd-verify
+      verify-match after open.'
+    state: working
+  usb:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-external-usb4-display.md#usb
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. USB-C data path enumerated
+      10 Gb/s xHCI root hub, 5 Gb/s Microchip hub, Realtek RTL8153 at 5000 M (no carrier)
+      and 4-port USB 3 hub; USB 2 companion hub carries BRIO, Jabra Link 370, receiver
+      and keyboard. All authorized.
+    state: working
   usb-pd:
     aura: 1.0.0b23.2
     by: halfdane
@@ -463,6 +607,18 @@ features:
       W gave 67.8 W. Battery read Charging at about 2.2 A / 29 W into the battery
       from the left top port. Power out: a USB-C trackpad got 5 V as source on two
       ports and enumerated; current not measured.'
+    state: working
+  usb4-pcie:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-external-usb4-display.md#usb4-nvme
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. SATECHI USB4 enclosure (ASM2464PD
+      1b21:2463): generation 4, 2x10 Gb/s, PCIe tunnel to WD_BLACK SN850X 2000GB (nvme1n1,
+      16.0 GT/s x2, 13 queues). Two 64 MiB direct reads matched SHA-256; no writes.
+      APFS partition readable read-only via apfs-fuse-git and unmounted. Suspend/replug
+      not tested.'
     state: working
   video:
     aura: 1.0.0b23.2
@@ -485,6 +641,30 @@ features:
       H.264 encoder negotiates P010 and fails, NV12 forced works. MCTF device works
       on its own: noisy clip through scaler -> AL8V -> MCTF -> scaler gives frames
       1-29 about 1.9 dB closer to the clean source; encoder using it inline not tried.'
+    state: working
+  vrr:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-vrr-hdr.md#vrr
+    kernel: 06e433eff824
+    note: 'Arch Linux ARM with Omarchy Mac, OS FW 26.6.2, Hyprland 0.57.2. eDP-1 3024x1964@120:
+      vrr_capable=1; fullscreen 48 fps ffplay with misc:vrr=2 switched VRR_ENABLED
+      0->1->0, DCP minRR 120->24->120 Hz and Hyprland vrr true->false with no mode
+      switch or DCP errors. Frame cadence not measured.'
+    state: working
+  wake-on-lan:
+    aura: 1.0.0b21-gb31fa7f6
+    by: CodeGosu
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261229-omarchy-wowlan.md
+    kernel: 06e433eff824
+    note: Arch Linux ARM with Omarchy Mac, OS FW 26.6.2. Wi-Fi WoWLAN enabled at runtime
+      (iw phy0 wowlan enable magic-packet); 2/2 magic-packet wakes from an iPhone
+      16 Pro on the same WLAN, after ~13 s and 9.2 s (102-byte UDP port 9 packets),
+      with no input wake; 1/1 20 s RTC control without packets woke on RTC; suspend_stats
+      success 4 fail 0; Wi-Fi reassociated in 1-2 s. UFW active; no persistent network,
+      firewall or kernel change.
     state: working
   wifi:
     aura: 1.0.0b23.2

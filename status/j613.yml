@@ -162,15 +162,15 @@ features:
       Mray/s, matching CRC b500519b), 0 GPU faults'
     state: working
   headphones:
-    aura: 1.0.0b19-gdfe97a4b
-    by: satchlj
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390
-    kernel: 585ac4ae570e
-    note: CS42L84 rev 36 + MacBook Air J613 Headphone Jack (/dev/input/event5) probe
-      cleanly, SW_HEADPHONE_INSERT=False (nothing plugged); physical headset not yet
-      tested
-    state: partial
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: fabiangroen
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-8190479954
+    kernel: ec75a78e4884
+    note: 'Apple EarPods (3.5 mm): playback, L/R, volume, headset mic, auto-switch
+      on plug/unplug, and playback + mic after one short deep sleep PASS; default
+      cmdline, 27.2 stub'
+    state: working
   input:
     aura: 1.0.0b18-g16648d69
     by: satchlj

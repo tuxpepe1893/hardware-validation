@@ -1,10 +1,11 @@
 # Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
 features:
   ane:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   av1:
     aura: 1.0.0b23.3
@@ -13,10 +14,11 @@ features:
     kernel: '80625471'
     state: working
   battery:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   bench-cpu:
     aura: 1.0.0b23.3
@@ -33,16 +35,16 @@ features:
   bluetooth:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   boot:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   boot-attestation:
     date: '2026-12-25'
@@ -92,10 +94,11 @@ features:
     kernel: '80625471'
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   center-stage:
     aura: dev-10f2289c6eb7
@@ -109,22 +112,25 @@ features:
       (was false/ENODATA on -14/-15)'
     state: working
   cpu-info:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   cpufreq:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   cpuidle:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   crypto-aes:
     aura: 1.0.0b23.3
@@ -152,17 +158,18 @@ features:
       absent). glmark2 not installed; window drag, native KDE and HW cursor pending.'
     state: partial
   device-security:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   display:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -255,9 +262,9 @@ features:
   gpu:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   gpu-neural:
     aura: 1.0.0b23.3
@@ -266,10 +273,11 @@ features:
     kernel: '80625471'
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -341,10 +349,11 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   jpeg:
     aura: 1.0.0b23.3
@@ -353,16 +362,18 @@ features:
     kernel: '80625471'
     state: working
   kbd-backlight:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   magsafe:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b23.3
@@ -377,47 +388,53 @@ features:
     kernel: '80625471'
     state: working
   mte:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   nfc:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   notch:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   nvme:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   nvram:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   perf-pmu:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   power-profiles:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   prores:
     aura: 1.0.0b23.3
@@ -428,9 +445,9 @@ features:
   reboot:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   refresh:
     aura: 1.0.0b23.3
@@ -469,23 +486,25 @@ features:
       ACCEPT 0.751s/0.632s, final-prod restored).
     state: working
   sensors-aop:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   sep:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   smc:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   sme:
     aura: 1.0.0b23.3
@@ -504,10 +523,11 @@ features:
       microphone device, no processed built-in source. 0 s audible.
     state: partial
   stub-272:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -557,10 +577,11 @@ features:
       Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   touchid-lid-disable:
     aura: 1.0.0b23.3
@@ -569,28 +590,32 @@ features:
     kernel: '80625471'
     state: working
   touchscreen:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   usb:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   usb-pd:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-full-sweep-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   usb4-pcie:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   video:
     aura: 1.0.0b23.3
@@ -625,15 +650,16 @@ features:
   wifi:
     aura: 1.0.0b23.2
     by: Ryan Murray
-    date: '2026-12-26'
-    evidence: evidence/k114s/20261226-aurora22-de3d42b7.md
-    kernel: de3d42b7
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   wifi-6ghz:
-    aura: 1.0.0b23.3
-    date: '2026-12-25'
-    evidence: evidence/k114s/20261225-aurora21-80625471.md
-    kernel: '80625471'
+    aura: 1.0.0b23.2
+    by: Ryan Murray
+    date: '2026-12-29'
+    evidence: evidence/k114s/20261229-aurora27-ec75a78e.md
+    kernel: ec75a78e4884
     state: working
   wifi7:
     aura: 1.0.0b19

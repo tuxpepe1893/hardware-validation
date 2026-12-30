@@ -9,9 +9,11 @@ features:
     state: working
   av1:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   battery:
     aura: 1.0.0b23.1
@@ -307,9 +309,11 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   kbd-backlight:
     aura: 1.0.0b23
@@ -370,9 +374,11 @@ features:
     state: working
   nvram:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   perf-pmu:
     aura: 1.0.0b23.1
@@ -390,9 +396,11 @@ features:
     state: working
   prores:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   reboot:
     aura: 1.0.0b23.1
@@ -416,9 +424,11 @@ features:
     state: working
   scaler:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   sdcard:
     aura: dev-8785b07e4bf4
@@ -573,15 +583,19 @@ features:
     state: working
   video:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   video-enc:
     aura: 1.0.0b23.1
-    date: '2026-12-25'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261225-aurora21-sweep-80625471.md
-    kernel: 8062547142f4
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261229-aurora27-sweep-ec75a78e.md
+    kernel: ec75a78e4884
+    note: 7.4.0-aurora27 (ec75a78e4884, FW 27.2) real-RPM one-shot media/NVRAM sweep
+      PASS (boot 1060fc4f, DMESG_MEDIA_FAULT=0, FAILED=0)
     state: working
   vrr:
     aura: 1.0.0b23.1

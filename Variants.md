@@ -6,7 +6,7 @@ Every version of every Apple silicon Mac: 43 chip variants in 65 models, 101 ver
 
 ✅ started · ⚠️ ran, start only partly shown · ❔ the model has started, but nobody recorded which version · ⬜ no start recorded, which doesn't mean it can't work.
 
-So far: 42 ✅, 14 ⚠️, 18 ❔, 27 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
+So far: 44 ✅, 12 ⚠️, 18 ❔, 27 ⬜. **Do you have one of the ❔ or ⬜?** [Tell us](CONTRIBUTING.md), one start is enough.
 
 Search it: `tools/ledger find A3404`, `tools/ledger variants j700`, `tools/ledger filter --soc T6050 --never-run` ([how to](CONTRIBUTING.md#chips-variants-and-parts)). For scripts: [`data/ledger.json`](data/ledger.json).
 
@@ -121,7 +121,7 @@ T8122 · 3 nm · G15G GPU · 1 video encode and 1 ProRes engine · [more](Chips.
 | 8 (4P+4E) | 8 | [MacBook Air (13-inch, M3, 2024)](Boards/j613.md#versions-of-this-mac) `j613` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ❔ the model has started, this version wasn't recorded |
 | 8 (4P+4E) | 8 | [iMac (24-inch, 2x USB-C, M3, 2023)](Boards/j433.md#versions-of-this-mac) `j433` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1 TB | Ethernet none or 1 Gb | ⬜ no start recorded |
 | 8 (4P+4E) | 10 | [MacBook Air (13-inch, M3, 2024)](Boards/j613.md#versions-of-this-mac) `j613` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (outside tester)](https://github.com/aurora-silicon/aura/pull/5) |
-| 8 (4P+4E) | 10 | [MacBook Air (15-inch, M3, 2024)](Boards/j615.md#versions-of-this-mac) `j615` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (kernel `19fb5b8d3841`)](Boards/j615.md#validation) |
+| 8 (4P+4E) | 10 | [MacBook Air (15-inch, M3, 2024)](Boards/j615.md#versions-of-this-mac) `j615` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ✅ [started (kernel `ec75a78e4884`)](Boards/j615.md#validation) |
 | 8 (4P+4E) | 10 | [MacBook Pro (14-inch, M3, 2023)](Boards/j504.md#versions-of-this-mac) `j504` | 8, 16, 24 GB | 100 GB/s | 512 GB, 1, 2 TB |  | ✅ [started (outside tester, kernel `7.3.0.aurora`)](https://github.com/aurora-silicon/linux/pull/524) |
 | 8 (4P+4E) | 10 | [iMac (24-inch, 4x USB-C, M3, 2023)](Boards/j434.md#versions-of-this-mac) `j434` | 8, 16, 24 GB | 100 GB/s | 256, 512 GB, 1, 2 TB |  | ⬜ no start recorded |
 
@@ -227,9 +227,9 @@ T6050 · 3 nm, third generation · G17S GPU · 1 video encode and 1 ProRes engin
 | 15 (5 super + 10 performance) | 16 | [Mac mini (M5 Pro, 2026)](Boards/j873s.md#versions-of-this-mac) `j873s` | 24, 48, 64 GB | 307 GB/s | 512 GB, 1, 2, 4, 8 TB | Ethernet 2.5 Gb or 10 Gb | ⬜ no start recorded |
 | 18 (6 super + 12 performance) | 20 | [MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)](Boards/k114s.md#versions-of-this-mac) `k114s` | 24, 48, 64 GB | 307 GB/s | 1, 2, 4 TB | nano-texture glass | ✅ [started (ours, kernel `dae46dda`)](evidence/k114s/20261223-linux-7.4-aurora6-aurora9.md) |
 | 18 (6 super + 12 performance) | 20 | [MacBook Pro (14-inch, M5 Pro, 2026)](Boards/j714s.md#versions-of-this-mac) `j714s` | 24, 48, 64 GB | 307 GB/s | 1, 2, 4 TB | nano-texture glass | ✅ [started (team, kernel `9017509234a5`)](evidence/j714s/rtb1-90175092.txt) |
-| 18 (6 super + 12 performance) | 20 | [MacBook Pro (16-inch, M5 Pro, 2026)](Boards/j716s.md#versions-of-this-mac) `j716s` | 24, 48, 64 GB | 307 GB/s | 1, 2, 4 TB | nano-texture glass | ⚠️ [ran, start only partly shown](Boards/j716s.md#validation) |
+| 18 (6 super + 12 performance) | 20 | [MacBook Pro (16-inch, M5 Pro, 2026)](Boards/j716s.md#versions-of-this-mac) `j716s` | 24, 48, 64 GB | 307 GB/s | 1, 2, 4 TB | nano-texture glass | ✅ [started (outside tester, kernel `de3d42b76e4f`)](evidence/j716s/20261229-nixos-aurora-m5pro.md) |
 | 18 (6 super + 12 performance) | 20 | [Mac mini (M5 Pro, 2026)](Boards/j873s.md#versions-of-this-mac) `j873s` | 24, 48, 64 GB | 307 GB/s | 512 GB, 1, 2, 4, 8 TB | Ethernet 2.5 Gb or 10 Gb | ✅ [started (outside tester, kernel `31bdeb4573cd`)](evidence/j873s/20261227-j873s-validation.md) |
-| 18 (6 super + 12 performance) | 20 | [MacBook Pro (16-inch PROLED XDR, M5 Pro, 2026)](Boards/k116s.md#versions-of-this-mac) `k116s` | 24, 48, 64 GB | 307 GB/s | 1, 2, 4 TB | nano-texture glass | ⚠️ [ran, start only partly shown](evidence/k116s) |
+| 18 (6 super + 12 performance) | 20 | [MacBook Pro (16-inch PROLED XDR, M5 Pro, 2026)](Boards/k116s.md#versions-of-this-mac) `k116s` | 24, 48, 64 GB | 307 GB/s | 1, 2, 4 TB | nano-texture glass | ✅ [started (kernel `ec75a78e4884`)](Boards/k116s.md#validation) |
 
 ### M5 Max
 
@@ -315,12 +315,13 @@ The small flash chip that holds the NVRAM, and with it the choice of the default
 |---|---|---|---|---|
 | Winbond W25Q16 family | ef6515 | 2 MB | read and write | [`j700`](Boards/j700.md#parts) |
 | GigaDevice GD25UF16E | c88315 | 2 MB | read and write | [`j700`](Boards/j700.md#parts) |
-| Winbond W25Q64 family | ef6517 | 8 MB | read and write | [`j615`](Boards/j615.md#parts), [`j614s`](Boards/j614s.md#parts), [`j813`](Boards/j813.md#parts), [`j714s`](Boards/j714s.md#parts) |
+| Winbond W25Q64 family | ef6517 | 8 MB | read and write | [`j615`](Boards/j615.md#parts), [`j614s`](Boards/j614s.md#parts), [`j813`](Boards/j813.md#parts), [`j714s`](Boards/j714s.md#parts), [`j716s`](Boards/j716s.md#parts) |
 | GigaDevice GD25UF64E | c88317 | 8 MB | read and write | [`j713`](Boards/j713.md#parts), [`j773g`](Boards/j773g.md#parts), [`j614s`](Boards/j614s.md#parts), [`k114s`](Boards/k114s.md#parts), [`j873s`](Boards/j873s.md#parts), [`j775d`](Boards/j775d.md#parts) |
 | Macronix 8 MB flash, type name not known | c22b27 | 8 MB | read and write | [`j473`](Boards/j473.md#parts), [`j616s`](Boards/j616s.md#parts) |
 | Macronix SPI NOR flash (SFDP rev 1.6, 1-byte manufacturer id only) | c2 | 8 MB | read and write | [`j415`](Boards/j415.md#parts), [`j414s`](Boards/j414s.md#parts) |
 | Winbond W25Q80 family | ef6514 | 1 MB | read and write | [`j873g`](Boards/j873g.md#parts) |
 | Winbond W25Q64DW | ef6017 | 8 MB | read and write | [`j316s`](Boards/j316s.md#parts) |
+| Macronix MX25U6435F | c22537 | 8 MB | read and write | [`j313`](Boards/j313.md#parts) |
 | Macronix MX25S6473F | not read | 8 MB | not checked | [`j413`](Boards/j413.md#parts) (teardown), [`j773g`](Boards/j773g.md#parts) (teardown) |
 | GigaDevice (likely) type not readable | not read | not known | not checked | [`j700`](Boards/j700.md#parts) (teardown) |
 | Macronix MX25U6472F, 8 MB | not read | 8 MB | not checked | [`j314s`](Boards/j314s.md#parts) (teardown), [`j456`](Boards/j456.md#parts) (teardown) |

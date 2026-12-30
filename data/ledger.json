@@ -282,6 +282,16 @@
         "src": "https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new"
        }
       ]
+     },
+     "nor-c22537": {
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-aurora22-sweep.md"
+       }
+      ]
      }
     },
     "other_flash": {
@@ -333,18 +343,40 @@
         "who": "teardown",
         "note": "iFixit, 8 GB; one chip list for the Air and the Pro",
         "src": "https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new"
+       },
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-attest-pacing-media-parts.md"
        }
       ]
      }
     },
     "panel_controller": {
      "dp855": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-attest-pacing-media-parts.md"
+       }
+      ]
      }
     },
     "touch_id_sensor": {
      "touch-id-13138": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-attest-pacing-media-parts.md"
+       }
+      ]
      }
     },
     "camera_sensor": {
@@ -359,17 +391,41 @@
     },
     "wifi_bluetooth": {
      "bcm4378": {
-      "count": 2
+      "count": 2,
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-aurora22-sweep.md"
+       }
+      ]
      }
     },
     "speaker_amplifier": {
      "tas5770": {
-      "count": 2
+      "count": 2,
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-aurora22-sweep.md"
+       }
+      ]
      }
     },
     "audio_codec": {
      "cs42l83": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-aurora22-sweep.md"
+       }
+      ]
      }
     },
     "usb_c_controller": {
@@ -380,6 +436,12 @@
         "who": "teardown",
         "note": "iFixit, 8 GB; one chip list for the Air and the Pro",
         "src": "https://www.ifixit.com/News/46884/m1-macbook-teardowns-something-old-something-new"
+       },
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-aurora22-sweep.md"
        }
       ]
      }
@@ -402,7 +464,15 @@
     },
     "nfc": {
      "stockholm": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m1-8c7g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j313/20261229-omarchy-aurora22-sweep.md"
+       }
+      ]
      }
     }
    }
@@ -1982,7 +2052,18 @@
       ]
      }
     },
-    "memory_maker": {},
+    "memory_maker": {
+     "memory-hynix": {
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md"
+       }
+      ]
+     }
+    },
     "panel_controller": {
      "dp855": {
       "count": 1
@@ -1990,7 +2071,15 @@
     },
     "touch_id_sensor": {
      "touch-id-13138": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md"
+       }
+      ]
      }
     },
     "wifi_bluetooth": {
@@ -2007,27 +2096,68 @@
     },
     "speaker_amplifier": {
      "sn012776": {
-      "count": 6
+      "count": 6,
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md"
+       }
+      ]
      }
     },
     "audio_codec": {
      "cs42l84": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md"
+       }
+      ]
      }
     },
     "usb_c_controller": {
      "cd3217": {
-      "count": 2
+      "count": 2,
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md"
+       }
+      ]
      }
     },
     "usb_c_retimer": {
      "atcrt": {
-      "count": 2
+      "count": 2,
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "live I2C2 0x18 read (05ac:2200, chip_revision_b1); 0x19 powered off when unplugged",
+        "src": "evidence/j415/20261230-omarchy-atcrt-retimer.md"
+       }
+      ]
      }
     },
     "nfc": {
      "stockholm": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m2-8c10g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md"
+       }
+      ]
      }
     }
    }
@@ -3242,7 +3372,7 @@
      "start": {
       "state": "working",
       "src": "Boards/j615.md#validation",
-      "kernel": "19fb5b8d3841"
+      "kernel": "ec75a78e4884"
      }
     }
    ],
@@ -6843,53 +6973,161 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/126319",
      "start": {
-      "state": "partial",
-      "src": "Boards/j716s.md#validation"
+      "state": "working",
+      "who": "outside tester",
+      "kernel": "de3d42b76e4f",
+      "src": "evidence/j716s/20261229-nixos-aurora-m5pro.md",
+      "note": "18 CPU cores, 20 of 20 G17S GPU cores, 48 GB; NixOS 26.11 (7.4.0-aurora22, Aura 1.0.0b23.2-2-gf9939cd4, OS FW 27.2)"
      }
     }
    ],
    "parts": {
-    "nvram_flash": {},
-    "internal_storage": {},
-    "memory_maker": {},
+    "nvram_flash": {
+     "nor-ef6517": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j716s/20261229-ubuntu-parts.md"
+       }
+      ]
+     }
+    },
+    "internal_storage": {
+     "ssd-ap1024z": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j716s/20261229-ubuntu-parts.md"
+       }
+      ]
+     }
+    },
+    "memory_maker": {
+     "memory-samsung": {
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "src": "evidence/j716s/20261229-ubuntu-parts.md"
+       }
+      ]
+     }
+    },
     "panel_controller": {
      "dp855": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "macOS panel service reports model 855",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "touch_id_sensor": {
      "touch-id-13142": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "sensor ID from the running macOS device tree",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "wifi_bluetooth": {
      "n1": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "three Centauri PCI functions active in macOS",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "speaker_amplifier": {
      "sn012776": {
-      "count": 6
+      "count": 6,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "six macOS device tree nodes, one active amplifier service",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "audio_codec": {
      "cs42l84": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "macOS codec service active",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "usb_c_controller": {
      "sn201202x": {
-      "count": 4
+      "count": 4,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "four macOS controller IDs, family from the device tree",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "usb_c_retimer": {
      "atcrt": {
-      "count": 3
+      "count": 3,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "three active macOS retimer services",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     },
     "nfc": {
      "stockholm": {
-      "count": 1
+      "count": 1,
+      "seen": [
+       {
+        "version": "m5-pro-18c20g",
+        "who": "outside tester",
+        "read": "December 2026",
+        "note": "macOS SPMI and control services active",
+        "src": "evidence/j716s/20261230-macos-parts.md"
+       }
+      ]
      }
     }
    }
@@ -7659,8 +7897,9 @@
      "nano_texture": true,
      "source": "https://support.apple.com/en-us/148302",
      "start": {
-      "state": "partial",
-      "src": "evidence/k116s"
+      "state": "working",
+      "src": "Boards/k116s.md#validation",
+      "kernel": "ec75a78e4884"
      }
     }
    ],
@@ -8654,6 +8893,17 @@
    "driver": "read and write",
    "driver_where": "drivers/mtd/spi-nor/winbond.c",
    "note": "not in the list of the M3 to M6 driver (spi-apple-qspi); only seen on an M1 Pro, which uses spi-apple"
+  },
+  "nor-c22537": {
+   "kind": "nvram_flash",
+   "maker": "Macronix",
+   "name": "MX25U6435F",
+   "jedec_id": "c22537",
+   "size_bytes": 8388608,
+   "erase_block_bytes": 4096,
+   "driver": "read and write",
+   "driver_where": "drivers/mtd/spi-nor/macronix.c",
+   "note": "read via spi-nor on J313 (M1, spi-apple); 8 MiB flash with 1 MiB nvram and 7 MiB firmware MTD partitions"
   },
   "sn012776": {
    "kind": "speaker_amplifier",

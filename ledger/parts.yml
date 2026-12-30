@@ -80,6 +80,16 @@ parts:
     driver: read and write
     driver_where: drivers/mtd/spi-nor/winbond.c
     note: 'not in the list of the M3 to M6 driver (spi-apple-qspi); only seen on an M1 Pro, which uses spi-apple'
+  nor-c22537:
+    kind: nvram_flash
+    maker: Macronix
+    name: MX25U6435F
+    jedec_id: c22537
+    size_bytes: 8388608
+    erase_block_bytes: 4096
+    driver: read and write
+    driver_where: drivers/mtd/spi-nor/macronix.c
+    note: 'read via spi-nor on J313 (M1, spi-apple); 8 MiB flash with 1 MiB nvram and 7 MiB firmware MTD partitions'
   sn012776:
     kind: speaker_amplifier
     maker: Texas Instruments

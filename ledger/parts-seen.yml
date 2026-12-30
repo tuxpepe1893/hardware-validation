@@ -232,3 +232,30 @@ seen:
   - {board: j415, part: nor-macronix-8m, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261228-omarchy-platform-sensors-cpu.md}
   - {board: j415, part: ssd-ap0512z, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261228-omarchy-platform-sensors-cpu.md}
   - {board: j415, part: bcm4387, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261228-omarchy-platform-sensors-cpu.md}
+  - {board: j415, part: memory-hynix, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md}
+  - {board: j415, part: sn012776, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md}
+  - {board: j415, part: cs42l84, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md}
+  - {board: j415, part: cd3217, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md}
+  - {board: j415, part: stockholm, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md}
+  - {board: j415, part: touch-id-13138, version: m2-8c10g, who: outside tester, read: December 2026, src: evidence/j415/20261229-omarchy-s2idle-usbpd-parts.md}
+  - {board: j313, part: nor-c22537, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-aurora22-sweep.md}
+  - {board: j313, part: tas5770, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-aurora22-sweep.md}
+  - {board: j313, part: cs42l83, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-aurora22-sweep.md}
+  - {board: j313, part: bcm4378, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-aurora22-sweep.md}
+  - {board: j313, part: stockholm, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-aurora22-sweep.md}
+  - {board: j313, part: cd3217, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-aurora22-sweep.md}
+  - {board: j313, part: memory-hynix, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-attest-pacing-media-parts.md}
+  - {board: j313, part: dp855, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-attest-pacing-media-parts.md}
+  - {board: j313, part: touch-id-13138, version: m1-8c7g, who: outside tester, read: December 2026, src: evidence/j313/20261229-omarchy-attest-pacing-media-parts.md}
+  - {board: j716s, part: nor-ef6517, version: m5-pro-18c20g, who: outside tester, read: December 2026, src: evidence/j716s/20261229-ubuntu-parts.md}
+  - {board: j716s, part: ssd-ap1024z, version: m5-pro-18c20g, who: outside tester, read: December 2026, src: evidence/j716s/20261229-ubuntu-parts.md}
+  - {board: j716s, part: memory-samsung, version: m5-pro-18c20g, who: outside tester, read: December 2026, src: evidence/j716s/20261229-ubuntu-parts.md}
+  - {board: j716s, part: dp855, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'macOS panel service reports model 855', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: touch-id-13142, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'sensor ID from the running macOS device tree', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: n1, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'three Centauri PCI functions active in macOS', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: sn012776, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'six macOS device tree nodes, one active amplifier service', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: cs42l84, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'macOS codec service active', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: sn201202x, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'four macOS controller IDs, family from the device tree', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: atcrt, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'three active macOS retimer services', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j716s, part: stockholm, version: m5-pro-18c20g, who: outside tester, read: December 2026, note: 'macOS SPMI and control services active', src: evidence/j716s/20261230-macos-parts.md}
+  - {board: j415, part: atcrt, version: m2-8c10g, who: outside tester, read: December 2026, note: 'live I2C2 0x18 read (05ac:2200, chip_revision_b1); 0x19 powered off when unplugged', src: evidence/j415/20261230-omarchy-atcrt-retimer.md}

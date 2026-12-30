@@ -1,0 +1,15 @@
+aurora-diag suite  board=k116s  (Apple MacBook Pro (16-inch PROLED XDR, M5 Pro, 2026), apple,t6050)
+kernel: 7.4.0-aurora27  mode: sleep  generated: 2026-12-29T06:35:15Z
+
+[sleep] Sleep capability: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.46s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc1 (apple-pmu-rtc 28a014000.spmi:pmic@e:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 0 success, 0 fail
+  PASS  sleep.transition  s2idle suspend+resume via rtc1 (15s wake) succeeded
+
+Hardware-validation cells (k116s)
+  cell        status  hv_state  suite       summary
+  s2idle      PASS    working   sleep       s2idle tested via rtc1
+  deep-sleep  PASS    partial   sleep       deep advertised; wake RTC rtc1 (read-only, no sleep)
+
+RESULT: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.46s)

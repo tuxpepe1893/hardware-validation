@@ -1,63 +1,81 @@
 # Status for j313. Edit with tools/hv set; history: git log -p status/j313.yml
 features:
   ane:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
-    kernel: 7.3.0-7-aurora
-    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13): 20/20
-      calls bit-exact (golden_sha256 5ad7eccd..., min 0.228 ms, median 0.249 ms, 0
-      errors, 0 DART faults).'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-ane-privacy-ave-factorydata.md
+    kernel: 06e433eff824
+    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13, DART containment
+      armed: 3): 20/20 calls bit-exact (golden_sha256 5ad7eccd..., min 0.046 ms, median
+      0.062 ms on stock 06e433eff824; also 20/20 bit-exact min 0.046 ms / median 0.049
+      ms on main cd8b238473c1), 0 errors, 0 DART faults.'
     state: working
   battery:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: macsmc-battery 100% (Full, 424 cycles), macsmc-ac online.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'macsmc-battery (bq20z451): 100% Full, 199 cycles, 44.37/49.95 Wh, charge_behaviour=[auto],
+      charge_control thresholds=100, macsmc-ac online.'
     state: working
   bench-cpu:
-    aura: 1.0.0b21-g7cbf02da
+    aura: 1.0.0b21-gb31fa7f6
     by: Sedmio
-    date: '2026-12-17'
-    evidence: https://browser.geekbench.com/v6/cpu/19606353
-    kernel: 1ade2939537b
-    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora18-1 (7.3.0-18-1-ARCH,
-      base 1ade2939537b). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (100%
-      Full, performance profile, after 120 s quiet idle at load 0.02): 32/32 workloads
-      completed, 0 kernel errors; scores on linked page (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-bench-cpu-gpu.md).'
+    date: '2026-12-29'
+    evidence: https://browser.geekbench.com/v6/cpu/19652826
+    kernel: 06e433eff824
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora22-1 (7.3.0-22-1-ARCH,
+      base 06e433eff824). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (100%
+      Full, performance profile): 32/32 workloads completed, 0 kernel errors; scores
+      on linked page (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md).'
     state: working
   bench-gpu:
-    aura: 1.0.0b21-g7cbf02da
+    aura: 1.0.0b21-gb31fa7f6
     by: Sedmio
-    date: '2026-12-17'
-    evidence: https://browser.geekbench.com/v6/compute/7018819
-    kernel: 1ade2939537b
-    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora18-1 +
-      vulkan-aurora 27.0.0-devel (3373905f2dc). Geekbench 6.7.1 Preview GPU Vulkan
-      PASS on AC (Apple M1 G13G B1, 7 active cores): 8/8 workloads completed, 0 GPU/MMU
-      faults; scores on linked page. OpenCL (Rusticl) not runnable: mesa-aurora ships
-      no Rusticl package (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-bench-cpu-gpu.md).'
+    date: '2026-12-29'
+    evidence: https://browser.geekbench.com/v6/compute/7031805
+    kernel: 06e433eff824
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora22-1 +
+      vulkan-aurora / opencl-aurora 27.0.0-devel (d3ab9bb2a08). Geekbench 6.7.1 Preview
+      GPU Vulkan PASS (8/8 workloads) and GPU OpenCL Rusticl PASS (8/8 workloads:
+      https://browser.geekbench.com/v6/compute/7031810) on AC (Apple M1 G13G B1, 7
+      active cores), 0 GPU/MMU faults (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md).'
     state: working
   bluetooth:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: hci_bcm4377 hci0 bound and powered after 3x deep sleep.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'hci_bcm4377 hci0 (BRCM4378 [14e4:5f69] rev 03): Powered=yes, bluetoothctl
+      LE discovery started cleanly, intact across 3x s2idle and 3x committed deep
+      sleep.'
     state: working
   boot:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c (tree 0d57b12e, 7.3.0-rtb1-6602): clean one-shot boot
-      (fixes pre-rootfs hang hit on 90175092), taint=4, 0 oops/BUG/WARNING.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora22-1 (7.3.0-22-1-ARCH,
+      base 06e433eff824) default boot: clean boot, taint=4 (KVM vgic), 0 failed units,
+      0 oops/BUG/WARN.'
     state: working
+  boot-attestation:
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-attest-pacing-media-parts.md
+    kernel: 06e433eff824
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy 7.3.0-22-1-ARCH + Aura 1.0.0b21:
+      read-only /dev/sep-attest (ABI 1, sks/pnon/refkey ready) + PNON (0x26/0x36/0x3e
+      hrPB) + fresh 32 B (0.555 s) and 16 B (0.550 s) DAK challenges PASS (chip 0x8103,
+      board 0x26, AONSecurity 0x2f, outer+inner nonce and illb/tbpm match, P-384 ECDSA
+      Verified OK). Open: sealed Stage 2 AURMBL01 handoff (handoff=0 on Aura 1.0.0b21),
+      /dev/tpm0, and enforcing verification.'
+    state: partial
   boot-kbd-internal:
     aura: 1.0.0b21-g500e5111
     by: sithglan
@@ -79,61 +97,64 @@ features:
       during capture and OFF on close.'
     state: working
   camera:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: apple-isp (/dev/video0) 1280x720 NV12, 3-frame RGB24 capture via ffmpeg
-      (8294400 B, min=0 max=195 mean=9.34)
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: apple-isp (/dev/video0, Sony IMX248 0x248, isp_1820_01XX.dat) 1280x720 NV12
+      -> 5-frame RGB24 capture via ffmpeg (13824000 B, min=0 max=255 mean=2.28), 0
+      ISP/DART faults.
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b20-gfaaeed17
-    by: sithglan
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-capture-privacy-overlay.md
-    kernel: 7.3.0-10-aurora
-    note: 'Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17):
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-ane-privacy-ave-factorydata.md
+    kernel: 06e433eff824
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy 7.3.0-22-1-ARCH (base 06e433eff824):
       kernel capture_privacy (mode=1, camera=on, style=auto, panel_off=revoke) live
       on card1-eDP-1/video0/pcmC0D{0,1}c (=kernel); verified off -> mic (1120 0 320
-      32 bar) -> camera -> both -> idle off (uncovered=0), ratchets refuse downgrade
-      (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.'
+      32 bar) -> camera -> both -> idle off (uncovered=0), root ratchets refuse downgrade
+      (EPERM), DPMS-off revokes both mic and camera (-19), clean reboot restored mode=0,
+      0 faults.'
     state: working
   cpu-info:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'lscpu + cpufreq + cpu-x --dump: 4 Icestorm E-cores (policy0, 600-2064 MHz)
-      + 4 Firestorm P-cores (policy4, 600-3204 MHz), all 8 CPUs online'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'lscpu + cpufreq: 4 Icestorm-M1 E-cores (policy0, 600-2064 MHz) + 4 Firestorm-M1
+      P-cores (policy4, 600-3204 MHz), all 8 CPUs online.'
     state: working
   cpufreq:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'schedutil: E-cluster policy0 reaches 2064 MHz and idles to 600 MHz; P-cluster
-      policy4 reaches 3204 MHz and idles to 600 MHz'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'apple-cpufreq schedutil: policy0 (Icestorm E-cores) idles to 600 MHz and
+      bursts to 2064 MHz; policy4 (Firestorm P-cores) idles to 600 MHz and bursts
+      to 3204 MHz.'
     state: working
   cpuidle:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
     note: 'apple_idle: WFI and CPU PD states active with non-zero usage and residency
-      across all 8 cores (cpu0-3 Icestorm, cpu4-7 Firestorm)'
+      across all 8 cores (cpu0-3 Icestorm, cpu4-7 Firestorm).'
     state: working
   crypto-aes:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: apple_aes SIO AES crypto drivers (ctr/cbc/ecb-aes-apple-sio, priority 150)
-      selftest passed in /proc/crypto
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'apple_aes SIO AES crypto drivers (ctr/cbc/ecb-aes-apple-sio, priority 150)
+      selftest: passed in /proc/crypto.'
     state: working
   deep-sleep:
     aura: 1.0.0b23.1-1-g839d6986
@@ -146,6 +167,19 @@ features:
       2 lid close/open; Wi-Fi, BT, NVMe back. Lid-closed sleeps over 37 s not tested
       on this kernel.'
     state: working
+  desktop-smooth:
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-attest-pacing-media-parts.md
+    kernel: 06e433eff824
+    note: 'Omarchy Hyprland 0.57.2 / Aquamarine 0.16.0 on eDP-1 2560x1600 at 60.00
+      Hz (dcp:iomfb_swap_complete): control 60 Hz animation 359 intervals 60.00 Hz
+      (p50 16.668 ms, p99 17.949 ms, max 19.332 ms, 0 gaps >25 ms) and pointer motion
+      (233 cursor moves) 360 intervals 60.00 Hz (p50 16.667 ms, p99 16.765 ms, max
+      17.224 ms, 0 gaps >25 ms), 0 DCP/GPU warnings. Open: 0 DRM hardware cursor planes
+      on 7.3.0-22-1-ARCH (software cursor); native GNOME and KDE Wayland not tested.'
+    state: partial
   device-security:
     aura: 1.0.0b21-g500e5111
     by: sithglan
@@ -157,13 +191,13 @@ features:
       found); Settings Device Security panel verified offscreen on Xvfb.'
     state: working
   display:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: 2 DCP devices (fw 27.2.0), card1-eDP-1 2560x1600@60.0
-      Hz active, apple-panel-bl 140/420 across 3x deep sleep.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: card1-eDP-1 2560x1600 active, apple-panel-bl live write 126->100->126 (max
+      394), intact across 3x s2idle and 3x committed deep sleep.
     state: working
   ext-display:
     aura: 1.0.0b21-g500e5111
@@ -177,14 +211,14 @@ features:
       confirmed crisp, 0 errors.
     state: working
   gpu:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: aurora (/dev/dri/renderD128, G13G B1, 6 OPP states
-      396-1278 MHz); Borealis VK 1.4.363 + GL 4.6 / GLES 3.2 + gles-compute smoke
-      PASS after 3x deep sleep, 0 GPU errors.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: '206400000.gpu Apple M1 (G13G B1, 7 active cores, 6 OPP states 396-1278
+      MHz): Borealis Vulkan 1.4.370, OpenGL 4.6 / GLES 3.2 (Mesa 27.0.0-devel d3ab9bb2a08,
+      FBO pixel exact match), and OpenCL 3.1 Rusticl (opencl-aurora); 0 GPU/MMU faults.'
     state: working
   headphones:
     aura: 1.0.0b21-g500e5111
@@ -208,23 +242,24 @@ features:
       tuned).
     state: working
   jpeg:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'apple-jpeg (/dev/video11-14): GStreamer v4l2jpegenc (1920x1080 NV12 ->
-      115758 B baseline JPEG) and v4l2jpegdec hardware round-trip passed (41.78 dB
-      vs source)'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-attest-pacing-media-parts.md
+    kernel: 06e433eff824
+    note: 'Both apple-jpeg hardware engines (/dev/video10->11 and /dev/video14->15,
+      HWREV 0xd2013): V4L2 M2M 1920x1080 NV12 -> 52793 B baseline JPEG -> 1920x1088
+      NV12 round-trip PASS on both engines (Y-PSNR 51.61 dB vs source, 0 JPEG/DART
+      faults).'
     state: working
   kbd-backlight:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: UPower KbdBacklight SetBrightness(96) read back 96/255 in sysfs and 96 via
-      D-Bus, restored to 0/255
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: '/sys/class/leds/kbd_backlight (max 255): live sysfs write 0->64->0 read
+      back cleanly.'
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b21-g500e5111
@@ -239,33 +274,32 @@ features:
       on reopen.'
     state: working
   mics:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: AppleJ313HPAI hw:0,0 3-channel FLOAT_LE 48 kHz live capture (47997-47998/48000
-      non-zero samples per channel, RMS 0.000160-0.000178)
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'AppleJ313Mic hw:0,0 (hpai) 3-channel FLOAT_LE 48 kHz live 1 s capture:
+      31956-31963/48000 non-zero samples per channel (RMS 0.000077).'
     state: working
   nfc:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/pull/5390
-    kernel: 50e0d10a0f89
-    note: T8103 Stockholm NFC (aop_spmi1 apple,response-vector=<192>) merged in linux#5390;
-      apple-stockholm 1-0c bound cleanly on J313 (NCI 1.0, manufacturer 0x04, firmware
-      ba0102b2, 5 RF interfaces, parked off, IRQ 166 count=2, error IRQ 163 count=0),
-      s2idle via /dev/rtc1 + post-resume unbind/rebind PASS.
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: apple-stockholm 1-0c bound on J313 (NCI 1.0, manufacturer 0x04, firmware
+      ba0102b2, 5 RF interfaces, parked off).
     state: working
   nvme:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: APPLE SSD AP0512Q fw 591.40.3 live (3 namespaces, 23.9
-      C).'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'APPLE SSD AP0256Q fw 591.40.3 (apple-nvme, DISC-GRAN=4K, DISC-MAX=2T):
+      4 MiB write/fsync/readback SHA-256 match PASS, intact across 3x s2idle and 3x
+      committed deep sleep.'
     state: working
   nvram:
     aura: 1.0.0b20-gfaaeed17
@@ -278,32 +312,32 @@ features:
       deleted and verified VariableNotFound with all 45 original vars intact.'
     state: working
   perf-pmu:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'apple_icestorm_pmu (type=10, cpu0: 133006625 cycles, 438007715 instr) and
-      apple_firestorm_pmu (type=11, cpu4: 76919949 cycles, 438115089 instr) count
-      in user mode (perf_event_paranoid=2)'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'apple_icestorm_pmu (type 10, cpu0-3) and apple_firestorm_pmu (type 11,
+      cpu4-7): direct perf_event_open(2) user-space cycles and instructions PASS on
+      all 8 cores (IPC 3.29-3.47 E, 6.20-6.27 P).'
     state: working
   power-profiles:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'power-profiles-daemon + aurora-power-budget: power-saver caps policy4 to
-      1956 MHz (5.97M iters/s) vs balanced 3204 MHz (8.93M iters/s); restored to balanced'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: powerprofilesctl switches performance (3204 MHz), balanced (schedutil 3204
+      MHz), and power-saver (schedutil cap 2988 MHz); restored balanced.
     state: working
   reboot:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: clean one-shot grub-reboot into 7.3.0-rtb1-6602 and
-      clean reboot back to stock 7.3.0-10-aurora.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: Clean systemctl reboot after 62-package Omarchy update into 7.3.0-22-1-ARCH
+      (back in 16 s with new boot ID, 0 failed units).
     state: working
   s2idle:
     aura: 1.0.0b23.1-1-g839d6986
@@ -315,14 +349,14 @@ features:
       incl. 50 x 30 s on battery; Wi-Fi, BT, NVMe back.'
     state: working
   scaler:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave6-scaler-ave.log
-    kernel: 828e7479833a
-    note: apple-scaler 263000000.scaler (MSR10, id 0xb001c) passes V4L2 M2M NV12->AB24
-      1:1 (640x480), 2x downscale (320x240), and NV12->BA24 upscale (1280x720) with
-      exact output pixels and zero DART faults.
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-attest-pacing-media-parts.md
+    kernel: 06e433eff824
+    note: 'apple-scaler (/dev/video13): V4L2 M2M 640x480 NV12 -> BA24 1:1 (640x480),
+      2x downscale (320x240), and upscale (1280x720) PASS with exact output pixels
+      ([197,139,80,255]) across all 3 geometries and 0 scaler/DART faults.'
     state: working
   secure-boot:
     aura: 1.0.0b23
@@ -342,30 +376,33 @@ features:
       policy decision (aurora-platform#57).'
     state: partial
   sensors-aop:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: aop-sensors-als IIO sensor live after 3x deep sleep.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: aop-sensors-als (iio:device0) live readings (colortemp=3217, illuminance=7.09,
+      RGBC raw non-zero), intact across 3x s2idle and 3x deep sleep.
     state: working
   sep:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: apple_sep bound (4 host state files), /dev/sep-bio
-      present, fprintd 1 print intact after 3x deep sleep.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'apple_sep 242400000.sep (T8103/J313) ready in 3542 ms: 12 endpoints, key
+      store open, APFS xART .gl (170 slots, 13 live, writes ENABLED), /dev/sep-{attest,bio,bio-rearm,key,pnon},
+      hw_random=apple-sep (32 B read PASS), intact across 3x deep sleep.'
     state: working
   smc:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: 9 hwmon devices, 30 temp channels (20.8-49.7 C), 11
-      power rails, fanless, macsmc-ac online.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 9 hwmon devices (macsmc_hwmon 27 temps / 9 power rails, macsmc_soc_die,
+      macsmc_battery, macsmc_ac, nvme, 2x tas2770, 2x tps6598x), fanless, Apple SMC
+      power/lid events, rtc0 + rtc1 verified across 6 RTC wakes.
     state: working
   speakers:
     aura: 1.0.0b19-gb226aae1
@@ -419,13 +456,13 @@ features:
       across all closed-lid samples, and re-enabled cleanly (Device/2) on reopen.'
     state: working
   usb:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: 2 USB controller/PHY drivers bound, 2 Type-C ports
-      (PD rev 2.0), 2 Thunderbolt/USB4 domains (2 devices).'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'dwc3-apple + phy-apple-atc: 2 Type-C ports (PD rev 2.0, port0 active 20V/1.5A
+      USB-PD sink), 2 Thunderbolt/USB4 domains (domain0/1, 0-0/1-0).'
     state: working
   usb-pd:
     aura: 1.0.0b21-g500e5111
@@ -438,31 +475,36 @@ features:
       display).
     state: working
   video:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
-    kernel: 7.3.0-7-aurora
-    note: 'avd (269080000.avd) via GStreamer libgstv4l2codecs (v4l2slh264dec, v4l2slvp9dec,
-      v4l2slh265dec): all 3 codecs decode 30/30 640x480@30 frames (13824000 B I420)
-      bit-exact vs software decode with 0 AVD/DART faults.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'apple-avd (/dev/video12) via libva-v4l2request + ffmpeg: H.264, HEVC, and
+      VP9 all decode 30/30 640x480@30 frames (13824000 B I420) bit-exact vs software
+      decode, 0 AVD/DART faults.'
     state: working
   video-enc:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave6-scaler-ave.log
-    kernel: 7.3.0-7-aurora
-    note: 'apple-ave (/dev/video12) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps):
-      H.264 h264_v4l2m2m (56.30 dB PSNR) and HEVC hevc_v4l2m2m (38619 B, 40.74 dB
-      avg / 53.59 dB Y PSNR).'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-ane-privacy-ave-factorydata.md
+    kernel: cd8b238473c1
+    note: 'Sys fw 27.2 / OS fw 13.5 (22G74) stub; unmodified aurora-silicon/linux
+      main cd8b238473c1 (7.4 one-shot boot): apple-ave 22G74 (TEXT 0xcc000 CRC a82dae1d,
+      DATA 0x128000, runtime_status=suspended) PASS on H.264 (640x480 45.44 dB, 1600x1200
+      60 fps 300f x2 cold-restart byte-identical 41.64 dB, 2560x1600 60f 42.33 dB)
+      and HEVC (640x480 45.90 dB, 1920x1080 150f x2 cold-restart byte-identical 41.17
+      dB, 1280x720 -bf 3 90f) plus post-s2idle 1080p H.264/HEVC, 0 faults. MCTF not
+      exposed on 22G74 firmware.'
     state: working
   wifi:
-    aura: 1.0.0b21-g500e5111
-    by: sithglan
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
-    kernel: e5ad5200035c
-    note: 'RTB-1 e5ad5200035c: brcmfmac wld0 linked and serving SSH traffic cleanly
-      across boot and all 3 deep-sleep cycles.'
+    aura: 1.0.0b21-gb31fa7f6
+    by: Sedmio
+    date: '2026-12-29'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261229-omarchy-aurora22-sweep.md
+    kernel: 06e433eff824
+    note: 'brcmfmac wlan0 (BCM4378 [14e4:4425] rev 03): 5260 MHz, -38 dBm, 1080.8
+      MBit/s rx/tx, serving SSH cleanly across boot, 3x s2idle, and 3x committed deep
+      sleep.'
     state: working

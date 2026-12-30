@@ -1,0 +1,156 @@
+aurora-diag suite  board=k116s  (Apple MacBook Pro (16-inch PROLED XDR, M5 Pro, 2026), apple,t6050)
+kernel: 7.4.0-aurora27  mode: read-only  generated: 2026-12-29T06:04:42Z
+
+[boot] Boot health: WARN (3 pass, 1 warn, 1 skip, 0 fail, 0.02s)
+  PASS  boot.failed_units  0 failed systemd units
+  WARN  boot.gpu_ready     aurora-gpu-ready.service: inactive/dead, disabled, success; before display-manager.service, greetd.service; journal unavailable
+  PASS  boot.taint         tainted 4 (S:out-of-spec SMP, expected on Apple silicon heterogeneous cores)
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  SKIP  boot.selinux       SELinux not active on this distribution
+[display] Display: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.01s)
+  PASS  display.dcp         5 DCP device(s) bound (apple-dcp, fw 27.2.0)
+  PASS  display.connectors  14 connector(s), 1 connected (card1-eDP-1)
+  PASS  display.internal    card1-eDP-1 connected (3472x2170@120.0 Hz active, 18 modes [ProMotion])
+  PASS  display.backlight   apple-panel-bl brightness=50/1000 bl_power=0
+  SKIP  display.external    no external display connected
+[gpu] GPU: PASS (9 pass, 0 warn, 1 skip, 0 fail, 0.66s)
+  PASS  gpu.driver          1 render device(s): drm_aurora (/dev/dri/renderD128)
+  PASS  gpu.gpu_memory      user_committed 0.0 MiB, user_unreclaimable 0.0 MiB, kernel_resident 0.0 MiB, limit 40005.6 MiB
+  PASS  gpu.agx_stats       0% busy, busy_ns 0, pstate 0, achieved_frequency_hz 0, utilisation_samples 0
+  PASS  gpu.library.vulkan  libvulkan_aurora.so
+  PASS  gpu.library.vaapi   aurora-agx_drv_video.so
+  PASS  gpu.opp             13 OPP states (338-1620 MHz)
+  SKIP  gpu.vulkan          vulkaninfo: vulkaninfo is not installed (vulkan-tools)
+  PASS  gpu.gl              GL 4.6 (Core Profile) Mesa 27.0.0-devel (git-6e98bc6c87) (Apple M5 Pro (G17S B1), native); GLES OpenGL ES 3.2 Mesa 27.0.0-devel (git-6e98bc6c87) (Apple M5 Pro (G17S B1), native)
+  PASS  gpu.smoke           gles-compute smoke verified cleanly
+  PASS  gpu.dmesg           0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: FAIL (3 pass, 0 warn, 1 skip, 1 fail, 0.09s)
+  PASS  audio.cards             5 ALSA card(s) (AppleK116Mic, AppleK116, HDMI, USBC, USBC_1), 8 PCM(s)
+  FAIL  audio.speakerguardd_v2  speakerguardd-v2 is inactive while internal speaker hardware is present
+  PASS  audio.headphones        headphone jack endpoint present (MacBook Pro K116 Headphone Jack)
+  PASS  audio.mics              built-in mic PCM(s): hq-mic=hpai, lp-mic=lpai (read-only)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wlp1s0f0 linked (apple_centauri_t6050, 5785.0 MHz, -40 dBm)
+  PASS  radio.bluetooth  hci0 bound (btcentauri_t6050) and powered
+[usb] USB-C & Thunderbolt: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  usb.controllers  0 active host hubs (all 4 Type-C port(s) in device role; 3 USB controller/PHY driver(s) bound)
+  PASS  usb.typec        4 Type-C port(s), 1 partner(s) (port0:sink/device, port1:sink/device, port2:sink/device, port3:sink/device)
+  PASS  usb.pd           4/4 port(s) report PD roles, PD rev 2.0
+  PASS  usb.thunderbolt  3 Thunderbolt/USB4 domain(s), 3 device(s)
+[storage] Storage & NVMe: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  storage.nvme.controller  1 controller(s) live (APPLE SSD AP1024Z fw 241.60.3, 3 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (931.84 GiB), nvme0n2 (0.0 GiB), nvme0n3 (0.12 GiB)
+  PASS  storage.nvme.health      NVMe hwmon 34.9 C (SMART command not found: smartctl)
+  PASS  storage.filesystems      / 0% used (752079 MiB free), /boot 13% used (846 MiB free), /boot/efi 83% used (88 MiB free)
+[sensors] Sensors, Battery & AC: FAIL (4 pass, 0 warn, 0 skip, 1 fail, 1.14s)
+  FAIL  sensors.hwmon    out-of-range temperature (>=110 C): TNSz=1024.0 C
+  PASS  sensors.fans     2 fan(s): Fan 1=0 rpm, Fan 2=0 rpm
+  PASS  sensors.ac       5 AC/USB supply(s) (macsmc-ac=online, tps6598x-source-psy-1-08=online, tps6598x-source-psy-1-0a=offline, tps6598x-source-psy-1-0c=offline)
+  PASS  sensors.battery  macsmc-battery 64% (Charging, 2 cycles)
+  PASS  sensors.iio      5 IIO sensor(s): aop-sensors-als, aop-sensors-als-temp, aop-sensors-accel, aop-sensors-devmotion6, aop-sensors-gyro
+[camera] Camera: WARN (2 pass, 1 warn, 0 skip, 0 fail, 0.00s)
+  PASS  camera.isp           1 ISP device(s) bound (apple-isp)
+  PASS  camera.v4l2          1 V4L2 camera node(s): /dev/video0 (apple-isp) (enumeration only, no capture)
+  WARN  camera.center-stage  DT apple,center-stage present; missing userspace: libaurora-camera-framing.so (aurora-camera-denoise-framing)
+[touchid] Touch ID & SEP: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.07s)
+  PASS  touchid.sep      SEP bound (apple_sep), 6 host state file(s)
+  PASS  touchid.sensor   /dev/sep-bio present
+  PASS  touchid.fprintd  fprintd active, 0 print(s), PAM=polkit-1,sudo
+[sleep] Sleep capability: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc1 (apple-pmu-rtc 28a014000.spmi:pmic@e:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 0 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+[cpu] CPU & ISA: FAIL (4 pass, 0 warn, 1 skip, 1 fail, 0.00s)
+  PASS  cpu.cpufreq  3 cluster policy/policies (apple-cpufreq): policy0:300-4380MHz, policy6:300-4380MHz, policy12:300-4608MHz
+  PASS  cpu.cpuidle  apple_idle (2 states, 278621 deep entries)
+  FAIL  cpu.pmu      no hardware CPU PMU under /sys/bus/event_source/devices
+  SKIP  cpu.sme      SME not advertised in /proc/cpuinfo
+  PASS  cpu.mte      MTE advertised (mte, mtefar, mtestoreonly)
+  PASS  cpu.info     18 online CPU(s), 3 cluster(s), max 4608 MHz
+[media] Media & Neural Engine: PASS (7 pass, 0 warn, 0 skip, 0 fail, 0.02s)
+  PASS  media.ane        1 ANE device(s) bound (ane_t6021, /dev/accel/accel0; read-only)
+  PASS  media.video      1 V4L2 node(s) (avd); driver avd (read-only) [formats: S265, S264, VP9F, AV1F]
+  PASS  media.av1        AVD exposes AV1 decode format (AV1F; read-only)
+  PASS  media.video-enc  2 V4L2 node(s) (apple-ave, apple-ave-mctf); driver apple-ave (read-only)
+  PASS  media.jpeg       4 V4L2 node(s) (apple-jpeg, apple-jpeg-dec, apple-jpeg, apple-jpeg-dec); driver apple-jpeg (read-only)
+  PASS  media.prores     2 V4L2 node(s) (apple-prores, apple-prores-decode); driver apple-prores (read-only)
+  PASS  media.scaler     2 V4L2 node(s) (apple-scaler, apple-scaler); driver apple-scaler (read-only)
+[input] Input & Touch: PASS (2 pass, 0 warn, 3 skip, 0 fail, 0.00s)
+  PASS  input.hid               kbd=Apple MTP keyboard; trackpad=Apple MTP multi-touch; haptics=Apple MTP multi-touch Force Click
+  PASS  input.kbd_backlight     apple::kbd_backlight brightness=77/255 (read-only)
+  SKIP  input.touchscreen       no touchscreen hardware in DT or input
+  SKIP  input.touchbar          no Touch Bar hardware
+  SKIP  input.touchid_external  no external Magic Keyboard with Touch ID attached
+[security] Security & Firmware: WARN (1 pass, 1 warn, 3 skip, 0 fail, 0.00s)
+  WARN  security.stub_fw           pre-27.2 firmware (os=27.2 sys=unknown, aura-s2=1.0.0b23.2-2-gf9939cd4)
+  SKIP  security.secure_boot       UEFI Secure Boot disabled (lockdown=none)
+  SKIP  security.device_security   fwupdmgr/fwupdtool unavailable
+  SKIP  security.boot_attestation  no TPM device exposed for measured boot
+  PASS  security.crypto_aes        3 Apple AES driver(s) (cbc-aes-apple-sio, ctr-aes-apple-sio, ecb-aes-apple-sio)
+[platform] Platform & Peripherals: PASS (5 pass, 0 warn, 2 skip, 0 fail, 0.08s)
+  PASS  platform.nvram           mtd3 (786432 B, tools=asahi-nvram/aurora-nvram; read-only)
+  PASS  platform.watchdog        watchdog0 (wdt, state=?; read-only, no reboot)
+  PASS  platform.power_profiles  powerprofilesctl active=balanced (performance, balanced, power-saver; read-only)
+  PASS  platform.sdcard          1 MMC/SDXC host(s) (mmc0; read-only)
+  SKIP  platform.ethernet        no built-in PCI wired Ethernet hardware
+  PASS  platform.nfc             NFC bound (3-09:apple-stockholm) (read-only)
+  SKIP  platform.magsafe         no dedicated MagSafe LED/power_supply exposed
+
+Hardware-validation cells (k116s)
+  cell              status  hv_state  suite       summary
+  boot              WARN    partial   boot        0 failed units, GPU readiness warn, taint=4, oops=0
+  display           PASS    working   display     card1-eDP-1 3472x2170@120.0 Hz active [ProMotion]; backlight 50/1000
+  ext-display       SKIP    untested  display     no external display connected
+  gpu               PASS    working   gpu         drm_aurora (/dev/dri/renderD128); gles-compute smoke pass
+  speakers          FAIL    broken    audio       speakerguardd-v2 inactive
+  headphones        PASS    partial   audio       jack endpoint present (read-only)
+  mics              PASS    partial   audio       hq-mic=hpai, lp-mic=lpai present (read-only)
+  wifi              PASS    working   radio       wlp1s0f0 linked (apple_centauri_t6050, 5785.0 MHz, -40 dBm)
+  bluetooth         PASS    working   radio       hci0 (btcentauri_t6050) powered
+  usb-pd            PASS    partial   usb         4 port(s) PD roles (port0:sink/device, port1:sink/device, port2:sink/device, port3:sink/device, PD rev 2.0; read-only)
+  usb               PASS    working   usb         0 root hubs, 4 Type-C ports, 3 TB domains
+  nvme              PASS    working   storage     APPLE SSD AP1024Z fw 241.60.3 (3 ns, state=live)
+  battery           PASS    working   sensors     macsmc-battery 64% (Charging, 2 cycles)
+  sensors-aop       PASS    working   sensors     5 IIO sensors (aop-sensors-als, aop-sensors-als-temp, aop-sensors-accel, aop-sensors-devmotion6, aop-sensors-gyro)
+  smc               FAIL    broken    sensors     272 temp channels (peak 46.25 C), 2 fans
+  camera            PASS    partial   camera      apple-isp, 1 V4L2 node(s) enumerated (read-only, no capture)
+  center-stage      WARN    partial   camera      DT apple,center-stage present; missing userspace: libaurora-camera-framing.so (aurora-camera-denoise-framing)
+  sep               PASS    working   touchid     apple_sep bound (6 state file(s))
+  touchid-internal  PASS    partial   touchid     /dev/sep-bio present; fprintd active (read-only presence)
+  s2idle            PASS    partial   sleep       s2idle advertised; wake RTC rtc1 (read-only, no sleep)
+  deep-sleep        PASS    partial   sleep       deep advertised; wake RTC rtc1 (read-only, no sleep)
+  cpufreq           PASS    working   cpu         apple-cpufreq (policy0:300-4380MHz, policy6:300-4380MHz, policy12:300-4608MHz)
+  cpuidle           PASS    working   cpu         apple_idle (2 states, deep residency active)
+  perf-pmu          FAIL    broken    cpu         no hardware CPU PMU exposed
+  sme               SKIP    untested  cpu         SME not advertised in /proc/cpuinfo
+  mte               PASS    working   cpu         mte, mtefar, mtestoreonly
+  cpu-info          PASS    working   cpu         18 CPUs, 3 cluster(s), max 4608 MHz
+  ane               PASS    partial   media       ane_t6021 bound, /dev/accel/accel0 (read-only)
+  video             PASS    partial   media       1 V4L2 node(s) (avd); driver avd (read-only, no workload) [S265, S264, VP9F, AV1F]
+  av1               PASS    partial   media       AVD format AV1F (read-only)
+  video-enc         PASS    partial   media       2 V4L2 node(s) (apple-ave, apple-ave-mctf); driver apple-ave (read-only, no workload)
+  jpeg              PASS    partial   media       4 V4L2 node(s) (apple-jpeg, apple-jpeg-dec, apple-jpeg, apple-jpeg-dec); driver apple-jpeg (read-only, no workload)
+  prores            PASS    partial   media       2 V4L2 node(s) (apple-prores, apple-prores-decode); driver apple-prores (read-only, no workload)
+  scaler            PASS    partial   media       2 V4L2 node(s) (apple-scaler, apple-scaler); driver apple-scaler (read-only, no workload)
+  input             PASS    working   input       kbd=Apple MTP keyboard; trackpad=Apple MTP multi-touch; haptics=Apple MTP multi-touch Force Click
+  kbd-backlight     PASS    working   input       apple::kbd_backlight (77/255)
+  touchscreen       NA      na        input       no touchscreen hardware
+  touchbar          NA      na        input       no Touch Bar hardware
+  touchid-external  SKIP    untested  input       no external Magic Keyboard with Touch ID attached
+  stub-272          WARN    partial   security    os=27.2 sys=unknown, aura-s2=1.0.0b23.2-2-gf9939cd4
+  secure-boot       SKIP    untested  security    UEFI Secure Boot disabled (lockdown=none)
+  device-security   SKIP    untested  security    fwupdmgr/fwupdtool unavailable
+  boot-attestation  SKIP    untested  security    no TPM device exposed
+  crypto-aes        PASS    working   security    cbc-aes-apple-sio, ctr-aes-apple-sio, ecb-aes-apple-sio
+  nvram             PASS    partial   platform    mtd3 exposed, tools=asahi-nvram/aurora-nvram (read-only)
+  reboot            PASS    partial   platform    watchdog0 present (read-only)
+  power-profiles    PASS    partial   platform    powerprofilesctl active=balanced (performance, balanced, power-saver; read-only)
+  sdcard            PASS    partial   platform    1 MMC/SDXC host(s) (mmc0; read-only)
+  ethernet          NA      na        platform    no built-in wired Ethernet hardware
+  nfc               PASS    partial   platform    NFC bound (3-09:apple-stockholm) (read-only)
+  magsafe           SKIP    untested  platform    no dedicated MagSafe LED/power_supply exposed
+
+RESULT: FAIL (61 pass, 3 warn, 14 skip, 3 fail, 2.13s)
